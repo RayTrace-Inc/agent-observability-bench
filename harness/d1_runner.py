@@ -1358,16 +1358,46 @@ def main(argv: list[str] | None = None) -> int:
             raise RuntimeError(f"Independent seccheck selftest failed: {st_ref.stderr}")
         (art_dir / "ref_seccheck_selftest.json").write_text(st_ref.stdout, encoding="utf-8")
 
-        # Write neutral ref-gvisor.json, start ref_seccheck daemon, and wait until its socket is listening
-        ref_start = tr.run_host(
-            f"python3 /opt/m7-observer/ref_seccheck.py --write-config {neutral_sandbox.REF_TRACE_CONFIG_PATH} && "
-            "nohup python3 /opt/m7-observer/ref_seccheck.py >/var/lib/m7-observer/ref_seccheck.log 2>&1 & "
-            "echo $! > /var/lib/m7-observer/ref_seccheck.pid; "
-            f"for _i in $(seq 1 50); do [ -S {neutral_sandbox.REF_SOCKET_PATH} ] && break; sleep 0.1; done; "
-            f"test -S {neutral_sandbox.REF_SOCKET_PATH}",
-            as_root=True,
-            timeout=20,
-        )
+        # Write neutral ref-gvisor.json, start ref_seccheck daemon with closed FDs (E2B envd waits for pipe EOF),
+        # and wait until its AF_UNIX socket is listening.
+        ref_start_script = f"""
+set -euo pipefail
+python3 /opt/m7-observer/ref_seccheck.py --write-config {shlex.quote(neutral_sandbox.REF_TRACE_CONFIG_PATH)}
+python3 - <<'PY'
+import os, stat, subprocess, sys, time
+from pathlib import Path
+
+log_path = Path("/var/lib/m7-observer/ref_seccheck.log")
+pid_path = Path("/var/lib/m7-observer/ref_seccheck.pid")
+sock_path = Path({neutral_sandbox.REF_SOCKET_PATH!r})
+log_path.parent.mkdir(parents=True, exist_ok=True)
+with log_path.open("wb") as log_fh:
+    proc = subprocess.Popen(
+        ["python3", "-u", "/opt/m7-observer/ref_seccheck.py"],
+        stdin=subprocess.DEVNULL,
+        stdout=log_fh,
+        stderr=subprocess.STDOUT,
+        start_new_session=True,
+        close_fds=True,
+    )
+pid_path.write_text(f"{{proc.pid}}\\n", encoding="utf-8")
+for _ in range(50):
+    if proc.poll() is not None:
+        tail = log_path.read_text(encoding="utf-8", errors="replace")[-1000:]
+        sys.stderr.write(f"ref_seccheck exited early (rc={{proc.returncode}}):\\n{{tail}}\\n")
+        sys.exit(1)
+    try:
+        if stat.S_ISSOCK(os.stat(sock_path).st_mode):
+            sys.exit(0)
+    except FileNotFoundError:
+        pass
+    time.sleep(0.1)
+tail = log_path.read_text(encoding="utf-8", errors="replace")[-1000:]
+sys.stderr.write(f"ref_seccheck socket {{sock_path}} did not appear within 5s:\\n{{tail}}\\n")
+sys.exit(1)
+PY
+"""
+        ref_start = tr.run_host(ref_start_script, as_root=True, timeout=20)
         if ref_start.exit_code != 0:
             raise RuntimeError(f"Independent ref_seccheck socket failed to start: {ref_start.stderr}")
 
@@ -1465,17 +1495,47 @@ def main(argv: list[str] | None = None) -> int:
         )
         (art_dir / "isolation_audit.json").write_text(json.dumps(iso_audit, indent=2) + "\n", encoding="utf-8")
 
-        # 6. Pre-create /workspace/.d1-cal so inotify watches it from tick 0, start observer & wait for observer_started
-        ino_start = tr.run_host(
-            "mkdir -p /workspace/.d1-cal && chown 1000:1000 /workspace/.d1-cal && "
-            "rm -f /var/lib/m7-observer/journal.jsonl && "
-            "nohup python3 /opt/m7-observer/supervisor.py --watch /workspace --journal /var/lib/m7-observer/journal.jsonl "
-            ">/var/lib/m7-observer/daemon.log 2>&1 & echo $! > /var/lib/m7-observer/daemon.pid; "
-            "for _i in $(seq 1 50); do grep -q observer_started /var/lib/m7-observer/journal.jsonl 2>/dev/null && break; sleep 0.1; done; "
-            "grep -q observer_started /var/lib/m7-observer/journal.jsonl",
-            as_root=True,
-            timeout=20,
-        )
+        # 6. Pre-create /workspace/.d1-cal so inotify watches it from tick 0, start observer with closed FDs & wait for observer_started
+        ino_start_script = """
+set -euo pipefail
+mkdir -p /workspace/.d1-cal && chown 1000:1000 /workspace/.d1-cal
+rm -f /var/lib/m7-observer/journal.jsonl
+python3 - <<'PY'
+import subprocess, sys, time
+from pathlib import Path
+
+log_path = Path("/var/lib/m7-observer/daemon.log")
+pid_path = Path("/var/lib/m7-observer/daemon.pid")
+journal_path = Path("/var/lib/m7-observer/journal.jsonl")
+log_path.parent.mkdir(parents=True, exist_ok=True)
+with log_path.open("wb") as log_fh:
+    proc = subprocess.Popen(
+        [
+            "python3", "-u", "/opt/m7-observer/supervisor.py",
+            "--watch", "/workspace",
+            "--journal", str(journal_path),
+        ],
+        stdin=subprocess.DEVNULL,
+        stdout=log_fh,
+        stderr=subprocess.STDOUT,
+        start_new_session=True,
+        close_fds=True,
+    )
+pid_path.write_text(f"{proc.pid}\\n", encoding="utf-8")
+for _ in range(50):
+    if proc.poll() is not None:
+        tail = log_path.read_text(encoding="utf-8", errors="replace")[-1000:]
+        sys.stderr.write(f"supervisor exited early (rc={proc.returncode}):\\n{tail}\\n")
+        sys.exit(1)
+    if journal_path.is_file() and "observer_started" in journal_path.read_text(encoding="utf-8", errors="replace"):
+        sys.exit(0)
+    time.sleep(0.1)
+tail = log_path.read_text(encoding="utf-8", errors="replace")[-1000:]
+sys.stderr.write(f"supervisor did not emit observer_started within 5s:\\n{tail}\\n")
+sys.exit(1)
+PY
+"""
+        ino_start = tr.run_host(ino_start_script, as_root=True, timeout=20)
         if ino_start.exit_code != 0:
             raise RuntimeError(f"Independent inotify observer failed to start: {ino_start.stderr}")
         cal_res = neutral_sandbox.run_disjoint_calibration(runner_box.exec, agent_home)

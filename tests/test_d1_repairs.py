@@ -1287,6 +1287,66 @@ class TestD1FiveRepairs(unittest.TestCase):
         self.assertTrue(any("rm -rf /home/agent/d1-q01/.m7-secrets" in c for c in host_cmds), host_cmds)
         self.assertEqual(events_order, ["kill"])
 
+        # 6. Regression guard (E2B envd pipe-EOF hang): ZERO nohup daemon starts; both observer launchers
+        # MUST use subprocess.Popen(..., stdin=DEVNULL, start_new_session=True, close_fds=True) and compile cleanly.
+        self.assertFalse(any("nohup" in c for c in host_cmds), f"Unexpected nohup daemon launch: {host_cmds}")
+        daemon_cmds = [
+            c for c in host_cmds
+            if ("/opt/m7-observer/ref_seccheck.py" in c and "subprocess.Popen" in c)
+            or ("/opt/m7-observer/supervisor.py" in c and "subprocess.Popen" in c)
+        ]
+        self.assertEqual(len(daemon_cmds), 2, f"Expected 2 Popen daemon launches, got {len(daemon_cmds)}: {host_cmds}")
+        for dcmd in daemon_cmds:
+            self.assertIn("stdin=subprocess.DEVNULL", dcmd)
+            self.assertIn("start_new_session=True", dcmd)
+            self.assertIn("close_fds=True", dcmd)
+            self.assertIn("<<'PY'\n", dcmd)
+            inner_py = dcmd.split("<<'PY'\n", 1)[1].split("\nPY", 1)[0]
+            compile(inner_py, "<d1_daemon_launcher>", "exec")
+
+        # Live pipe-EOF check: spawning a long-lived child with close_fds=True lets a piped bash command return immediately
+        import signal
+        import subprocess as _sp
+        import time as _t
+
+        pipe_pid_file = self.root / "pipe_daemon.pid"
+        pipe_log_file = self.root / "pipe_daemon.log"
+        t0 = _t.monotonic()
+        pipe_res = _sp.run(
+            [
+                "bash", "-c",
+                f"""python3 - <<'PY'
+import subprocess, sys
+from pathlib import Path
+with Path({str(pipe_log_file)!r}).open("wb") as fh:
+    p = subprocess.Popen(
+        [sys.executable, "-c", "import time; time.sleep(30)"],
+        stdin=subprocess.DEVNULL,
+        stdout=fh,
+        stderr=subprocess.STDOUT,
+        start_new_session=True,
+        close_fds=True,
+    )
+Path({str(pipe_pid_file)!r}).write_text(str(p.pid), encoding="utf-8")
+PY""",
+            ],
+            stdout=_sp.PIPE,
+            stderr=_sp.PIPE,
+            timeout=5,
+            check=True,
+        )
+        elapsed_pipe = _t.monotonic() - t0
+        dpid = int(pipe_pid_file.read_text(encoding="utf-8").strip())
+        try:
+            self.assertEqual(pipe_res.returncode, 0)
+            self.assertLess(elapsed_pipe, 3.0, f"Daemon launcher held stdout/stderr pipe open ({elapsed_pipe:.2f}s)")
+            os.kill(dpid, 0)  # Daemon is still alive after parent shell returned EOF
+        finally:
+            try:
+                os.kill(dpid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+
     def test_step7_audit_all_9_findings_defended(self) -> None:
         """Regression tests for Step 7 independent audit findings B1, H1-H5, M1-M2, L1."""
         # B1: Real RayTrace v1.7.0 arguments_sha + double-JSON payload catches swapped S03 workers!
