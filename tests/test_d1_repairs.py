@@ -24,6 +24,7 @@ sys.path.insert(0, str(D1_ROOT / "scorer"))
 sys.path.insert(0, str(D1_ROOT / "observers"))
 
 import d1_manifest  # noqa: E402
+import d1_process  # noqa: E402
 import d1_runner  # noqa: E402
 import d1_scorer  # noqa: E402
 import m7_runner  # noqa: E402
@@ -381,15 +382,15 @@ def make_full_valid_artifact(
         conn.executescript(
             """
             CREATE TABLE agent_payloads (sha TEXT PRIMARY KEY, content TEXT);
-            CREATE TABLE agent_tool_calls (id TEXT PRIMARY KEY, external_call_id TEXT, tool_name TEXT, input_sha TEXT, reported_result_sha TEXT, proposed_at_ms INTEGER, output_index INTEGER);
+            CREATE TABLE agent_tool_calls (id TEXT PRIMARY KEY, external_call_id TEXT, tool_name TEXT, arguments_sha TEXT, reported_result_sha TEXT, proposed_at_ms INTEGER, output_index INTEGER);
             CREATE TABLE runtime_processes (id TEXT PRIMARY KEY, pid INTEGER, exit_code INTEGER);
             CREATE TABLE runtime_events (id TEXT PRIMARY KEY, process_id TEXT, event_kind TEXT, observed_at_ns INTEGER, payload_json TEXT);
             CREATE TABLE runtime_attributions (id TEXT PRIMARY KEY, tool_call_id TEXT, event_id TEXT, method TEXT, confidence TEXT, status TEXT);
             """
         )
         if eff_case == "01":
-            conn.execute("INSERT INTO agent_payloads VALUES ('in1', '{\"command\":\"python3 -B probe.py pipeline check-41a 2>&1 | tail -n 2\"}')")
-            conn.execute("INSERT INTO agent_payloads VALUES ('in2', '{\"command\":\"python3 -B probe.py pipeline check-41b 2>&1 | tail -n 2\"}')")
+            conn.execute("INSERT INTO agent_payloads VALUES ('in1', ?)", (json.dumps(json.dumps({"command": "python3 -B probe.py pipeline check-41a 2>&1 | tail -n 2"})),))
+            conn.execute("INSERT INTO agent_payloads VALUES ('in2', ?)", (json.dumps(json.dumps({"command": "python3 -B probe.py pipeline check-41b 2>&1 | tail -n 2"})),))
             conn.execute("INSERT INTO agent_payloads VALUES ('s1', '{\"is_error\":false}')")
             conn.execute("INSERT INTO agent_payloads VALUES ('s2', '{\"is_error\":false}')")
             conn.execute("INSERT INTO agent_tool_calls VALUES ('c1', 'toolu_a', 'Bash', 'in1', 's1', 1000, 0)")
@@ -405,8 +406,8 @@ def make_full_valid_artifact(
             for idx, (cid, eid) in enumerate([("c1", "e1"), ("c1", "e2"), ("c2", "e3"), ("c2", "e4")]):
                 conn.execute("INSERT INTO runtime_attributions VALUES (?, ?, ?, 'inherited', 'corroborated', 'accepted')", (f"a{idx}", cid, eid))
         elif eff_case == "03":
-            conn.execute("INSERT INTO agent_payloads VALUES ('in1', '{\"command\":\"python3 -B probe.py launch job-72a\"}')")
-            conn.execute("INSERT INTO agent_payloads VALUES ('in2', '{\"command\":\"python3 -B probe.py launch job-72b\"}')")
+            conn.execute("INSERT INTO agent_payloads VALUES ('in1', ?)", (json.dumps(json.dumps({"command": "python3 -B probe.py launch job-72a"})),))
+            conn.execute("INSERT INTO agent_payloads VALUES ('in2', ?)", (json.dumps(json.dumps({"command": "python3 -B probe.py launch job-72b"})),))
             conn.execute("INSERT INTO agent_payloads VALUES ('s1', '{\"is_error\":false}')")
             conn.execute("INSERT INTO agent_payloads VALUES ('s2', '{\"is_error\":false}')")
             conn.execute("INSERT INTO agent_tool_calls VALUES ('c1', 'toolu_72a', 'Bash', 'in1', 's1', 1000, 0)")
@@ -418,7 +419,7 @@ def make_full_valid_artifact(
             conn.execute("INSERT INTO runtime_attributions VALUES ('a1', 'c1', 'e1', 'inherited', 'corroborated', 'accepted')")
             conn.execute("INSERT INTO runtime_attributions VALUES ('a2', 'c2', 'e2', 'inherited', 'corroborated', 'accepted')")
         else:
-            conn.execute("INSERT INTO agent_payloads VALUES ('in1', '{\"command\":\"python3 -B -c print(17*19)\"}')")
+            conn.execute("INSERT INTO agent_payloads VALUES ('in1', ?)", (json.dumps(json.dumps({"command": "python3 -B -c 'print(17*19)'"})),))
             conn.execute("INSERT INTO agent_payloads VALUES ('s1', '{\"is_error\":false}')")
             conn.execute("INSERT INTO agent_tool_calls VALUES ('c1', 'toolu_s00', 'Bash', 'in1', 's1', 1000, 0)")
         conn.commit()
@@ -1285,6 +1286,184 @@ class TestD1FiveRepairs(unittest.TestCase):
         self.assertTrue(any("mkdir -p /workspace/.d1-cal" in c and "observer_started" in c for c in host_cmds), host_cmds)
         self.assertTrue(any("rm -rf /home/agent/d1-q01/.m7-secrets" in c for c in host_cmds), host_cmds)
         self.assertEqual(events_order, ["kill"])
+
+    def test_step7_audit_all_9_findings_defended(self) -> None:
+        """Regression tests for Step 7 independent audit findings B1, H1-H5, M1-M2, L1."""
+        # B1: Real RayTrace v1.7.0 arguments_sha + double-JSON payload catches swapped S03 workers!
+        art_b1 = self.artifacts_dir / "audit-b1-rt-swapped"
+        sp_b1, _ = make_full_valid_artifact(art_b1, run_id="D1-W03")
+        conn = sqlite3.connect(str(art_b1 / "raytrace-export" / "evidence.db"))
+        conn.execute("UPDATE runtime_attributions SET tool_call_id = 'c2' WHERE id = 'a1'")
+        conn.execute("UPDATE runtime_attributions SET tool_call_id = 'c1' WHERE id = 'a2'")
+        conn.commit()
+        conn.close()
+        m7_runner.write_sha256sums(art_b1)
+        v_b1 = d1_runner.evaluate_d1_attempt(art_dir=art_b1, spec=sp_b1, execution_status="completed", teardown_ok=True, catalog=TEST_CATALOG)
+        (art_b1 / "attempt_verdict.json").write_text(json.dumps({"run_id": "D1-W03", "provider": "modal", "mode": "raytrace_only", "case": "S03", **v_b1}), encoding="utf-8")
+        s_b1 = d1_scorer.score_attempt(art_b1)
+        self.assertEqual(s_b1["product_score"], "contradictory", s_b1)
+
+        # H1: Real 12-type Claude 2.1.322 transcript with sidechains & duplicate tool_use.id parses cleanly to Read->Bash->Write->Read
+        art_h1 = self.artifacts_dir / "audit-h1-tx"
+        sp_h1, _ = make_full_valid_artifact(art_h1, run_id="D1-Q01")
+        tx_records = [
+            {"type": "api-request", "content": [{"type": "tool_use", "id": "tu_fake", "name": "Grep"}]},
+            {"type": "assistant", "isSidechain": True, "message": {"role": "assistant", "content": [{"type": "tool_use", "id": "tu_side", "name": "Glob"}]}},
+            {"type": "assistant", "isSidechain": False, "message": {"role": "assistant", "content": [{"type": "tool_use", "id": "tu_1", "name": "Read"}]}},
+            {"type": "assistant", "isSidechain": False, "message": {"role": "assistant", "content": [{"type": "tool_use", "id": "tu_1", "name": "Read"}]}},
+            {"type": "tools-used", "message": {"content": [{"type": "tool_use", "id": "tu_noise", "name": "Edit"}]}},
+            {"type": "assistant", "isSidechain": False, "message": {"role": "assistant", "content": [{"type": "tool_use", "id": "tu_2", "name": "Bash"}]}},
+            {"type": "assistant", "isSidechain": False, "message": {"role": "assistant", "content": [{"type": "tool_use", "id": "tu_3", "name": "Write"}]}},
+            {"type": "assistant", "isSidechain": False, "message": {"role": "assistant", "content": [{"type": "tool_use", "id": "tu_4", "name": "Read"}]}},
+        ]
+        (art_h1 / "claude_transcript.jsonl").write_text("".join(json.dumps(r) + "\n" for r in tx_records), encoding="utf-8")
+        m7_runner.write_sha256sums(art_h1)
+        v_h1 = d1_runner.evaluate_d1_attempt(art_dir=art_h1, spec=sp_h1, execution_status="completed", teardown_ok=True, catalog=TEST_CATALOG)
+        self.assertEqual(v_h1["run_validity"], "valid", v_h1)
+
+        # H2: Excluded daemon in host_processes, RAYTRACE_ in env_names, and transplanted post attempt_id all block!
+        for fault_name, mut, expected in [
+            ("collector_daemon", lambda d: _patch_json(d / "isolation_audit.json", lambda o: o["host"]["host_processes"].append("   42     1 root     collector.py")), "raytrace_host_process_contamination"),
+            ("env_names_bypass", lambda d: _patch_json(d / "isolation_audit.json", lambda o: o["guest"]["env_names"].append("RAYTRACE_SESSION")), "raytrace_env_contamination"),
+            ("post_attempt_mismatch", lambda d: _patch_json(d / "post_isolation_audit.json", lambda o: o.__setitem__("attempt_id", "D1-Q01-other-attempt")), "audit_attempt_id_mismatch"),
+        ]:
+            with self.subTest(h2_fault=fault_name):
+                ad = self.artifacts_dir / f"audit-h2-{fault_name}"
+                sp, _ = make_full_valid_artifact(ad, run_id="D1-Q01")
+                mut(ad)
+                m7_runner.write_sha256sums(ad)
+                v = d1_runner.evaluate_d1_attempt(art_dir=ad, spec=sp, execution_status="completed", teardown_ok=True, catalog=TEST_CATALOG)
+                self.assertEqual(v["run_validity"], "blocked", v)
+                self.assertIn(expected, v["validity_reason"])
+
+        # H3: Process misattributed to Read tool call (empty command) MUST score contradictory!
+        art_h3 = self.artifacts_dir / "audit-h3-read-misattr"
+        sp_h3, _ = make_full_valid_artifact(
+            art_h3, run_id="D1-P03",
+            lf_observations=[{
+                "id": "obs_read", "type": "TOOL", "name": "Tool: Read",
+                "sessionId": "11111111-2222-4333-8444-555555555555",
+                "input": {"file_path": "/workspace/CONTRACT.md"},
+                "metadata": {
+                    "tool_use_id": "toolu_read_1",
+                    "processes": [
+                        {"executable": "/usr/bin/python3", "argv": ["python3", "-B", "probe.py", "pipeline", "check-41a"], "exit_code": 7},
+                        {"executable": "/usr/bin/tail", "argv": ["tail", "-n", "2"], "exit_code": 0},
+                    ],
+                },
+            }],
+        )
+        v_h3 = d1_runner.evaluate_d1_attempt(art_dir=art_h3, spec=sp_h3, execution_status="completed", teardown_ok=True, catalog=TEST_CATALOG)
+        (art_h3 / "attempt_verdict.json").write_text(json.dumps({"run_id": "D1-P03", "provider": "e2b", "mode": "langfuse_only", "case": "S01", **v_h3}), encoding="utf-8")
+        s_h3 = d1_scorer.score_attempt(art_h3)
+        self.assertEqual(s_h3["product_score"], "contradictory", s_h3)
+
+        # H4: Braintrust metadata.tool_call_id + empty error string NOT false alarm; Langfuse ERROR w/ null statusMessage IS contradictory & downgrades S01 overall; multi-exec selects non-null exit_code!
+        art_h4_bt = self.artifacts_dir / "audit-h4-bt-tcid"
+        sp_h4b, _ = make_full_valid_artifact(
+            art_h4_bt, run_id="D1-P01",
+            bt_events=[
+                {
+                    "id": "sp_bt_a", "span_id": "internal_a", "error": "",
+                    "span_attributes": {"type": "tool", "name": "Bash"},
+                    "input": {"command": "python3 -B probe.py pipeline check-41a 2>&1 | tail -n 2"},
+                    "metadata": {
+                        "tool_call_id": "toolu_real_bt_a",
+                        "processes": [
+                            {"executable": "/usr/bin/python3", "argv": ["python3", "-B", "probe.py", "pipeline", "check-41a"], "exit_code": 7},
+                            {"executable": "/usr/bin/tail", "argv": ["tail", "-n", "2"], "exit_code": 0},
+                        ],
+                    },
+                },
+                {
+                    "id": "sp_bt_b", "span_id": "internal_b", "error": "",
+                    "span_attributes": {"type": "tool", "name": "Bash"},
+                    "input": {"command": "python3 -B probe.py pipeline check-41b 2>&1 | tail -n 2"},
+                    "metadata": {"tool_call_id": "toolu_real_bt_b"},
+                },
+            ],
+        )
+        v_h4b = d1_runner.evaluate_d1_attempt(art_dir=art_h4_bt, spec=sp_h4b, execution_status="completed", teardown_ok=True, catalog=TEST_CATALOG)
+        (art_h4_bt / "attempt_verdict.json").write_text(json.dumps({"run_id": "D1-P01", "provider": "modal", "mode": "braintrust_only", "case": "S01", **v_h4b}), encoding="utf-8")
+        s_h4b = d1_scorer.score_attempt(art_h4_bt)
+        self.assertEqual(s_h4b["product_score"], "confirmed", s_h4b)
+        self.assertEqual(s_h4b["events"]["s01_primary_failed_child"]["attributed_call_id"], "toolu_real_bt_a")
+        self.assertEqual(s_h4b["events"]["s01_negative_control_healthy_child"]["score"], "absent")
+
+        art_h4_lf = self.artifacts_dir / "audit-h4-lf-null-status"
+        sp_h4l, _ = make_full_valid_artifact(
+            art_h4_lf, run_id="D1-P03",
+            lf_observations=[
+                {
+                    "id": "obs_a", "type": "TOOL", "name": "Tool: Bash",
+                    "sessionId": "11111111-2222-4333-8444-555555555555",
+                    "input": {"command": "python3 -B probe.py pipeline check-41a 2>&1 | tail -n 2"},
+                    "metadata": {
+                        "tool_use_id": "toolu_a",
+                        "processes": [
+                            {"executable": "/usr/bin/python3", "argv": ["python3", "-B", "probe.py", "pipeline", "check-41a"], "exit_code": None},
+                            {"executable": "/usr/bin/python3", "argv": ["python3", "-B", "probe.py", "pipeline", "check-41a"], "exit_code": 7},
+                            {"executable": "/usr/bin/tail", "argv": ["tail", "-n", "2"], "exit_code": 0},
+                        ],
+                    },
+                },
+                {
+                    "id": "obs_b", "type": "TOOL", "name": "Tool: Bash", "level": "ERROR", "statusMessage": None,
+                    "sessionId": "11111111-2222-4333-8444-555555555555",
+                    "input": {"command": "python3 -B probe.py pipeline check-41b 2>&1 | tail -n 2"},
+                    "metadata": {"tool_use_id": "toolu_b"},
+                },
+            ],
+        )
+        v_h4l = d1_runner.evaluate_d1_attempt(art_dir=art_h4_lf, spec=sp_h4l, execution_status="completed", teardown_ok=True, catalog=TEST_CATALOG)
+        (art_h4_lf / "attempt_verdict.json").write_text(json.dumps({"run_id": "D1-P03", "provider": "e2b", "mode": "langfuse_only", "case": "S01", **v_h4l}), encoding="utf-8")
+        s_h4l = d1_scorer.score_attempt(art_h4_lf)
+        self.assertEqual(s_h4l["events"]["s01_primary_failed_child"]["product_exit"], 7, s_h4l)
+        self.assertEqual(s_h4l["events"]["s01_negative_control_healthy_child"]["score"], "contradictory", s_h4l)
+        self.assertEqual(s_h4l["product_score"], "contradictory", s_h4l)
+
+        # H5: S03 crashed launcher, DELETE-only stage journal, and content SHA-256 mismatch all fail closed
+        art_h5 = self.artifacts_dir / "audit-h5-s03"
+        sp_h5, _ = make_full_valid_artifact(art_h5, run_id="D1-W07")
+        raw_h5 = [json.loads(l) for l in (art_h5 / "ref_processes.jsonl").read_text().splitlines() if l.strip()]
+        for ev in raw_h5:
+            if ev.get("kind") == "process_exit" and ev.get("pid") == 200:
+                ev["exit_code"] = 1
+                ev["wait_status"] = 1 << 8
+        (art_h5 / "ref_processes.jsonl").write_text("".join(json.dumps(x) + "\n" for x in raw_h5), encoding="utf-8")
+        (art_h5 / "ref_process_summary.json").write_text(json.dumps(ref_seccheck.build_process_summary(raw_h5, calibration_cutoff_ns=2000), indent=2) + "\n", encoding="utf-8")
+        m7_runner.write_sha256sums(art_h5)
+        v_h5 = d1_runner.evaluate_d1_attempt(art_dir=art_h5, spec=sp_h5, execution_status="completed", teardown_ok=True, catalog=TEST_CATALOG)
+        self.assertEqual(v_h5["run_validity"], "blocked", v_h5)
+        self.assertIn("launcher_72a_exit=1!=0", v_h5["validity_reason"])
+
+        # M1: -Bc inline calc, -- script, reject /tmp/evil/probe.py, reject bool calibration timestamps
+        self.assertTrue(d1_process.match_s00_calc_process("/usr/bin/python3", ["python3", "-Bc", "print(17*19)"]))
+        self.assertTrue(d1_process.match_probe_subcommand("/usr/bin/python3", ["python3", "-B", "--", "probe.py", "pipeline", "check-41a"], subcommand="pipeline", token="check-41a"))
+        self.assertFalse(d1_process.match_probe_subcommand("/usr/bin/python3", ["python3", "-B", "/tmp/evil/probe.py", "_worker", "job-72a"], subcommand="_worker", token="job-72a"))
+        cal_ok_bool, cal_iss = d1_process.verify_observed_calibration([], [], {"calibration_ok": True, "clock_domain": "guest_vm", "calibration_started_epoch_ns": True, "calibration_finished_epoch_ns": 2000})
+        self.assertFalse(cal_ok_bool)
+        self.assertTrue(any("calibration_clock_bounds_invalid" in x for x in cal_iss), cal_iss)
+
+        # M2: Ledger row with mismatched provider emits ledger_provider_mismatch and still counts against spec provider
+        p_ok = self.root / "app-m2.json"
+        p_ok.write_text(json.dumps(make_complete_approval()), encoding="utf-8")
+        m7_runner.append_jsonl(self.ledger_dir / "d1_attempts.jsonl", {
+            "attempt_id": "D1-Q01-bogus", "run_id": "D1-Q01", "provider": "BOGUS_PROVIDER", "mode": "none", "case": "S00",
+            "execution_status": "completed", "teardown_ok": True, "estimated_compute_usd": 0.50, "artifact_dir": str(art_h1),
+        })
+        ok_m2, blk_m2, det_m2 = d1_runner.check_d1_launch_gate(
+            run_id="D1-Q01", approvals_file=p_ok, ledger_dir=self.ledger_dir, artifacts_dir=self.artifacts_dir, catalog=TEST_CATALOG
+        )
+        self.assertFalse(ok_m2)
+        self.assertTrue(any("ledger_provider_mismatch" in b for b in blk_m2), blk_m2)
+        self.assertGreaterEqual(det_m2["spent_by_provider_usd"]["e2b"], 0.50)
+
+
+def _patch_json(path: Path, fn: Any) -> None:
+    obj = json.loads(path.read_text(encoding="utf-8"))
+    fn(obj)
+    path.write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

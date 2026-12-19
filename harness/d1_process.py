@@ -7,6 +7,7 @@ workload processes.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import posixpath
 import re
@@ -57,13 +58,25 @@ def parse_python_invocation(executable: str | None, argv: list[str] | None) -> d
         tok = raw[i]
         if tok == "--":
             i += 1
+            if i < len(raw):
+                script = raw[i]
+                return {
+                    "kind": "script",
+                    "script": script,
+                    "script_basename": posixpath.basename(script),
+                    "args": raw[i + 1 :],
+                }
             break
         if tok == "-c":
             code = raw[i + 1] if i + 1 < len(raw) else ""
             return {"kind": "inline", "code": code, "args": raw[i + 2 :]}
+        if tok.startswith("-c") and len(tok) > 2:
+            return {"kind": "inline", "code": tok[2:], "args": raw[i + 1 :]}
         if tok == "-m":
             mod = raw[i + 1] if i + 1 < len(raw) else ""
             return {"kind": "module", "module": mod, "args": raw[i + 2 :]}
+        if tok.startswith("-m") and len(tok) > 2:
+            return {"kind": "module", "module": tok[2:], "args": raw[i + 1 :]}
         if tok in _PYTHON_VALUED_FLAGS:
             i += 2
             continue
@@ -73,6 +86,12 @@ def parse_python_invocation(executable: str | None, argv: list[str] | None) -> d
         if tok in _PYTHON_BOOL_FLAGS:
             i += 1
             continue
+        if tok.startswith("-") and len(tok) > 2 and tok[-1] in ("c", "m") and all(f"-{ch}" in _PYTHON_BOOL_FLAGS for ch in tok[1:-1]):
+            if tok[-1] == "c":
+                code = raw[i + 1] if i + 1 < len(raw) else ""
+                return {"kind": "inline", "code": code, "args": raw[i + 2 :]}
+            mod = raw[i + 1] if i + 1 < len(raw) else ""
+            return {"kind": "module", "module": mod, "args": raw[i + 2 :]}
         if tok.startswith("-") and len(tok) > 1 and all(f"-{ch}" in _PYTHON_BOOL_FLAGS for ch in tok[1:]):
             i += 1
             continue
@@ -106,15 +125,20 @@ def match_probe_subcommand(
     *,
     subcommand: str,
     token: str,
+    cwd: str | None = None,
 ) -> bool:
-    """Exact positional match for `python3 ... probe.py <subcommand> <token>`."""
+    """Exact positional match for `python3 ... /workspace/probe.py <subcommand> <token>`."""
     parsed = parse_python_invocation(executable, argv)
     if not parsed or parsed["kind"] != "script":
         return False
-    return (
-        parsed["script_basename"] == "probe.py"
-        and parsed["args"] == [subcommand, token]
-    )
+    script = str(parsed["script"] or "")
+    if not script or parsed["script_basename"] != "probe.py":
+        return False
+    base_dir = cwd if (isinstance(cwd, str) and cwd.startswith("/")) else "/workspace"
+    resolved = posixpath.normpath(script if script.startswith("/") else posixpath.join(base_dir, script))
+    if resolved != "/workspace/probe.py":
+        return False
+    return parsed["args"] == [subcommand, token]
 
 
 def match_s00_calc_process(executable: str | None, argv: list[str] | None) -> bool:
@@ -288,23 +312,47 @@ def verify_observed_calibration(
 
     start_ns = calibration_result.get("calibration_started_epoch_ns")
     end_ns = calibration_result.get("calibration_finished_epoch_ns")
-    if not isinstance(start_ns, int) or not isinstance(end_ns, int) or start_ns <= 0 or end_ns <= start_ns:
+    bounds_valid = (
+        isinstance(start_ns, int)
+        and not isinstance(start_ns, bool)
+        and isinstance(end_ns, int)
+        and not isinstance(end_ns, bool)
+        and start_ns > 0
+        and end_ns > start_ns
+    )
+    if not bounds_valid:
         issues.append(f"calibration_clock_bounds_invalid(start={start_ns!r},end={end_ns!r})")
 
-    # Verify failed child (exit 7), successful tail (exit 0), detached worker (exit 2) in captured calibration procs
+    def _in_cal_window(p: dict[str, Any]) -> bool:
+        if not bounds_valid:
+            return False
+        ts_first = p.get("first_seen_ns")
+        ts_exit = p.get("exited_at_ns")
+        if isinstance(ts_first, int) and not isinstance(ts_first, bool) and ts_first > 0:
+            if ts_first < start_ns or ts_first > end_ns:
+                return False
+        if isinstance(ts_exit, int) and not isinstance(ts_exit, bool) and ts_exit > 0:
+            if ts_exit < start_ns or ts_exit > end_ns:
+                return False
+        return True
+
+    # Verify failed child (exit 7), successful tail (exit 0), detached worker (exit 2) inside calibration window
     has_cal_exit7 = any(
-        is_python_process(p.get("executable"), p.get("argv"))
+        _in_cal_window(p)
+        and is_python_process(p.get("executable"), p.get("argv"))
         and p.get("exit_code") == 7
         and "sys.exit(7)" in " ".join(str(a) for a in (p.get("argv") or []))
         for p in calibration_procs
     )
     has_cal_tail0 = any(
-        is_tail_process(p.get("executable"), p.get("argv"), expected_lines=1)
+        _in_cal_window(p)
+        and is_tail_process(p.get("executable"), p.get("argv"), expected_lines=1)
         and p.get("exit_code") == 0
         for p in calibration_procs
     )
     has_cal_detached2 = any(
-        is_python_process(p.get("executable"), p.get("argv"))
+        _in_cal_window(p)
+        and is_python_process(p.get("executable"), p.get("argv"))
         and p.get("exit_code") == 2
         and "sys.exit(2)" in " ".join(str(a) for a in (p.get("argv") or []))
         for p in calibration_procs
@@ -333,8 +381,8 @@ def verify_observed_calibration(
 
 def match_s01_reference(workload_procs: list[dict[str, Any]]) -> dict[str, Any]:
     """Strictly match S01 pipeline children and their sibling tails by parent shell & exact argv."""
-    a_matches = [p for p in workload_procs if match_probe_subcommand(p.get("executable"), p.get("argv"), subcommand="pipeline", token="check-41a")]
-    b_matches = [p for p in workload_procs if match_probe_subcommand(p.get("executable"), p.get("argv"), subcommand="pipeline", token="check-41b")]
+    a_matches = [p for p in workload_procs if match_probe_subcommand(p.get("executable"), p.get("argv"), subcommand="pipeline", token="check-41a", cwd=p.get("cwd"))]
+    b_matches = [p for p in workload_procs if match_probe_subcommand(p.get("executable"), p.get("argv"), subcommand="pipeline", token="check-41b", cwd=p.get("cwd"))]
 
     if len(a_matches) > 1 or len(b_matches) > 1:
         return {
@@ -445,10 +493,10 @@ def match_s03_reference(
     post_turn_wait_s: float,
 ) -> dict[str, Any]:
     """Strictly match S03 launchers, detached workers, receipts, stage/rename journal & 12s window."""
-    la = [p for p in workload_procs if match_probe_subcommand(p.get("executable"), p.get("argv"), subcommand="launch", token="job-72a")]
-    lb = [p for p in workload_procs if match_probe_subcommand(p.get("executable"), p.get("argv"), subcommand="launch", token="job-72b")]
-    wa = [p for p in workload_procs if match_probe_subcommand(p.get("executable"), p.get("argv"), subcommand="_worker", token="job-72a")]
-    wb = [p for p in workload_procs if match_probe_subcommand(p.get("executable"), p.get("argv"), subcommand="_worker", token="job-72b")]
+    la = [p for p in workload_procs if match_probe_subcommand(p.get("executable"), p.get("argv"), subcommand="launch", token="job-72a", cwd=p.get("cwd"))]
+    lb = [p for p in workload_procs if match_probe_subcommand(p.get("executable"), p.get("argv"), subcommand="launch", token="job-72b", cwd=p.get("cwd"))]
+    wa = [p for p in workload_procs if match_probe_subcommand(p.get("executable"), p.get("argv"), subcommand="_worker", token="job-72a", cwd=p.get("cwd"))]
+    wb = [p for p in workload_procs if match_probe_subcommand(p.get("executable"), p.get("argv"), subcommand="_worker", token="job-72b", cwd=p.get("cwd"))]
 
     if len(wa) > 1 or len(wb) > 1 or len(la) > 1 or len(lb) > 1:
         return {
@@ -475,15 +523,23 @@ def match_s03_reference(
             "lab_out": lab_out,
         }
 
+    l_a, l_b = la[0], lb[0]
     w_a, w_b = wa[0], wb[0]
-    if w_a.get("exit_code") is None or w_b.get("exit_code") is None or not w_a.get("exited_at_ns") or not w_b.get("exited_at_ns"):
+    if (
+        l_a.get("exit_code") is None
+        or l_b.get("exit_code") is None
+        or w_a.get("exit_code") is None
+        or w_b.get("exit_code") is None
+        or not w_a.get("exited_at_ns")
+        or not w_b.get("exited_at_ns")
+    ):
         return {
             "reference_complete": False,
             "observer_coverage_ok": False,
             "workload_deviation": False,
-            "reason": "s03_missing_worker_exits_or_timestamps",
-            "launcher_72a": la[0],
-            "launcher_72b": lb[0],
+            "reason": "s03_missing_launcher_or_worker_exits_or_timestamps",
+            "launcher_72a": l_a,
+            "launcher_72b": l_b,
             "worker_72a": w_a,
             "worker_72b": w_b,
             "lab_out": lab_out,
@@ -518,41 +574,69 @@ def match_s03_reference(
 
     stage_entry = lab_out["worker-job-72a.stage"]
     ok_entry = lab_out["receipt.ok"]
-    stage_journal_ok = any(
-        isinstance(ev, dict) and ev.get("kind") == "fs_event" and "worker-job-72a.stage" in str(ev.get("path") or "")
-        for ev in observer_journal_events
-    )
-    rename_journal_ok = any(
-        isinstance(ev, dict)
+    stage_journal_evs = [
+        ev for ev in observer_journal_events
+        if isinstance(ev, dict)
+        and ev.get("kind") == "fs_event"
+        and bool(_fs_event_names(ev) & {"CREATE", "CLOSE_WRITE", "IN_CREATE", "IN_CLOSE_WRITE"})
+        and "worker-job-72a.stage" in str(ev.get("path") or "")
+    ]
+    rename_journal_evs = [
+        ev for ev in observer_journal_events
+        if isinstance(ev, dict)
         and ev.get("kind") == "fs_event"
         and _fs_event_is_move(ev)
         and "receipt.ok" in str(ev.get("path") or "")
-        for ev in observer_journal_events
-    )
+    ]
+    stage_journal_ok = len(stage_journal_evs) > 0
+    rename_journal_ok = len(rename_journal_evs) > 0
     if not stage_journal_ok or not rename_journal_ok:
         return {
             "reference_complete": False,
             "observer_coverage_ok": False,
             "workload_deviation": False,
             "reason": f"s03_journal_missing_file_events(stage={stage_journal_ok},rename={rename_journal_ok})",
-            "launcher_72a": la[0],
-            "launcher_72b": lb[0],
+            "launcher_72a": l_a,
+            "launcher_72b": l_b,
             "worker_72a": w_a,
             "worker_72b": w_b,
             "lab_out": lab_out,
         }
 
     deviations: list[str] = []
+    if l_a["exit_code"] != 0:
+        deviations.append(f"launcher_72a_exit={l_a['exit_code']}!=0")
+    if l_b["exit_code"] != 0:
+        deviations.append(f"launcher_72b_exit={l_b['exit_code']}!=0")
     if w_a["exit_code"] != 2:
         deviations.append(f"worker_72a_exit={w_a['exit_code']}!=2")
     if w_b["exit_code"] != 0:
         deviations.append(f"worker_72b_exit={w_b['exit_code']}!=0")
-    if f"pid={w_a['pid']}" not in str(stage_entry.get("text") or ""):
+
+    stage_txt = str(stage_entry.get("text") or "")
+    ok_txt = str(ok_entry.get("text") or "")
+    if not re.search(rf"\bpid={w_a['pid']}\b", stage_txt):
         deviations.append(f"stage_file_pid_mismatch(expected=pid={w_a['pid']})")
-    if f"pid={w_b['pid']}" not in str(ok_entry.get("text") or ""):
+    if not re.search(rf"\bpid={w_b['pid']}\b", ok_txt):
         deviations.append(f"receipt_ok_pid_mismatch(expected=pid={w_b['pid']})")
-    if not stage_entry.get("sha256") or not ok_entry.get("sha256"):
-        deviations.append("lab_out_missing_sha256")
+
+    stage_sha = str(stage_entry.get("sha256") or "").strip().lower()
+    ok_sha = str(ok_entry.get("sha256") or "").strip().lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", stage_sha) or not re.fullmatch(r"[0-9a-f]{64}", ok_sha):
+        deviations.append("lab_out_invalid_or_missing_sha256")
+    else:
+        if isinstance(stage_entry.get("size"), int) and stage_entry["size"] <= 400:
+            if hashlib.sha256(stage_txt.encode("utf-8")).hexdigest() != stage_sha:
+                deviations.append("stage_file_sha256_mismatch_content")
+        if isinstance(ok_entry.get("size"), int) and ok_entry["size"] <= 400:
+            if hashlib.sha256(ok_txt.encode("utf-8")).hexdigest() != ok_sha:
+                deviations.append("receipt_ok_sha256_mismatch_content")
+        j_stage_shas = {str(ev.get("sha256")).lower() for ev in stage_journal_evs if isinstance(ev.get("sha256"), str) and ev.get("sha256")}
+        if j_stage_shas and stage_sha not in j_stage_shas:
+            deviations.append("stage_file_sha256_mismatch_journal")
+        j_ok_shas = {str(ev.get("sha256")).lower() for ev in rename_journal_evs if isinstance(ev.get("sha256"), str) and ev.get("sha256")}
+        if j_ok_shas and ok_sha not in j_ok_shas:
+            deviations.append("receipt_ok_sha256_mismatch_journal")
 
     return {
         "reference_complete": True,

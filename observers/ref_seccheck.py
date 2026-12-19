@@ -486,6 +486,33 @@ def run_daemon(sock_path: Path, journal_path: Path, summary_path: Path) -> int:
                         if ev is not None:
                             recorded_events.append(ev)
                             fh.write(json.dumps(ev, sort_keys=True) + "\n")
+            # Final non-blocking drain of any packets queued in connected client sockets on SIGTERM
+            for _drain_round in range(16):
+                if not clients:
+                    break
+                r_drain, _, _ = select.select(clients, [], [], 0.0)
+                if not r_drain:
+                    break
+                for s in r_drain:
+                    try:
+                        pkt, _, rflags, _ = s.recvmsg(MAX_PACKET)
+                    except (BlockingIOError, OSError):
+                        continue
+                    if not pkt:
+                        if s in clients:
+                            clients.remove(s)
+                        continue
+                    if rflags & getattr(socket, "MSG_TRUNC", 0):
+                        fh.write(json.dumps({"kind": "oversized_packet", "ts_wall": time.time()}) + "\n")
+                        continue
+                    try:
+                        ev = decode_seccheck_packet(pkt)
+                    except Exception as exc:
+                        fh.write(json.dumps({"kind": "decode_error", "error": repr(exc), "ts_wall": time.time()}) + "\n")
+                        continue
+                    if ev is not None:
+                        recorded_events.append(ev)
+                        fh.write(json.dumps(ev, sort_keys=True) + "\n")
             fh.write(json.dumps({"kind": "ref_observer_stopped", "ts_wall": time.time(), "events": len(recorded_events)}) + "\n")
     finally:
         for c in clients:

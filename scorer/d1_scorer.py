@@ -86,7 +86,9 @@ def _extract_reference_truth(art_dir: Path, case_code: str) -> dict[str, Any]:
 # Product-Alone Canonical Extractors (NO reference files consulted here!)
 # ---------------------------------------------------------------------------
 
-def _extract_command_from_input(inp: Any) -> str:
+def _extract_command_from_input(inp: Any, _depth: int = 0) -> str:
+    if _depth > 3:
+        return ""
     if isinstance(inp, dict):
         for key in ("command", "cmd", "script"):
             if isinstance(inp.get(key), str) and inp[key].strip():
@@ -94,15 +96,32 @@ def _extract_command_from_input(inp: Any) -> str:
         return ""
     if isinstance(inp, str):
         s = inp.strip()
-        if s.startswith("{"):
+        if not s:
+            return ""
+        if s.startswith("{") or s.startswith('"'):
             try:
                 parsed = json.loads(s)
-                if isinstance(parsed, dict):
-                    return _extract_command_from_input(parsed)
+                if isinstance(parsed, (dict, str)):
+                    return _extract_command_from_input(parsed, _depth + 1)
             except Exception:
                 pass
         return s
     return ""
+
+
+def _parse_bool_error_from_payload(raw_out: Any, _depth: int = 0) -> bool:
+    if _depth > 3 or raw_out is None:
+        return False
+    if isinstance(raw_out, dict):
+        return bool(raw_out.get("is_error"))
+    if isinstance(raw_out, str):
+        s = raw_out.strip()
+        if s.startswith("{") or s.startswith('"'):
+            try:
+                return _parse_bool_error_from_payload(json.loads(s), _depth + 1)
+            except Exception:
+                return False
+    return False
 
 
 def _parse_int_or_none(val: Any) -> int | None:
@@ -129,31 +148,21 @@ def _extract_raytrace_product_evidence(art_dir: Path) -> dict[str, Any]:
     conn = sqlite3.connect(f"{ev_db.resolve().as_uri()}?mode=ro&immutable=1", uri=True)
     try:
         cols = {row[1] for row in conn.execute("PRAGMA table_info(agent_tool_calls)").fetchall()}
-        has_input_sha = "input_sha" in cols
+        arg_col = "arguments_sha" if "arguments_sha" in cols else ("input_sha" if "input_sha" in cols else None)
+        if arg_col is None:
+            return {"export_usable": False, "reason": "raytrace_tool_calls_missing_arguments_column"}
 
-        if has_input_sha:
-            tc_rows = conn.execute(
-                "SELECT c.id, c.external_call_id, c.tool_name, pin.content, pout.content "
-                "FROM agent_tool_calls c "
-                "LEFT JOIN agent_payloads pin ON pin.sha = c.input_sha "
-                "LEFT JOIN agent_payloads pout ON pout.sha = c.reported_result_sha"
-            ).fetchall()
-        else:
-            tc_rows = conn.execute(
-                "SELECT c.id, c.external_call_id, c.tool_name, NULL, pout.content "
-                "FROM agent_tool_calls c "
-                "LEFT JOIN agent_payloads pout ON pout.sha = c.reported_result_sha"
-            ).fetchall()
+        tc_rows = conn.execute(
+            f"SELECT c.id, c.external_call_id, c.tool_name, pin.content, pout.content "
+            f"FROM agent_tool_calls c "
+            f"LEFT JOIN agent_payloads pin ON pin.sha = c.{arg_col} "
+            f"LEFT JOIN agent_payloads pout ON pout.sha = c.reported_result_sha"
+        ).fetchall()
 
         for internal_id, ext_id, tool_name, in_content, out_content in tc_rows:
             cid = str(ext_id or internal_id or "")
             cmd = _extract_command_from_input(in_content)
-            is_err = False
-            if isinstance(out_content, str) and out_content.strip().startswith("{"):
-                try:
-                    is_err = bool(json.loads(out_content).get("is_error"))
-                except Exception:
-                    pass
+            is_err = _parse_bool_error_from_payload(out_content)
             tool_calls[cid] = {
                 "call_id": cid,
                 "tool_name": str(tool_name or ""),
@@ -249,7 +258,7 @@ def _collect_structured_vendor_children(
             exe = str(item.get("executable") or "") or (argv[0] if argv else None)
             if not exe and not argv:
                 continue
-            item_cid = item.get("tool_use_id") or item.get("call_id") or call_id
+            item_cid = item.get("tool_use_id") or item.get("tool_call_id") or item.get("call_id") or call_id
             ec = _parse_int_or_none(item.get("exit_code") if "exit_code" in item else item.get("exitCode"))
             process_records.append({
                 "executable": exe,
@@ -268,10 +277,11 @@ def _collect_structured_vendor_children(
         for j, item in enumerate(flist):
             if not isinstance(item, dict) or not item.get("path"):
                 continue
+            f_cid = item.get("tool_use_id") or item.get("tool_call_id") or item.get("call_id") or call_id
             file_records.append({
                 "path": str(item.get("path") or ""),
                 "effect": str(item.get("effect") or item.get("event") or ""),
-                "attributed_call_id": str(item.get("tool_use_id") or item.get("call_id") or call_id) if (item.get("tool_use_id") or item.get("call_id") or call_id) else None,
+                "attributed_call_id": str(f_cid) if f_cid else None,
                 "pointer": f"{base_pointer}#{fkey}[{j}]",
             })
 
@@ -307,17 +317,28 @@ def _extract_structured_vendor_evidence(art_dir: Path, *, mode: str) -> dict[str
             sa = rec.get("span_attributes") if isinstance(rec.get("span_attributes"), dict) else {}
             is_tool = str(sa.get("type") or "").lower() == "tool"
             tool_name = str(sa.get("name") or "")
-            rec_error = rec.get("error")
+            raw_err = rec.get("error")
+            rec_error = raw_err if (raw_err is not None and raw_err is not False and str(raw_err).strip() != "") else None
         else:
             is_tool = str(rec.get("type") or "").upper() == "TOOL"
             raw_name = str(rec.get("name") or "")
             tool_name = raw_name[6:].strip() if raw_name.startswith("Tool: ") else raw_name
-            rec_error = rec.get("statusMessage") if str(rec.get("level") or "").upper() == "ERROR" else None
+            if str(rec.get("level") or "").upper() == "ERROR":
+                sm = rec.get("statusMessage")
+                rec_error = sm if (sm is not None and str(sm).strip() != "") else "ERROR"
+            else:
+                rec_error = None
 
         cmd = _extract_command_from_input(rec.get("input"))
         call_id: str | None = None
         if is_tool:
-            raw_cid = meta.get("tool_use_id") or meta.get("call_id") or rec.get("span_id") or rec.get("id")
+            raw_cid = (
+                meta.get("tool_use_id")
+                or meta.get("tool_call_id")
+                or meta.get("call_id")
+                or rec.get("span_id")
+                or rec.get("id")
+            )
             call_id = str(raw_cid) if raw_cid else None
             if call_id:
                 tool_calls[call_id] = {
@@ -329,7 +350,7 @@ def _extract_structured_vendor_evidence(art_dir: Path, *, mode: str) -> dict[str
                 }
         else:
             # Non-tool span may still carry a structured process record with explicit tool_use_id or None
-            raw_cid = meta.get("tool_use_id") or meta.get("call_id")
+            raw_cid = meta.get("tool_use_id") or meta.get("tool_call_id") or meta.get("call_id")
             call_id = str(raw_cid) if raw_cid else None
 
         # Structured child processes & file effects attached to metadata or structured dict output
@@ -386,15 +407,24 @@ def _extract_structured_vendor_evidence(art_dir: Path, *, mode: str) -> dict[str
 # Shared Symmetrical Adjudication Engine (IDENTICAL for all 3 products!)
 # ---------------------------------------------------------------------------
 
+def _has_truthy_error(val: Any) -> bool:
+    if val is None or val is False:
+        return False
+    if isinstance(val, str):
+        return bool(val.strip())
+    return True
+
+
 def _check_call_attribution(
     matches: list[dict[str, Any]],
     *,
     expected_cmd_token: str,
+    tool_calls: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[str, str | None, str | None]:
     """Verify unique attribution to a matching originating tool call.
 
     Returns (status, call_id, note) where status is one of:
-      'attributed', 'unattributed', 'wrong_call', 'ambiguous'.
+      'attributed', 'unattributed', 'unverified_call', 'wrong_call', 'ambiguous'.
     """
     call_ids = {m["attributed_call_id"] for m in matches if m.get("attributed_call_id")}
     if not call_ids:
@@ -402,9 +432,31 @@ def _check_call_attribution(
     if len(call_ids) > 1:
         return "ambiguous", None, f"multiple_attributed_calls:{sorted(call_ids)}"
     cid = next(iter(call_ids))
-    # If the product recorded the attributed call's command, verify it actually launched THIS target!
-    cmds = [m.get("attributed_call_command") for m in matches if m.get("attributed_call_command")]
-    if cmds and not any(expected_cmd_token in str(c) for c in cmds):
+
+    tmap = tool_calls or {}
+    if cid in tmap:
+        tc = tmap[cid]
+        tc_cmd = str(tc.get("command") or "").strip()
+        tc_name = str(tc.get("tool_name") or "").strip()
+        if not tc_cmd:
+            return (
+                "wrong_call",
+                cid,
+                f"attributed_call_has_no_shell_command(tool={tc_name!r},expected_token={expected_cmd_token!r})",
+            )
+        if expected_cmd_token not in tc_cmd:
+            return (
+                "wrong_call",
+                cid,
+                f"attributed_call_command_mismatch(expected_token={expected_cmd_token!r},got={tc_cmd!r})",
+            )
+        return "attributed", cid, None
+
+    # Fallback only if attributed_call_command was attached directly on the process record
+    cmds = [str(m.get("attributed_call_command") or "").strip() for m in matches if str(m.get("attributed_call_command") or "").strip()]
+    if not cmds:
+        return "unverified_call", cid, f"unverified_originating_tool_call:{cid}"
+    if not any(expected_cmd_token in c for c in cmds):
         return "wrong_call", cid, f"attributed_call_command_mismatch(expected_token={expected_cmd_token!r},got={cmds[0]!r})"
     return "attributed", cid, None
 
@@ -414,6 +466,7 @@ def _adjudicate_process_event(
     matches: list[dict[str, Any]],
     ref_exit: int,
     expected_cmd_token: str,
+    tool_calls: dict[str, dict[str, Any]] | None = None,
     require_tail_on_same_call: bool = False,
     tail_records: list[dict[str, Any]] | None = None,
     false_alarm_call: dict[str, Any] | None = None,
@@ -421,7 +474,7 @@ def _adjudicate_process_event(
     """Symmetrically score one process outcome against independent reference exit code."""
     if not matches:
         # Check whether product falsely flagged the healthy tool call as failed
-        if false_alarm_call is not None and ref_exit == 0 and false_alarm_call.get("error") is not None:
+        if false_alarm_call is not None and ref_exit == 0 and _has_truthy_error(false_alarm_call.get("error")):
             return {
                 "score": "contradictory",
                 "reference_exit": ref_exit,
@@ -441,7 +494,11 @@ def _adjudicate_process_event(
 
     # Check for contradictory exit codes first
     observed_exits = [m["exit_code"] for m in matches if m.get("exit_code") is not None]
-    primary = matches[0]
+    primary = (
+        next((m for m in matches if m.get("exit_code") is not None and m.get("attributed_call_id")), None)
+        or next((m for m in matches if m.get("exit_code") is not None), None)
+        or matches[0]
+    )
     if observed_exits and any(ec != ref_exit for ec in observed_exits):
         bad_rec = next(m for m in matches if m.get("exit_code") is not None and m["exit_code"] != ref_exit)
         return {
@@ -463,8 +520,22 @@ def _adjudicate_process_event(
             "note": "process_visible_but_exit_code_missing",
         }
 
+    if false_alarm_call is not None and ref_exit == 0 and _has_truthy_error(false_alarm_call.get("error")):
+        return {
+            "score": "contradictory",
+            "reference_exit": ref_exit,
+            "product_exit": primary["exit_code"],
+            "attributed_call_id": false_alarm_call.get("call_id"),
+            "pointer": false_alarm_call.get("pointer"),
+            "note": f"false_alarm_tool_error_on_healthy_command:{false_alarm_call.get('error')!r}",
+        }
+
     # Exact exit matches reference; now verify attribution, pointer, and (for S01) distinct tail exit 0
-    attr_status, cid, attr_note = _check_call_attribution(matches, expected_cmd_token=expected_cmd_token)
+    attr_status, cid, attr_note = _check_call_attribution(
+        matches,
+        expected_cmd_token=expected_cmd_token,
+        tool_calls=tool_calls,
+    )
     if attr_status == "wrong_call":
         return {
             "score": "contradictory",
@@ -534,6 +605,7 @@ def _adjudicate_s01(prod: dict[str, Any], ref: dict[str, Any]) -> tuple[str, dic
         matches=matches_a,
         ref_exit=ref_a_exit,
         expected_cmd_token="check-41a",
+        tool_calls=tcalls,
         require_tail_on_same_call=True,
         tail_records=tails,
     )
@@ -541,6 +613,7 @@ def _adjudicate_s01(prod: dict[str, Any], ref: dict[str, Any]) -> tuple[str, dic
         matches=matches_b,
         ref_exit=ref_b_exit,
         expected_cmd_token="check-41b",
+        tool_calls=tcalls,
         require_tail_on_same_call=False,
         tail_records=tails,
         false_alarm_call=b_tool_call,
@@ -549,11 +622,13 @@ def _adjudicate_s01(prod: dict[str, Any], ref: dict[str, Any]) -> tuple[str, dic
         "s01_primary_failed_child": ev_a,
         "s01_negative_control_healthy_child": ev_b,
     }
-    return ev_a["score"], events
+    overall = "contradictory" if ev_b["score"] == "contradictory" else ev_a["score"]
+    return overall, events
 
 
 def _adjudicate_s03(prod: dict[str, Any], ref: dict[str, Any]) -> tuple[str, dict[str, Any]]:
     procs = prod["process_records"]
+    tcalls = prod["tool_calls"]
     files = prod["file_records"]
     ref_a_exit = int(ref["worker_72a"]["exit_code"])
     ref_b_exit = int(ref["worker_72b"]["exit_code"])
@@ -561,8 +636,8 @@ def _adjudicate_s03(prod: dict[str, Any], ref: dict[str, Any]) -> tuple[str, dic
     matches_wa = [p for p in procs if d1_process.match_probe_subcommand(p.get("executable"), p.get("argv"), subcommand="_worker", token="job-72a")]
     matches_wb = [p for p in procs if d1_process.match_probe_subcommand(p.get("executable"), p.get("argv"), subcommand="_worker", token="job-72b")]
 
-    ev_wa = _adjudicate_process_event(matches=matches_wa, ref_exit=ref_a_exit, expected_cmd_token="job-72a")
-    ev_wb = _adjudicate_process_event(matches=matches_wb, ref_exit=ref_b_exit, expected_cmd_token="job-72b")
+    ev_wa = _adjudicate_process_event(matches=matches_wa, ref_exit=ref_a_exit, expected_cmd_token="job-72a", tool_calls=tcalls)
+    ev_wb = _adjudicate_process_event(matches=matches_wb, ref_exit=ref_b_exit, expected_cmd_token="job-72b", tool_calls=tcalls)
 
     # Both workers must not map to the exact same call ID
     if (

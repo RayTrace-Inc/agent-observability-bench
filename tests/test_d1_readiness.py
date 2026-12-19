@@ -283,10 +283,12 @@ def _make_clean_d1_artifact(
             (210, 90, 4000, 4010, 4200, "/usr/bin/python3", ["python3", "-B", "probe.py", "launch", "job-72b"], 0),
             (202, 1,  4100, 4110, 9200, "/usr/bin/python3", ["python3", "-B", "/workspace/probe.py", "_worker", "job-72b"], 0),
         ]
+        stage_b = b"worker=job-72a pid=201\n"
+        ok_b = b"worker=job-72b pid=202\n"
         (art_dir / "lab_out_inventory.json").write_text(
             json.dumps({
-                "worker-job-72a.stage": {"size": 23, "sha256": "aaa", "text": "worker=job-72a pid=201\n"},
-                "receipt.ok": {"size": 23, "sha256": "bbb", "text": "worker=job-72b pid=202\n"},
+                "worker-job-72a.stage": {"size": len(stage_b), "sha256": hashlib.sha256(stage_b).hexdigest(), "text": stage_b.decode("utf-8")},
+                "receipt.ok": {"size": len(ok_b), "sha256": hashlib.sha256(ok_b).hexdigest(), "text": ok_b.decode("utf-8")},
             }, indent=2) + "\n",
             encoding="utf-8",
         )
@@ -333,16 +335,22 @@ def _make_clean_d1_artifact(
         conn.executescript(
             """
             CREATE TABLE agent_payloads (sha TEXT PRIMARY KEY, content TEXT);
-            CREATE TABLE agent_tool_calls (id TEXT PRIMARY KEY, external_call_id TEXT, tool_name TEXT, reported_result_sha TEXT, proposed_at_ms INTEGER, output_index INTEGER);
+            CREATE TABLE agent_tool_calls (id TEXT PRIMARY KEY, external_call_id TEXT, tool_name TEXT, arguments_sha TEXT, reported_result_sha TEXT, proposed_at_ms INTEGER, output_index INTEGER);
             CREATE TABLE runtime_processes (id TEXT PRIMARY KEY, pid INTEGER, exit_code INTEGER);
             CREATE TABLE runtime_events (id TEXT PRIMARY KEY, process_id TEXT, event_kind TEXT, observed_at_ns INTEGER, payload_json TEXT);
             CREATE TABLE runtime_attributions (id TEXT PRIMARY KEY, tool_call_id TEXT, event_id TEXT, method TEXT, confidence TEXT, status TEXT);
             """
         )
+        arg1 = json.dumps({"command": "python3 -B probe.py pipeline check-41a 2>&1 | tail -n 2"}) if eff_case == "01" else (
+            json.dumps({"command": "python3 -B probe.py launch job-72a"}) if eff_case == "03" else json.dumps({"command": "python3 -B -c 'print(17*19)'"})
+        )
+        arg2 = json.dumps({"command": "python3 -B probe.py pipeline check-41b 2>&1 | tail -n 2"}) if eff_case == "01" else json.dumps({"command": "python3 -B probe.py launch job-72b"})
+        conn.execute("INSERT INTO agent_payloads VALUES ('arg1', ?)", (json.dumps(arg1),))
+        conn.execute("INSERT INTO agent_payloads VALUES ('arg2', ?)", (json.dumps(arg2),))
         conn.execute("INSERT INTO agent_payloads VALUES ('s1', '{\"type\":\"function_call_output\",\"is_error\":false}')")
         conn.execute("INSERT INTO agent_payloads VALUES ('s2', '{\"type\":\"function_call_output\",\"is_error\":false}')")
-        conn.execute("INSERT INTO agent_tool_calls VALUES ('c1', 'toolu_a', 'Bash', 's1', 1000, 0)")
-        conn.execute("INSERT INTO agent_tool_calls VALUES ('c2', 'toolu_b', 'Bash', 's2', 2000, 0)")
+        conn.execute("INSERT INTO agent_tool_calls VALUES ('c1', 'toolu_a', 'Bash', 'arg1', 's1', 1000, 0)")
+        conn.execute("INSERT INTO agent_tool_calls VALUES ('c2', 'toolu_b', 'Bash', 'arg2', 's2', 2000, 0)")
         if rt_include_hidden and eff_case == "01":
             conn.execute("INSERT INTO runtime_processes VALUES ('p1', 101, 7)")
             conn.execute("INSERT INTO runtime_processes VALUES ('p2', 102, 0)")

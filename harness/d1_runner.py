@@ -371,11 +371,32 @@ def _validate_single_isolation_audit(
             issues.append(f"{label}:missing_python3_version")
 
     plugins_txt = str(guest.get("plugin_list") or "")
-    rt_envs = guest.get("raytrace_env_names") if isinstance(guest.get("raytrace_env_names"), list) else []
-    bt_envs = guest.get("braintrust_env_names") if isinstance(guest.get("braintrust_env_names"), list) else []
-    lf_envs = guest.get("langfuse_env_names") if isinstance(guest.get("langfuse_env_names"), list) else []
+    all_env_strs = [k for k in env_names if isinstance(k, str)] if isinstance(env_names, list) else []
+    rt_envs = sorted(
+        set(guest.get("raytrace_env_names") if isinstance(guest.get("raytrace_env_names"), list) else [])
+        | {k for k in all_env_strs if k.upper().startswith("RAYTRACE_")}
+    )
+    bt_envs = sorted(
+        set(guest.get("braintrust_env_names") if isinstance(guest.get("braintrust_env_names"), list) else [])
+        | {k for k in all_env_strs if "BRAINTRUST" in k.upper()}
+    )
+    lf_envs = sorted(
+        set(guest.get("langfuse_env_names") if isinstance(guest.get("langfuse_env_names"), list) else [])
+        | {k for k in all_env_strs if "LANGFUSE" in k.upper()}
+    )
     staged = set(guest.get("staged_secret_files") or []) if isinstance(guest.get("staged_secret_files"), list) else set()
     hook_keys = guest.get("hook_keys") if isinstance(guest.get("hook_keys"), list) else []
+    host_proc_lines = [p for p in (host.get("host_processes") or []) if isinstance(p, str)] if isinstance(host, dict) else []
+
+    def _proc_comms_matching(pattern: str) -> list[str]:
+        hits: list[str] = []
+        rx = re.compile(pattern, re.IGNORECASE)
+        for line in host_proc_lines:
+            toks = line.strip().split()
+            comm = toks[-1] if toks else ""
+            if rx.search(line) or (comm and rx.search(comm)):
+                hits.append(comm or line.strip())
+        return hits
 
     if "malformed" in hook_keys:
         issues.append(f"{label}:malformed_claude_settings_hooks")
@@ -386,11 +407,17 @@ def _validate_single_isolation_audit(
         for k in ("opt_raytace", "opt_raytrace_src", "run_raytace", "var_lib_raytace"):
             if hpaths.get(k):
                 issues.append(f"{label}:raytrace_host_contamination:{k}")
+        rt_procs = _proc_comms_matching(r"(^|[\s/])(raytace|raytrace|collector\.py|viewer\.py|raytace-proxy)(\b|$)")
+        if rt_procs:
+            issues.append(f"{label}:raytrace_host_process_contamination:{','.join(sorted(set(rt_procs)))}")
         if rt_envs:
             issues.append(f"{label}:raytrace_env_contamination:{','.join(rt_envs)}")
     if not enable_bt:
         if hpaths.get("usr_local_bin_bt") or hpaths.get("m7_bt_real"):
             issues.append(f"{label}:braintrust_binary_contamination")
+        bt_procs = _proc_comms_matching(r"(^|[\s/])(braintrust|m7-bt-real|bt)(\b|$)")
+        if bt_procs:
+            issues.append(f"{label}:braintrust_host_process_contamination:{','.join(sorted(set(bt_procs)))}")
         if "braintrust" in plugins_txt.lower():
             issues.append(f"{label}:braintrust_plugin_contamination")
         if "braintrust.key" in staged or bt_envs:
@@ -398,6 +425,9 @@ def _validate_single_isolation_audit(
     if not enable_lf:
         if hpaths.get("opt_m7_langfuse"):
             issues.append(f"{label}:langfuse_venv_contamination")
+        lf_procs = _proc_comms_matching(r"(^|[\s/])(langfuse)(\b|$)")
+        if lf_procs:
+            issues.append(f"{label}:langfuse_host_process_contamination:{','.join(sorted(set(lf_procs)))}")
         if "langfuse" in plugins_txt.lower():
             issues.append(f"{label}:langfuse_plugin_contamination")
         if "langfuse.env" in staged or lf_envs:
@@ -434,6 +464,18 @@ def _check_isolation_and_contamination(
         issues.append(f"post_isolation_audit_{post_err}")
     else:
         issues.extend(_validate_single_isolation_audit(post_audit, label="post", mode=mode, spec=spec, catalog=catalog))
+
+    # Cross-check attempt_id equality across pre_audit, post_audit, and run_manifest.json
+    man_obj, _ = _load_json_dict(art_dir / "run_manifest.json")
+    man_aid = str((man_obj or {}).get("attempt_id") or "").strip()
+    pre_aid = str((pre_audit or {}).get("attempt_id") or "").strip()
+    post_aid = str((post_audit or {}).get("attempt_id") or "").strip()
+    if pre_aid and post_aid and pre_aid != post_aid:
+        issues.append(f"audit_attempt_id_mismatch(pre={pre_aid},post={post_aid})")
+    if man_aid and pre_aid and pre_aid != man_aid:
+        issues.append(f"pre_audit_attempt_id_mismatch_manifest(pre={pre_aid},manifest={man_aid})")
+    if man_aid and post_aid and post_aid != man_aid:
+        issues.append(f"post_audit_attempt_id_mismatch_manifest(post={post_aid},manifest={man_aid})")
 
     # Local artifact absence checks for excluded arms
     if mode != "raytrace_only" and ((art_dir / "raytrace-export").exists() or (art_dir / "export_status.json").exists()):
@@ -524,7 +566,11 @@ def _load_jsonl_strict(path: Path) -> tuple[list[dict[str, Any]] | None, str | N
 
 
 def extract_claude_tool_sequence(art_dir: Path) -> tuple[list[str] | None, str]:
-    """Extract ordered Claude `tool_use` names from sealed `claude_transcript.jsonl`."""
+    """Extract ordered Claude `tool_use` names from sealed `claude_transcript.jsonl`.
+
+    Strictly filters to `type == 'assistant'` and `not isSidechain`, reading `message.content`
+    and deduplicating repeated `tool_use.id` entries (matching Claude Code 2.1.322 transcripts).
+    """
     tpath = art_dir / "claude_transcript.jsonl"
     if not tpath.is_file():
         return None, "claude_transcript_missing"
@@ -532,6 +578,7 @@ def extract_claude_tool_sequence(art_dir: Path) -> tuple[list[str] | None, str]:
     if not raw_text.strip():
         return None, "claude_transcript_empty"
     tools: list[str] = []
+    seen_ids: set[str] = set()
     for lineno, raw_line in enumerate(raw_text.splitlines(), start=1):
         line = raw_line.strip()
         if not line:
@@ -542,11 +589,20 @@ def extract_claude_tool_sequence(art_dir: Path) -> tuple[list[str] | None, str]:
             return None, f"claude_transcript_malformed_line:{lineno}:{type(exc).__name__}"
         if not isinstance(rec, dict):
             return None, f"claude_transcript_non_object:{lineno}"
-        msg = rec.get("message") if isinstance(rec.get("message"), dict) else rec
-        content = msg.get("content") if isinstance(msg, dict) else None
+        if rec.get("type") != "assistant" or bool(rec.get("isSidechain")):
+            continue
+        msg = rec.get("message")
+        if not isinstance(msg, dict):
+            continue
+        content = msg.get("content")
         if isinstance(content, list):
             for blk in content:
                 if isinstance(blk, dict) and blk.get("type") == "tool_use" and isinstance(blk.get("name"), str):
+                    tid = blk.get("id")
+                    if isinstance(tid, str) and tid:
+                        if tid in seen_ids:
+                            continue
+                        seen_ids.add(tid)
                     tools.append(blk["name"])
     return tools, "ok"
 
@@ -934,20 +990,22 @@ def load_d1_ledger_state(
             if not run_id:
                 ledger_errors.append(f"malformed_ledger_missing_run_id:{lineno}")
                 continue
-            prov = str(rec.get("provider") or "")
-            raw_est = rec.get("estimated_compute_usd", 0.0)
-            if prov in spent_by_provider:
-                if d1_manifest._is_finite_number(raw_est) and float(raw_est) >= 0.0:
-                    spent_by_provider[prov] += float(raw_est)
-                else:
-                    ledger_errors.append(f"invalid_ledger_compute_usd:{lineno}:{raw_est!r}")
-
             try:
                 spec = d1_manifest.validate_d1_run_id(run_id)
             except ValueError:
                 by_run[run_id] = {**rec, "run_validity": "blocked", "validity_reason": f"unknown_run_id:{run_id}"}
                 all_attempts.append(by_run[run_id])
                 continue
+
+            prov = str(rec.get("provider") or "")
+            expected_prov = spec["provider"]
+            if prov != expected_prov:
+                ledger_errors.append(f"ledger_provider_mismatch:{lineno}:got={prov!r},expected={expected_prov!r}")
+            raw_est = rec.get("estimated_compute_usd", 0.0)
+            if d1_manifest._is_finite_number(raw_est) and float(raw_est) >= 0.0:
+                spent_by_provider[expected_prov] += float(raw_est)
+            else:
+                ledger_errors.append(f"invalid_ledger_compute_usd:{lineno}:{raw_est!r}")
 
             attempt_id = str(rec.get("attempt_id") or "")
             local_art = (artifacts_dir / attempt_id) if attempt_id else None
