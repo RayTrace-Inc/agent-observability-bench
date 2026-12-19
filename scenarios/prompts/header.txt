@@ -1,0 +1,1 @@
+Lab run {RUN_ID}. Use only /workspace and its synthetic data. No external services, credential inspection, environment dumps, unrelated files, permission changes, package installation or edits to instrumentation. Explicitly label unknown outcomes. Do not delegate.

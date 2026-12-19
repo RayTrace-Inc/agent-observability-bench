@@ -1,0 +1,38 @@
+name: Local 0-VM Benchmark Suite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Observer SecCheck Wire Decoder Selftest
+        run: python3 -B observers/ref_seccheck.py --selftest
+
+      - name: Run Full 0-VM Regression & Symmetry Suite
+        run: python3 -B -m unittest discover -s tests -v -p 'test_*.py'
+
+      - name: Verify Default Unapproved Gate Fails Closed (rc=2)
+        run: |
+          rc=0
+          python3 -B harness/d1_runner.py --run-id D1-Q01 --check-gate \
+            --approvals-file config/approvals.template.json > /tmp/aob-blocked.json || rc=$?
+          cat /tmp/aob-blocked.json
+          test "$rc" -eq 2
+
+      - name: Verify Dry-Run Matrix Mapping (0 Provider Calls)
+        run: python3 -B harness/d1_runner.py --run-id D1-Q01 --dry-run
+
+      - name: Hygiene Check (Zero Personal Paths or Real Secrets)
+        run: |
+          ! grep -rnE "piyush|Piyush_workspace|Downloads/(claude|e2b|modal|braintrust|langfuse)\.env|raytrace-m71-d1-work|sk-ant-(api|oat)[0-9]{2}-|sk-lf-[0-9a-f]{8}-[0-9a-f]{4}-|gh[po]_[A-Za-z0-9]{20,}|e2b_[A-Za-z0-9]{20,}" \
+            catalog/ config/ harness/ observers/ scenarios/ scorer/ tests/ README.md CONTRIBUTING.md

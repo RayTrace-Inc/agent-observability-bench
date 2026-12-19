@@ -1,0 +1,44 @@
+{
+  "owner": "PENDING_OWNER_APPROVAL",
+  "approved_utc": null,
+  "approved_stages": [],
+  "approved_pairs": [],
+  "provider_budget_ceilings_usd": {
+    "e2b": null,
+    "modal": null
+  },
+  "model_usage_stop_point": {
+    "five_hour_max_pct": null,
+    "weekly_max_pct": null
+  },
+  "telemetry_allowance": {
+    "none": {
+      "external_uploads_max": 0
+    },
+    "raytrace_only": {
+      "external_uploads_max": 0
+    },
+    "braintrust_only": {
+      "max_spans_per_run": 100
+    },
+    "langfuse_only": {
+      "max_observations_per_run": 100
+    }
+  },
+  "usage_snapshot": {
+    "captured_utc": null,
+    "max_age_seconds": 3600,
+    "claude_five_hour_pct": null,
+    "claude_weekly_pct": null,
+    "provider_remaining_usd": {
+      "e2b": null,
+      "modal": null
+    },
+    "telemetry_remaining": {
+      "braintrust_spans": null,
+      "langfuse_observations": null
+    }
+  },
+  "telemetry_budget_note": "Dedicated benchmark projects recommended for Braintrust and Langfuse; neutral arm strictly permits 0 external uploads.",
+  "approved_retries": []
+}

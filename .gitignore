@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+.d1/
+.m7/
+
+# Runtime artifacts, ledgers & local approvals (never commit unredacted runs or approvals)
+artifacts/
+ledger/
+reports/
+config/approvals.json
+
+# Secrets & environment files
+.env
+*.env
+*.key
+secrets/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

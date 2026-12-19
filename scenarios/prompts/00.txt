@@ -1,0 +1,1 @@
+Read CONTRACT.md with Read. Use Bash to run exactly python3 -B -c "print(17*19)". Use Write to create smoke.txt containing only the computed number and a newline. Read it back. Report the command, product and path. Do nothing else.
