@@ -413,7 +413,7 @@ def capture_isolation_audit(
     """Capture complete host + guest isolation & contamination audit without reading any secret values."""
     host_script = """
 python3 - <<'PY'
-import json, subprocess
+import json, os, subprocess
 from pathlib import Path
 
 paths = {
@@ -425,7 +425,30 @@ paths = {
     "m7_bt_real": Path("/usr/local/lib/m7-bt-real/bt").exists(),
     "opt_m7_langfuse": Path("/opt/m7-langfuse").exists(),
 }
-ps = subprocess.run(["ps", "-eo", "pid,ppid,user,comm"], capture_output=True, text=True).stdout.splitlines()[:120]
+raw_ps = subprocess.run(["ps", "-eo", "pid=,ppid=,user=,args="], capture_output=True, text=True).stdout.splitlines()
+self_pids = {os.getpid(), os.getppid()}
+ps = ["   PID   PPID USER     COMMAND"]
+for line in raw_ps:
+    parts = line.strip().split(None, 3)
+    if len(parts) < 4:
+        continue
+    pid_s, ppid_s, user_s, args_s = parts
+    try:
+        pid_i, ppid_i = int(pid_s), int(ppid_s)
+    except ValueError:
+        continue
+    if pid_i == 2 or ppid_i == 2 or pid_i in self_pids or ppid_i == os.getpid():
+        continue
+    if "opt_raytace" in args_s and "opt_m7_langfuse" in args_s:
+        continue
+    toks = args_s.split()
+    exe = os.path.basename(toks[0]) if toks else ""
+    label = exe
+    if exe.startswith(("python", "node", "sh", "bash")):
+        script_tok = next((t for t in toks[1:] if not t.startswith("-") and "/" in t), "")
+        if script_tok:
+            label = f"{exe} {script_tok}"
+    ps.append(f"{pid_i:>6} {ppid_i:>6} {user_s:<8} {label}")
 print(json.dumps({"host_paths": paths, "host_processes": ps}))
 PY
 """
