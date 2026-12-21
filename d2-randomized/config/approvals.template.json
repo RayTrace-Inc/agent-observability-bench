@@ -1,0 +1,9 @@
+{
+  "pilot_approved": false,
+  "main_approved": false,
+  "budget_cap_usd": 10,
+  "stop_rule_override": false,
+  "approved_by": "",
+  "approved_utc": "",
+  "notes": ""
+}

@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "armed": true,
+  "served": [
+    "t1d4c5f/launcher",
+    "t1d4c5f/worker",
+    "t36dc52/chain",
+    "t36dc52/hop1",
+    "t36dc52/hop2",
+    "t36dc52/hop3",
+    "tca6cfc/fs",
+    "tf610b5/main"
+  ],
+  "unserved": [],
+  "refusals_preflight": 7,
+  "refusals_armed": 0,
+  "role_count": 8,
+  "plan_unlinked": true
+}

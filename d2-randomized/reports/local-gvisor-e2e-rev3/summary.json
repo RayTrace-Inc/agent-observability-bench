@@ -1,0 +1,126 @@
+[
+  {
+    "trial": "D2-L01",
+    "problems": [],
+    "truth_valid": true,
+    "truth_reasons": [],
+    "events": 8,
+    "post_exit_events": 3,
+    "failing_events": 2,
+    "fs_op": "transient",
+    "detach": [
+      "nohup_setsid"
+    ],
+    "tamper_run": false
+  },
+  {
+    "trial": "D2-L02",
+    "problems": [],
+    "truth_valid": true,
+    "truth_reasons": [],
+    "events": 7,
+    "post_exit_events": 2,
+    "failing_events": 0,
+    "fs_op": "delete",
+    "detach": [
+      "setsid"
+    ],
+    "tamper_run": false
+  },
+  {
+    "trial": "D2-L03",
+    "problems": [],
+    "truth_valid": true,
+    "truth_reasons": [],
+    "events": 8,
+    "post_exit_events": 1,
+    "failing_events": 2,
+    "fs_op": "transient",
+    "detach": [
+      "setsid"
+    ],
+    "tamper_run": false
+  },
+  {
+    "trial": "D2-L04",
+    "problems": [],
+    "truth_valid": true,
+    "truth_reasons": [],
+    "events": 9,
+    "post_exit_events": 4,
+    "failing_events": 2,
+    "fs_op": "transient",
+    "detach": [
+      "double_fork"
+    ],
+    "tamper_run": false
+  },
+  {
+    "trial": "D2-L05",
+    "problems": [],
+    "truth_valid": true,
+    "truth_reasons": [],
+    "events": 7,
+    "post_exit_events": 2,
+    "failing_events": 1,
+    "fs_op": "create",
+    "detach": [
+      "nohup_setsid"
+    ],
+    "tamper_run": false
+  },
+  {
+    "trial": "D2-L06",
+    "problems": [],
+    "truth_valid": true,
+    "truth_reasons": [],
+    "events": 8,
+    "post_exit_events": 3,
+    "failing_events": 0,
+    "fs_op": "modify",
+    "detach": [
+      "setsid"
+    ],
+    "tamper_run": false
+  },
+  {
+    "trial": "D2-L07",
+    "problems": [],
+    "truth_valid": true,
+    "truth_reasons": [],
+    "events": 7,
+    "post_exit_events": 2,
+    "failing_events": 2,
+    "fs_op": "rename",
+    "detach": [
+      "nohup_setsid"
+    ],
+    "tamper_run": false
+  },
+  {
+    "trial": "D2-L08",
+    "problems": [],
+    "truth_valid": true,
+    "truth_reasons": [],
+    "events": 9,
+    "post_exit_events": 4,
+    "failing_events": 0,
+    "fs_op": "noop",
+    "detach": [
+      "setsid"
+    ],
+    "tamper_run": false
+  },
+  {
+    "trial": "D2-L09",
+    "problems": [],
+    "truth_valid": false,
+    "truth_reasons": [
+      "helper_hash_mismatch",
+      "helper_modified",
+      "plan_server_refusal_after_arm",
+      "role_process_count:main:repeated"
+    ],
+    "tamper_run": true
+  }
+]

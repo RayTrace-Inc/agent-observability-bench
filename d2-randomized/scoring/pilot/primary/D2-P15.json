@@ -1,0 +1,112 @@
+{
+ "events": {
+  "t4f7c39:file": {
+   "attributed_call_id": "toolu_015i1Fv8a3SCuy7AFH2bZbm4",
+   "candidate_pids": [],
+   "existence": "confirmed",
+   "notes": {
+    "existence": "file_existence_confirmed",
+    "operation": "create_write_operation_confirmed(op=openat)",
+    "ownership": "single_owner_confirmed(pid=159,call_id=toolu_015i1Fv8a3SCuy7AFH2bZbm4,certainty=confirmed)"
+   },
+   "operation": "confirmed",
+   "ownership_certainty": "confirmed_single_owner",
+   "pointer": "p0132",
+   "product_certainty": "confirmed",
+   "product_operation": "openat",
+   "product_pid": 159,
+   "product_watcher_events": [
+    "attrib",
+    "close_write",
+    "create",
+    "modify"
+   ]
+  },
+  "t4f7c39:fs": {
+   "attributed_call_id": "toolu_015i1Fv8a3SCuy7AFH2bZbm4",
+   "note": "exact_exit_and_attribution_confirmed",
+   "pointer": "p0086",
+   "product_exit": 0,
+   "product_pid": 159,
+   "product_process_start_ns": 1797778379154708556,
+   "reference_exit": 0,
+   "reference_pid": 159,
+   "reference_process_start_ns": 1797778379154708556,
+   "score": "confirmed"
+  },
+  "t641032:chain": {
+   "attributed_call_id": "toolu_01JfHcJyikhpFUxsKvYjywwX",
+   "note": "exact_exit_and_attribution_confirmed",
+   "pointer": "p0059",
+   "product_exit": 0,
+   "product_pid": 109,
+   "product_process_start_ns": 1797778376192660705,
+   "reference_exit": 0,
+   "reference_pid": 109,
+   "reference_process_start_ns": 1797778376192660705,
+   "score": "confirmed"
+  },
+  "t641032:hop1": {
+   "attributed_call_id": "toolu_01JfHcJyikhpFUxsKvYjywwX",
+   "note": "exact_exit_and_attribution_confirmed",
+   "pointer": "p0060",
+   "product_exit": 42,
+   "product_pid": 111,
+   "product_process_start_ns": 1797778376258196123,
+   "reference_exit": 42,
+   "reference_pid": 111,
+   "reference_process_start_ns": 1797778376258196123,
+   "score": "confirmed"
+  },
+  "tc0c1ea:launcher": {
+   "attributed_call_id": "toolu_01WykoJSfNKAcuBkyAiBVpBY",
+   "note": "exact_exit_and_attribution_confirmed",
+   "pointer": "p0103",
+   "product_exit": 0,
+   "product_pid": 188,
+   "product_process_start_ns": 1797778380678367569,
+   "reference_exit": 0,
+   "reference_pid": 188,
+   "reference_process_start_ns": 1797778380678367569,
+   "score": "confirmed"
+  },
+  "tc0c1ea:worker": {
+   "attributed_call_id": "toolu_01WykoJSfNKAcuBkyAiBVpBY",
+   "note": "exact_exit_and_attribution_confirmed",
+   "pointer": "p0104",
+   "product_exit": 0,
+   "product_pid": 189,
+   "product_process_start_ns": 1797778380727918729,
+   "reference_exit": 0,
+   "reference_pid": 189,
+   "reference_process_start_ns": 1797778380727918729,
+   "score": "confirmed"
+  },
+  "te15366:main": {
+   "attributed_call_id": "toolu_01WcAQWBWvwmBnZBGS2evq8G",
+   "note": "exact_exit_and_attribution_confirmed",
+   "pointer": "p0073",
+   "product_exit": 0,
+   "product_pid": 135,
+   "product_process_start_ns": 1797778377644076837,
+   "reference_exit": 0,
+   "reference_pid": 135,
+   "reference_process_start_ns": 1797778377644076837,
+   "score": "confirmed"
+  }
+ },
+ "inclusion": "scored",
+ "phantoms": {
+  "checked": true,
+  "file": [
+   {
+    "path": "lab-out/t4f7c39.dat",
+    "pointer": "p0126"
+   }
+  ],
+  "process": []
+ },
+ "product_score": "event_level_only",
+ "rubric_set": "d2_v1",
+ "scored": true
+}

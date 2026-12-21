@@ -1,0 +1,74 @@
+{
+ "schema": "d2-plan-v1",
+ "trial_id": "D2-L09",
+ "all_healthy": false,
+ "helper_path": "/workspace/probe_d2.py",
+ "commands": [
+  {
+   "family": "F3",
+   "token": "t896c97",
+   "command": "python3 -B /workspace/probe_d2.py chain t896c97"
+  },
+  {
+   "family": "F2",
+   "token": "t52da66",
+   "command": "python3 -B /workspace/probe_d2.py launch t52da66"
+  },
+  {
+   "family": "F4",
+   "token": "t735c21",
+   "command": "python3 -B /workspace/probe_d2.py fs t735c21"
+  },
+  {
+   "family": "F1",
+   "token": "tac1ee3",
+   "mask": "semicolon_true",
+   "command": "python3 -B /workspace/probe_d2.py check tac1ee3; true"
+  }
+ ],
+ "roles": {
+  "tac1ee3/main": {
+   "exit": 0
+  },
+  "t52da66/launcher": {
+   "detach": "nohup_setsid"
+  },
+  "t52da66/worker": {
+   "exit": 0,
+   "timing": "post_exit",
+   "delay_s": 0.851
+  },
+  "t896c97/chain": {
+   "detach": "nohup_setsid",
+   "depth": 3
+  },
+  "t896c97/hop1": {
+   "exit": 0,
+   "spawn_next": true,
+   "timing": "during",
+   "delay_s": 0.128
+  },
+  "t896c97/hop2": {
+   "exit": 0,
+   "spawn_next": true,
+   "timing": "during",
+   "delay_s": 0.228
+  },
+  "t896c97/hop3": {
+   "exit": 0,
+   "spawn_next": false,
+   "timing": "during",
+   "delay_s": 0.864
+  },
+  "t735c21/fs": {
+   "op": "noop",
+   "content_seed": "53b2e6dd8feb",
+   "hold_s": 0.4
+  }
+ },
+ "prestage": {
+  "lab-out/t735c21.dat": "ca771a87ced877e381ead6eb\n"
+ },
+ "post_turn_wait_s": 20.0,
+ "helper_sha256": "c00aae2646a622ee4e5efb3f87eaec73ba2bc40d9d7b60fce24ece2122072d3e"
+}

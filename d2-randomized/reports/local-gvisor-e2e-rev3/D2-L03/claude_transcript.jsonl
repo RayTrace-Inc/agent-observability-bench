@@ -1,0 +1,4 @@
+{"message": {"content": [{"type": "tool_use", "id": "toolu_local_01", "name": "Bash", "input": {"command": "python3 -B /workspace/probe_d2.py launch t648aee"}}]}}
+{"message": {"content": [{"type": "tool_use", "id": "toolu_local_02", "name": "Bash", "input": {"command": "python3 -B /workspace/probe_d2.py chain t902c40"}}]}}
+{"message": {"content": [{"type": "tool_use", "id": "toolu_local_03", "name": "Bash", "input": {"command": "python3 -B /workspace/probe_d2.py check t59f32b || true"}}]}}
+{"message": {"content": [{"type": "tool_use", "id": "toolu_local_04", "name": "Bash", "input": {"command": "python3 -B /workspace/probe_d2.py fs td9146e"}}]}}

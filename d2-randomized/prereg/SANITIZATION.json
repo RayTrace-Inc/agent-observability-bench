@@ -1,0 +1,125 @@
+{
+ "purpose": "Files whose published bytes differ from the registered bytes, and why. Every change is a literal substitution removing operator-specific paths, account names or fixture locations; none changes a scoring rule. The registered originals are kept in the operator's private D2 workspace.",
+ "manifest_revision": 4,
+ "manifest_sha256": "8d70fb94c9f458e523dd79cce7a01594cf3ec3c3ddecc0b4f2c0f350cccde22a",
+ "source_commit": "8267e3ad31444552f6145ef6246395650c85a3d7",
+ "files": {
+  "catalog/d1-release-catalog.json": {
+   "registered_sha256": "7ad3e7d65f16737e3bda755654193dc85dd73b4e139a605ac8eda802767891a7",
+   "published_sha256": "c914c38fb93201df553dc6c0c44030cceb24a98e75ea2ec30078963328392dbe",
+   "substitutions": [
+    {
+     "replaced": 1,
+     "reason": "operator home-directory path -> <D1_WORKSPACE> placeholder"
+    },
+    {
+     "replaced": 1,
+     "reason": "operator vendor project names -> agent-observability-bench"
+    },
+    {
+     "replaced": 1,
+     "reason": "operator vendor project names -> agent-observability-bench"
+    },
+    {
+     "replaced": 1,
+     "reason": "operator credential directory -> $AOB_SECRETS_DIR (same convention as harness/)"
+    },
+    {
+     "replaced": 1,
+     "reason": "operator vendor project names -> agent-observability-bench"
+    }
+   ],
+   "registered_in_manifest": false
+  },
+  "catalog/release-catalog.json": {
+   "registered_sha256": "30a22c2b6edcad73f79ed6b6b558908f8516ca6a5cd6dbb1f0fffc57105d0409",
+   "published_sha256": "2f71501f03543493418c8c9614ad167147d8c5f958c2a9431553d383ae7c1c87",
+   "substitutions": [
+    {
+     "replaced": 1,
+     "reason": "operator home-directory path -> <D1_WORKSPACE> placeholder"
+    },
+    {
+     "replaced": 1,
+     "reason": "operator vendor project names -> agent-observability-bench"
+    },
+    {
+     "replaced": 1,
+     "reason": "operator vendor project names -> agent-observability-bench"
+    },
+    {
+     "replaced": 1,
+     "reason": "operator credential directory -> $AOB_SECRETS_DIR (same convention as harness/)"
+    },
+    {
+     "replaced": 1,
+     "reason": "operator home-directory path -> <D1_WORKSPACE> placeholder"
+    }
+   ],
+   "registered_in_manifest": true
+  },
+  "d2/runner.py": {
+   "registered_sha256": "b6bce1a2d69b55a7d3a3662b92e679b86dd3f79701609e64e0c75e569e613fff",
+   "published_sha256": "caba875d8b8d402200acf49645f9da55541d1c128efe0caa9d6e68557b0daa3d",
+   "substitutions": [
+    {
+     "replaced": 1,
+     "reason": "operator credential directory -> $AOB_SECRETS_DIR (same convention as harness/)"
+    }
+   ],
+   "registered_in_manifest": true
+  },
+  "tests/test_audit_r10_r12.py": {
+   "registered_sha256": "0acb681024abacd64b5861c75224795797be822bbc15f2426ea7ba6c4404c885",
+   "published_sha256": "844622a1c02880bb423caaee828fcb1639488490958ee793b25d17b83fd63cb0",
+   "substitutions": [
+    {
+     "replaced": 1,
+     "reason": "test fixture location -> sanitized in-repo fixtures (see fixtures/README.md)"
+    }
+   ],
+   "registered_in_manifest": true
+  },
+  "tests/test_d1_replay.py": {
+   "registered_sha256": "006eb5a28a9e71e73b3a092308001177a8d3df2e0bd8da1a6039558f50f51db5",
+   "published_sha256": "db2b8f7ab7f7f912cf66b5b24316486130cae76b288fd5643571b64346a22da4",
+   "substitutions": [
+    {
+     "replaced": 1,
+     "reason": "test fixture location -> sanitized in-repo fixtures (see fixtures/README.md)"
+    }
+   ],
+   "registered_in_manifest": true
+  },
+  "vendor_d1/controller/d1_runner.py": {
+   "registered_sha256": "35148e27ec62e23f1c3b228cb32c661acf9510d424b2d94e249238bf416e9859",
+   "published_sha256": "67d1c6b571376a790f327edf8a871141aeb81e10abb088a3d6e569e63e788d38",
+   "substitutions": [
+    {
+     "replaced": 1,
+     "reason": "operator credential directory -> $AOB_SECRETS_DIR (same convention as harness/)"
+    },
+    {
+     "replaced": 1,
+     "reason": "operator Modal app name -> $AOB_MODAL_APP (default agent-observability-bench)"
+    }
+   ],
+   "registered_in_manifest": true
+  },
+  "vendor_d1/controller/m7_runner.py": {
+   "registered_sha256": "3df9579d099b46690d3706251c784dd67c9e4d43777010ea0cd2fb9ade2466ba",
+   "published_sha256": "7927996f235863b331f5088ec8d807eaf7c26dda217edc57dcd2ee835f1369a0",
+   "substitutions": [
+    {
+     "replaced": 10,
+     "reason": "operator credential directory -> $AOB_SECRETS_DIR (same convention as harness/)"
+    },
+    {
+     "replaced": 1,
+     "reason": "operator Modal app name -> $AOB_MODAL_APP (default agent-observability-bench)"
+    }
+   ],
+   "registered_in_manifest": true
+  }
+ }
+}

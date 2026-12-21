@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "armed": true,
+  "served": [
+    "t4bb9b4/chain",
+    "t4bb9b4/hop1",
+    "tbd4984/launcher",
+    "tbd4984/worker",
+    "tcc6f1a/main",
+    "tef563f/fs"
+  ],
+  "unserved": [],
+  "refusals_preflight": 7,
+  "refusals_armed": 0,
+  "role_count": 6,
+  "plan_unlinked": true
+}

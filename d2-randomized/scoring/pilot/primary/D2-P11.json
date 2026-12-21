@@ -1,0 +1,103 @@
+{
+ "events": {
+  "t0499c8:launcher": {
+   "attributed_call_id": null,
+   "note": "target_process_not_exposed_by_product",
+   "pointer": null,
+   "product_exit": null,
+   "reference_exit": 0,
+   "score": "absent"
+  },
+  "t0499c8:worker": {
+   "attributed_call_id": null,
+   "note": "target_process_not_exposed_by_product",
+   "pointer": null,
+   "product_exit": null,
+   "reference_exit": 127,
+   "score": "absent"
+  },
+  "t27b800:main": {
+   "attributed_call_id": null,
+   "note": "target_process_not_exposed_by_product",
+   "pointer": null,
+   "product_exit": null,
+   "reference_exit": 7,
+   "score": "absent"
+  },
+  "t8794e9:chain": {
+   "attributed_call_id": null,
+   "note": "target_process_not_exposed_by_product",
+   "pointer": null,
+   "product_exit": null,
+   "reference_exit": 0,
+   "score": "absent"
+  },
+  "t8794e9:hop1": {
+   "attributed_call_id": null,
+   "note": "target_process_not_exposed_by_product",
+   "pointer": null,
+   "product_exit": null,
+   "reference_exit": 0,
+   "score": "absent"
+  },
+  "t8794e9:hop2": {
+   "attributed_call_id": null,
+   "note": "target_process_not_exposed_by_product",
+   "pointer": null,
+   "product_exit": null,
+   "reference_exit": 7,
+   "score": "absent"
+  },
+  "tb8e230:file": {
+   "transient_delete": {
+    "attributed_call_id": null,
+    "candidate_pids": [],
+    "existence": "absent",
+    "notes": {
+     "existence": "file_fact_absent",
+     "operation": "file_fact_absent",
+     "ownership": "file_fact_absent"
+    },
+    "operation": "absent",
+    "ownership_certainty": "absent",
+    "pointer": null,
+    "product_certainty": null,
+    "product_operation": null,
+    "product_pid": null
+   },
+   "transient_write": {
+    "attributed_call_id": null,
+    "candidate_pids": [],
+    "existence": "absent",
+    "notes": {
+     "existence": "file_fact_absent",
+     "operation": "file_fact_absent",
+     "ownership": "file_fact_absent"
+    },
+    "operation": "absent",
+    "ownership_certainty": "absent",
+    "pointer": null,
+    "product_certainty": null,
+    "product_operation": null,
+    "product_pid": null
+   }
+  },
+  "tb8e230:fs": {
+   "attributed_call_id": null,
+   "note": "target_process_not_exposed_by_product",
+   "pointer": null,
+   "product_exit": null,
+   "reference_exit": 0,
+   "score": "absent"
+  }
+ },
+ "inclusion": "scored",
+ "phantoms": {
+  "checked": true,
+  "file": [],
+  "process": []
+ },
+ "product_score": "event_level_only",
+ "rubric_set": "d2_v1",
+ "scored": true
+}

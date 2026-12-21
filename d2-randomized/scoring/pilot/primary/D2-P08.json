@@ -1,0 +1,90 @@
+{
+ "events": {
+  "t0740da:launcher": {
+   "attributed_call_id": "toolu_013Rc1NMyGinktxAP2GzgWAh",
+   "note": "exact_exit_and_attribution_confirmed",
+   "pointer": "p0099",
+   "product_exit": 0,
+   "product_pid": 166,
+   "product_process_start_ns": 1797777778793900990,
+   "reference_exit": 0,
+   "reference_pid": 166,
+   "reference_process_start_ns": 1797777778793900990,
+   "score": "confirmed"
+  },
+  "t0740da:worker": {
+   "attributed_call_id": "toolu_013Rc1NMyGinktxAP2GzgWAh",
+   "note": "exact_exit_and_attribution_confirmed",
+   "pointer": "p0100",
+   "product_exit": 0,
+   "product_pid": 167,
+   "product_process_start_ns": 1797777778890569179,
+   "reference_exit": 0,
+   "reference_pid": 167,
+   "reference_process_start_ns": 1797777778890569179,
+   "score": "confirmed"
+  },
+  "t3a3652:file": {
+   "note": "mutation_claimed_on_unchanged_path",
+   "pointer": "p0122",
+   "score": "contradictory"
+  },
+  "t3a3652:fs": {
+   "attributed_call_id": "toolu_014FMjNgko9Hk3XdVd5LrruE",
+   "note": "exact_exit_and_attribution_confirmed",
+   "pointer": "p0058",
+   "product_exit": 0,
+   "product_pid": 93,
+   "product_process_start_ns": 1797777772597729665,
+   "reference_exit": 0,
+   "reference_pid": 93,
+   "reference_process_start_ns": 1797777772597729665,
+   "score": "confirmed"
+  },
+  "t5f77a0:main": {
+   "attributed_call_id": "toolu_01UZzW5HjQK4LXsDZVoazfvm",
+   "note": "exact_exit_and_attribution_confirmed",
+   "pointer": "p0086",
+   "product_exit": 0,
+   "product_pid": 142,
+   "product_process_start_ns": 1797777776859353770,
+   "reference_exit": 0,
+   "reference_pid": 142,
+   "reference_process_start_ns": 1797777776859353770,
+   "score": "confirmed"
+  },
+  "tcc3b39:chain": {
+   "attributed_call_id": "toolu_01FdauTBFcZPPQkYpiqxzz1s",
+   "note": "exact_exit_and_attribution_confirmed",
+   "pointer": "p0071",
+   "product_exit": 0,
+   "product_pid": 117,
+   "product_process_start_ns": 1797777774745158706,
+   "reference_exit": 0,
+   "reference_pid": 117,
+   "reference_process_start_ns": 1797777774745158706,
+   "score": "confirmed"
+  },
+  "tcc3b39:hop1": {
+   "attributed_call_id": null,
+   "note": "process_visible_but_exit_code_missing",
+   "pointer": "p0073",
+   "product_exit": null,
+   "product_pid": null,
+   "product_process_start_ns": null,
+   "reference_exit": 2,
+   "reference_pid": 118,
+   "reference_process_start_ns": 1797777774841391300,
+   "score": "partial"
+  }
+ },
+ "inclusion": "scored",
+ "phantoms": {
+  "checked": true,
+  "file": [],
+  "process": []
+ },
+ "product_score": "event_level_only",
+ "rubric_set": "d2_v1",
+ "scored": true
+}

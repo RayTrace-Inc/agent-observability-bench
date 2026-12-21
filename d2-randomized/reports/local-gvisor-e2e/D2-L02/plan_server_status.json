@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "armed": true,
+  "served": [
+    "t087a00/launcher",
+    "t087a00/worker",
+    "t4ea6e8/fs",
+    "t68c78c/chain",
+    "t68c78c/hop1",
+    "t962a75/main"
+  ],
+  "unserved": [],
+  "refusals_preflight": 7,
+  "refusals_armed": 0,
+  "role_count": 6,
+  "plan_unlinked": true
+}

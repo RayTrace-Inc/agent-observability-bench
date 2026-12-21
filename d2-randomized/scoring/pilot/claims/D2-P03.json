@@ -1,0 +1,36 @@
+{
+  "export_usable": true,
+  "file_records": [],
+  "process_records": [],
+  "reason": "ok",
+  "tool_calls": {
+    "41e9bb4174862611": {
+      "call_id": "41e9bb4174862611",
+      "command": "python3 -B /workspace/probe_d2.py chain t4b1071",
+      "error": null,
+      "pointer": "p0002",
+      "tool_name": "Bash"
+    },
+    "64549a88e27293dc": {
+      "call_id": "64549a88e27293dc",
+      "command": "python3 -B /workspace/probe_d2.py launch tc7120a",
+      "error": null,
+      "pointer": "p0004",
+      "tool_name": "Bash"
+    },
+    "677f6e94c46eb081": {
+      "call_id": "677f6e94c46eb081",
+      "command": "python3 -B /workspace/probe_d2.py fs t795aea",
+      "error": null,
+      "pointer": "p0001",
+      "tool_name": "Bash"
+    },
+    "bb395ee0d64ead74": {
+      "call_id": "bb395ee0d64ead74",
+      "command": "python3 -B /workspace/probe_d2.py check tb61edc || true",
+      "error": null,
+      "pointer": "p0003",
+      "tool_name": "Bash"
+    }
+  }
+}

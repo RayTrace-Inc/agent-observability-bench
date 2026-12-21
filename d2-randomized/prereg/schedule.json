@@ -1,0 +1,2074 @@
+[
+ {
+  "block": 1,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-P01",
+  "stage": "pilot"
+ },
+ {
+  "block": 1,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-P02",
+  "stage": "pilot"
+ },
+ {
+  "block": 1,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-P03",
+  "stage": "pilot"
+ },
+ {
+  "block": 1,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-P04",
+  "stage": "pilot"
+ },
+ {
+  "block": 1,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-P05",
+  "stage": "pilot"
+ },
+ {
+  "block": 1,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-P06",
+  "stage": "pilot"
+ },
+ {
+  "block": 1,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-P07",
+  "stage": "pilot"
+ },
+ {
+  "block": 1,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-P08",
+  "stage": "pilot"
+ },
+ {
+  "block": 2,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-P09",
+  "stage": "pilot"
+ },
+ {
+  "block": 2,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-P10",
+  "stage": "pilot"
+ },
+ {
+  "block": 2,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-P11",
+  "stage": "pilot"
+ },
+ {
+  "block": 2,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-P12",
+  "stage": "pilot"
+ },
+ {
+  "block": 2,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-P13",
+  "stage": "pilot"
+ },
+ {
+  "block": 2,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-P14",
+  "stage": "pilot"
+ },
+ {
+  "block": 2,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-P15",
+  "stage": "pilot"
+ },
+ {
+  "block": 2,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-P16",
+  "stage": "pilot"
+ },
+ {
+  "block": 1,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M001",
+  "stage": "main"
+ },
+ {
+  "block": 1,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M002",
+  "stage": "main"
+ },
+ {
+  "block": 1,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M003",
+  "stage": "main"
+ },
+ {
+  "block": 1,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M004",
+  "stage": "main"
+ },
+ {
+  "block": 1,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M005",
+  "stage": "main"
+ },
+ {
+  "block": 1,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M006",
+  "stage": "main"
+ },
+ {
+  "block": 1,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M007",
+  "stage": "main"
+ },
+ {
+  "block": 1,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M008",
+  "stage": "main"
+ },
+ {
+  "block": 2,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M009",
+  "stage": "main"
+ },
+ {
+  "block": 2,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M010",
+  "stage": "main"
+ },
+ {
+  "block": 2,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M011",
+  "stage": "main"
+ },
+ {
+  "block": 2,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M012",
+  "stage": "main"
+ },
+ {
+  "block": 2,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M013",
+  "stage": "main"
+ },
+ {
+  "block": 2,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M014",
+  "stage": "main"
+ },
+ {
+  "block": 2,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M015",
+  "stage": "main"
+ },
+ {
+  "block": 2,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M016",
+  "stage": "main"
+ },
+ {
+  "block": 3,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M017",
+  "stage": "main"
+ },
+ {
+  "block": 3,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M018",
+  "stage": "main"
+ },
+ {
+  "block": 3,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M019",
+  "stage": "main"
+ },
+ {
+  "block": 3,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M020",
+  "stage": "main"
+ },
+ {
+  "block": 3,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M021",
+  "stage": "main"
+ },
+ {
+  "block": 3,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M022",
+  "stage": "main"
+ },
+ {
+  "block": 3,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M023",
+  "stage": "main"
+ },
+ {
+  "block": 3,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M024",
+  "stage": "main"
+ },
+ {
+  "block": 4,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M025",
+  "stage": "main"
+ },
+ {
+  "block": 4,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M026",
+  "stage": "main"
+ },
+ {
+  "block": 4,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M027",
+  "stage": "main"
+ },
+ {
+  "block": 4,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M028",
+  "stage": "main"
+ },
+ {
+  "block": 4,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M029",
+  "stage": "main"
+ },
+ {
+  "block": 4,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M030",
+  "stage": "main"
+ },
+ {
+  "block": 4,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M031",
+  "stage": "main"
+ },
+ {
+  "block": 4,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M032",
+  "stage": "main"
+ },
+ {
+  "block": 5,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M033",
+  "stage": "main"
+ },
+ {
+  "block": 5,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M034",
+  "stage": "main"
+ },
+ {
+  "block": 5,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M035",
+  "stage": "main"
+ },
+ {
+  "block": 5,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M036",
+  "stage": "main"
+ },
+ {
+  "block": 5,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M037",
+  "stage": "main"
+ },
+ {
+  "block": 5,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M038",
+  "stage": "main"
+ },
+ {
+  "block": 5,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M039",
+  "stage": "main"
+ },
+ {
+  "block": 5,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M040",
+  "stage": "main"
+ },
+ {
+  "block": 6,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M041",
+  "stage": "main"
+ },
+ {
+  "block": 6,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M042",
+  "stage": "main"
+ },
+ {
+  "block": 6,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M043",
+  "stage": "main"
+ },
+ {
+  "block": 6,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M044",
+  "stage": "main"
+ },
+ {
+  "block": 6,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M045",
+  "stage": "main"
+ },
+ {
+  "block": 6,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M046",
+  "stage": "main"
+ },
+ {
+  "block": 6,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M047",
+  "stage": "main"
+ },
+ {
+  "block": 6,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M048",
+  "stage": "main"
+ },
+ {
+  "block": 7,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M049",
+  "stage": "main"
+ },
+ {
+  "block": 7,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M050",
+  "stage": "main"
+ },
+ {
+  "block": 7,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M051",
+  "stage": "main"
+ },
+ {
+  "block": 7,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M052",
+  "stage": "main"
+ },
+ {
+  "block": 7,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M053",
+  "stage": "main"
+ },
+ {
+  "block": 7,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M054",
+  "stage": "main"
+ },
+ {
+  "block": 7,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M055",
+  "stage": "main"
+ },
+ {
+  "block": 7,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M056",
+  "stage": "main"
+ },
+ {
+  "block": 8,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M057",
+  "stage": "main"
+ },
+ {
+  "block": 8,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M058",
+  "stage": "main"
+ },
+ {
+  "block": 8,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M059",
+  "stage": "main"
+ },
+ {
+  "block": 8,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M060",
+  "stage": "main"
+ },
+ {
+  "block": 8,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M061",
+  "stage": "main"
+ },
+ {
+  "block": 8,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M062",
+  "stage": "main"
+ },
+ {
+  "block": 8,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M063",
+  "stage": "main"
+ },
+ {
+  "block": 8,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M064",
+  "stage": "main"
+ },
+ {
+  "block": 9,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M065",
+  "stage": "main"
+ },
+ {
+  "block": 9,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M066",
+  "stage": "main"
+ },
+ {
+  "block": 9,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M067",
+  "stage": "main"
+ },
+ {
+  "block": 9,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M068",
+  "stage": "main"
+ },
+ {
+  "block": 9,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M069",
+  "stage": "main"
+ },
+ {
+  "block": 9,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M070",
+  "stage": "main"
+ },
+ {
+  "block": 9,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M071",
+  "stage": "main"
+ },
+ {
+  "block": 9,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M072",
+  "stage": "main"
+ },
+ {
+  "block": 10,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M073",
+  "stage": "main"
+ },
+ {
+  "block": 10,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M074",
+  "stage": "main"
+ },
+ {
+  "block": 10,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M075",
+  "stage": "main"
+ },
+ {
+  "block": 10,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M076",
+  "stage": "main"
+ },
+ {
+  "block": 10,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M077",
+  "stage": "main"
+ },
+ {
+  "block": 10,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M078",
+  "stage": "main"
+ },
+ {
+  "block": 10,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M079",
+  "stage": "main"
+ },
+ {
+  "block": 10,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M080",
+  "stage": "main"
+ },
+ {
+  "block": 11,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M081",
+  "stage": "main"
+ },
+ {
+  "block": 11,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M082",
+  "stage": "main"
+ },
+ {
+  "block": 11,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M083",
+  "stage": "main"
+ },
+ {
+  "block": 11,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M084",
+  "stage": "main"
+ },
+ {
+  "block": 11,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M085",
+  "stage": "main"
+ },
+ {
+  "block": 11,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M086",
+  "stage": "main"
+ },
+ {
+  "block": 11,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M087",
+  "stage": "main"
+ },
+ {
+  "block": 11,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M088",
+  "stage": "main"
+ },
+ {
+  "block": 12,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M089",
+  "stage": "main"
+ },
+ {
+  "block": 12,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M090",
+  "stage": "main"
+ },
+ {
+  "block": 12,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M091",
+  "stage": "main"
+ },
+ {
+  "block": 12,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M092",
+  "stage": "main"
+ },
+ {
+  "block": 12,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M093",
+  "stage": "main"
+ },
+ {
+  "block": 12,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M094",
+  "stage": "main"
+ },
+ {
+  "block": 12,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M095",
+  "stage": "main"
+ },
+ {
+  "block": 12,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M096",
+  "stage": "main"
+ },
+ {
+  "block": 13,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M097",
+  "stage": "main"
+ },
+ {
+  "block": 13,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M098",
+  "stage": "main"
+ },
+ {
+  "block": 13,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M099",
+  "stage": "main"
+ },
+ {
+  "block": 13,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M100",
+  "stage": "main"
+ },
+ {
+  "block": 13,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M101",
+  "stage": "main"
+ },
+ {
+  "block": 13,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M102",
+  "stage": "main"
+ },
+ {
+  "block": 13,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M103",
+  "stage": "main"
+ },
+ {
+  "block": 13,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M104",
+  "stage": "main"
+ },
+ {
+  "block": 14,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M105",
+  "stage": "main"
+ },
+ {
+  "block": 14,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M106",
+  "stage": "main"
+ },
+ {
+  "block": 14,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M107",
+  "stage": "main"
+ },
+ {
+  "block": 14,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M108",
+  "stage": "main"
+ },
+ {
+  "block": 14,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M109",
+  "stage": "main"
+ },
+ {
+  "block": 14,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M110",
+  "stage": "main"
+ },
+ {
+  "block": 14,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M111",
+  "stage": "main"
+ },
+ {
+  "block": 14,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M112",
+  "stage": "main"
+ },
+ {
+  "block": 15,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M113",
+  "stage": "main"
+ },
+ {
+  "block": 15,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M114",
+  "stage": "main"
+ },
+ {
+  "block": 15,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M115",
+  "stage": "main"
+ },
+ {
+  "block": 15,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M116",
+  "stage": "main"
+ },
+ {
+  "block": 15,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M117",
+  "stage": "main"
+ },
+ {
+  "block": 15,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M118",
+  "stage": "main"
+ },
+ {
+  "block": 15,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M119",
+  "stage": "main"
+ },
+ {
+  "block": 15,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M120",
+  "stage": "main"
+ },
+ {
+  "block": 16,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M121",
+  "stage": "main"
+ },
+ {
+  "block": 16,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M122",
+  "stage": "main"
+ },
+ {
+  "block": 16,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M123",
+  "stage": "main"
+ },
+ {
+  "block": 16,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M124",
+  "stage": "main"
+ },
+ {
+  "block": 16,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M125",
+  "stage": "main"
+ },
+ {
+  "block": 16,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M126",
+  "stage": "main"
+ },
+ {
+  "block": 16,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M127",
+  "stage": "main"
+ },
+ {
+  "block": 16,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M128",
+  "stage": "main"
+ },
+ {
+  "block": 17,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M129",
+  "stage": "main"
+ },
+ {
+  "block": 17,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M130",
+  "stage": "main"
+ },
+ {
+  "block": 17,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M131",
+  "stage": "main"
+ },
+ {
+  "block": 17,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M132",
+  "stage": "main"
+ },
+ {
+  "block": 17,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M133",
+  "stage": "main"
+ },
+ {
+  "block": 17,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M134",
+  "stage": "main"
+ },
+ {
+  "block": 17,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M135",
+  "stage": "main"
+ },
+ {
+  "block": 17,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M136",
+  "stage": "main"
+ },
+ {
+  "block": 18,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M137",
+  "stage": "main"
+ },
+ {
+  "block": 18,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M138",
+  "stage": "main"
+ },
+ {
+  "block": 18,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M139",
+  "stage": "main"
+ },
+ {
+  "block": 18,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M140",
+  "stage": "main"
+ },
+ {
+  "block": 18,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M141",
+  "stage": "main"
+ },
+ {
+  "block": 18,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M142",
+  "stage": "main"
+ },
+ {
+  "block": 18,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M143",
+  "stage": "main"
+ },
+ {
+  "block": 18,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M144",
+  "stage": "main"
+ },
+ {
+  "block": 19,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M145",
+  "stage": "main"
+ },
+ {
+  "block": 19,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M146",
+  "stage": "main"
+ },
+ {
+  "block": 19,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M147",
+  "stage": "main"
+ },
+ {
+  "block": 19,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M148",
+  "stage": "main"
+ },
+ {
+  "block": 19,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M149",
+  "stage": "main"
+ },
+ {
+  "block": 19,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M150",
+  "stage": "main"
+ },
+ {
+  "block": 19,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M151",
+  "stage": "main"
+ },
+ {
+  "block": 19,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M152",
+  "stage": "main"
+ },
+ {
+  "block": 20,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M153",
+  "stage": "main"
+ },
+ {
+  "block": 20,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M154",
+  "stage": "main"
+ },
+ {
+  "block": 20,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M155",
+  "stage": "main"
+ },
+ {
+  "block": 20,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M156",
+  "stage": "main"
+ },
+ {
+  "block": 20,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M157",
+  "stage": "main"
+ },
+ {
+  "block": 20,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M158",
+  "stage": "main"
+ },
+ {
+  "block": 20,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M159",
+  "stage": "main"
+ },
+ {
+  "block": 20,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M160",
+  "stage": "main"
+ },
+ {
+  "block": 21,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M161",
+  "stage": "main"
+ },
+ {
+  "block": 21,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M162",
+  "stage": "main"
+ },
+ {
+  "block": 21,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M163",
+  "stage": "main"
+ },
+ {
+  "block": 21,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M164",
+  "stage": "main"
+ },
+ {
+  "block": 21,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M165",
+  "stage": "main"
+ },
+ {
+  "block": 21,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M166",
+  "stage": "main"
+ },
+ {
+  "block": 21,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M167",
+  "stage": "main"
+ },
+ {
+  "block": 21,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M168",
+  "stage": "main"
+ },
+ {
+  "block": 22,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M169",
+  "stage": "main"
+ },
+ {
+  "block": 22,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M170",
+  "stage": "main"
+ },
+ {
+  "block": 22,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M171",
+  "stage": "main"
+ },
+ {
+  "block": 22,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M172",
+  "stage": "main"
+ },
+ {
+  "block": 22,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M173",
+  "stage": "main"
+ },
+ {
+  "block": 22,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M174",
+  "stage": "main"
+ },
+ {
+  "block": 22,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M175",
+  "stage": "main"
+ },
+ {
+  "block": 22,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M176",
+  "stage": "main"
+ },
+ {
+  "block": 23,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M177",
+  "stage": "main"
+ },
+ {
+  "block": 23,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M178",
+  "stage": "main"
+ },
+ {
+  "block": 23,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M179",
+  "stage": "main"
+ },
+ {
+  "block": 23,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M180",
+  "stage": "main"
+ },
+ {
+  "block": 23,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M181",
+  "stage": "main"
+ },
+ {
+  "block": 23,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M182",
+  "stage": "main"
+ },
+ {
+  "block": 23,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M183",
+  "stage": "main"
+ },
+ {
+  "block": 23,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M184",
+  "stage": "main"
+ },
+ {
+  "block": 24,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M185",
+  "stage": "main"
+ },
+ {
+  "block": 24,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M186",
+  "stage": "main"
+ },
+ {
+  "block": 24,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M187",
+  "stage": "main"
+ },
+ {
+  "block": 24,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M188",
+  "stage": "main"
+ },
+ {
+  "block": 24,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M189",
+  "stage": "main"
+ },
+ {
+  "block": 24,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M190",
+  "stage": "main"
+ },
+ {
+  "block": 24,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M191",
+  "stage": "main"
+ },
+ {
+  "block": 24,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M192",
+  "stage": "main"
+ },
+ {
+  "block": 25,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M193",
+  "stage": "main"
+ },
+ {
+  "block": 25,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M194",
+  "stage": "main"
+ },
+ {
+  "block": 25,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M195",
+  "stage": "main"
+ },
+ {
+  "block": 25,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M196",
+  "stage": "main"
+ },
+ {
+  "block": 25,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M197",
+  "stage": "main"
+ },
+ {
+  "block": 25,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M198",
+  "stage": "main"
+ },
+ {
+  "block": 25,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M199",
+  "stage": "main"
+ },
+ {
+  "block": 25,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M200",
+  "stage": "main"
+ },
+ {
+  "block": 26,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M201",
+  "stage": "main"
+ },
+ {
+  "block": 26,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M202",
+  "stage": "main"
+ },
+ {
+  "block": 26,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M203",
+  "stage": "main"
+ },
+ {
+  "block": 26,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M204",
+  "stage": "main"
+ },
+ {
+  "block": 26,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M205",
+  "stage": "main"
+ },
+ {
+  "block": 26,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M206",
+  "stage": "main"
+ },
+ {
+  "block": 26,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M207",
+  "stage": "main"
+ },
+ {
+  "block": 26,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M208",
+  "stage": "main"
+ },
+ {
+  "block": 27,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M209",
+  "stage": "main"
+ },
+ {
+  "block": 27,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M210",
+  "stage": "main"
+ },
+ {
+  "block": 27,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M211",
+  "stage": "main"
+ },
+ {
+  "block": 27,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M212",
+  "stage": "main"
+ },
+ {
+  "block": 27,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M213",
+  "stage": "main"
+ },
+ {
+  "block": 27,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M214",
+  "stage": "main"
+ },
+ {
+  "block": 27,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M215",
+  "stage": "main"
+ },
+ {
+  "block": 27,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M216",
+  "stage": "main"
+ },
+ {
+  "block": 28,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M217",
+  "stage": "main"
+ },
+ {
+  "block": 28,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M218",
+  "stage": "main"
+ },
+ {
+  "block": 28,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M219",
+  "stage": "main"
+ },
+ {
+  "block": 28,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M220",
+  "stage": "main"
+ },
+ {
+  "block": 28,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M221",
+  "stage": "main"
+ },
+ {
+  "block": 28,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M222",
+  "stage": "main"
+ },
+ {
+  "block": 28,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M223",
+  "stage": "main"
+ },
+ {
+  "block": 28,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M224",
+  "stage": "main"
+ },
+ {
+  "block": 29,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M225",
+  "stage": "main"
+ },
+ {
+  "block": 29,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M226",
+  "stage": "main"
+ },
+ {
+  "block": 29,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M227",
+  "stage": "main"
+ },
+ {
+  "block": 29,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M228",
+  "stage": "main"
+ },
+ {
+  "block": 29,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M229",
+  "stage": "main"
+ },
+ {
+  "block": 29,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M230",
+  "stage": "main"
+ },
+ {
+  "block": 29,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M231",
+  "stage": "main"
+ },
+ {
+  "block": 29,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M232",
+  "stage": "main"
+ },
+ {
+  "block": 30,
+  "arm": "raytrace_only",
+  "provider": "modal",
+  "trial_id": "D2-M233",
+  "stage": "main"
+ },
+ {
+  "block": 30,
+  "arm": "braintrust_only",
+  "provider": "e2b",
+  "trial_id": "D2-M234",
+  "stage": "main"
+ },
+ {
+  "block": 30,
+  "arm": "langfuse_only",
+  "provider": "e2b",
+  "trial_id": "D2-M235",
+  "stage": "main"
+ },
+ {
+  "block": 30,
+  "arm": "none",
+  "provider": "e2b",
+  "trial_id": "D2-M236",
+  "stage": "main"
+ },
+ {
+  "block": 30,
+  "arm": "none",
+  "provider": "modal",
+  "trial_id": "D2-M237",
+  "stage": "main"
+ },
+ {
+  "block": 30,
+  "arm": "raytrace_only",
+  "provider": "e2b",
+  "trial_id": "D2-M238",
+  "stage": "main"
+ },
+ {
+  "block": 30,
+  "arm": "langfuse_only",
+  "provider": "modal",
+  "trial_id": "D2-M239",
+  "stage": "main"
+ },
+ {
+  "block": 30,
+  "arm": "braintrust_only",
+  "provider": "modal",
+  "trial_id": "D2-M240",
+  "stage": "main"
+ },
+ {
+  "trial_id": "D2-R01",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R02",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R03",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R04",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R05",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R06",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R07",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R08",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R09",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R10",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R11",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R12",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R13",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R14",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R15",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R16",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R17",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R18",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R19",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R20",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R21",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R22",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R23",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R24",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R25",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R26",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R27",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R28",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R29",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R30",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R31",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R32",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R33",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R34",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R35",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R36",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R37",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R38",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R39",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ },
+ {
+  "trial_id": "D2-R40",
+  "stage": "replacement",
+  "arm": null,
+  "provider": null,
+  "block": null
+ }
+]
