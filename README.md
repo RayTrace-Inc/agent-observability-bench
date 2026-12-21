@@ -66,8 +66,7 @@ agent-observability-bench/
 ├── scorer/
 │   └── d1_scorer.py                # Standalone read-only symmetrical adjudication engine
 ├── scripts/
-│   ├── run_local_ci.sh             # One-command local 0-VM CI verification script
-│   └── ci.workflow.example.yml     # Ready-to-enable GitHub Actions workflow template
+│   └── run_local_ci.sh             # One-command 0-VM verification (also run by .github/workflows/local-0vm.yml)
 ├── tests/                          # D1 0-VM regression, symmetry, isolation & S03.1 suite
 ├── fixtures/d1-historical/         # sanitized minimal evidence of the 24 scored D1 runs
 ├── results/d1-standalone/          # frozen, scrubbed D1 verdicts, ledger and reports

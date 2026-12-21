@@ -17,9 +17,9 @@ bash scripts/run_local_ci.sh          # PYTHON=... to choose the interpreter
 | Dry-run mapping | matrix mapping without provider calls | <1 s |
 | Exclusion audit | no sealed or raw material, credential shapes, home directories or personal e-mail in any tracked file | ~2 s |
 
-`scripts/ci.workflow.example.yml` runs the same script on GitHub Actions (ubuntu-latest,
-Python 3.12, read-only permissions). It is a template: copy it to
-`.github/workflows/local-0vm.yml` to enable.
+`.github/workflows/local-0vm.yml` runs the same script on GitHub Actions (ubuntu-latest,
+Python 3.12, read-only permissions, 15-minute timeout) on every pull request and on pushes to
+`main`. It needs no secrets.
 
 ## Operator-only checks (not in CI)
 

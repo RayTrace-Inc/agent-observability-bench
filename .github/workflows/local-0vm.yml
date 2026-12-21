@@ -1,4 +1,4 @@
-# Template, not enabled: copy to .github/workflows/local-0vm.yml to enable. See docs/ci.md.
+# Local 0-VM checks: no network, no credentials, no provider calls. See docs/ci.md.
 name: Local 0-VM Benchmark Suite
 
 on:
