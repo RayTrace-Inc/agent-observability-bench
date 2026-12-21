@@ -10,8 +10,12 @@ rules are `prereg/criteria.md`.
 scored under revision 2 (`scoring/pilot/`); revisions 3–5 repair measurement defects found by
 the pilot, an independent audit and the review of revision 4 (R7–R13, `prereg/REVISION-3.md` to
 `prereg/REVISION-5.md`), with read-only counterfactuals in `reports/rev4-pilot-reanalysis/` and
-`reports/rev5-pilot-reanalysis/`. The 240-trial main experiment has **not** run and is not
-approved.
+`reports/rev5-pilot-reanalysis/`. The **240-trial main experiment completed and passed independent
+blinded review** under revision 5 (377/377 event verdicts agreed across 48 coded trials, 5,100/5,100
+artifact hashes verified, 240/240 clean teardowns; summary in `../README.md` and full interactive
+report at [raytracer.si/benchmarks.html](https://www.raytracer.si/benchmarks.html)). This published
+tree preserves the frozen revision 5 pre-registration, pilot fixtures, and 102-test local CI suite
+while withholding raw transcripts and sealed keys (see below).
 
 ## Layout
 
