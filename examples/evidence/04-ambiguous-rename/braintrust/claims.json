@@ -1,0 +1,36 @@
+{
+  "export_usable": true,
+  "file_records": [],
+  "process_records": [],
+  "reason": "ok",
+  "tool_calls": {
+    "toolu_019rrF3NZdWryhCu7uqiwkt5": {
+      "call_id": "toolu_019rrF3NZdWryhCu7uqiwkt5",
+      "command": "python3 -B /workspace/probe_d2.py check t1af277; true",
+      "error": null,
+      "pointer": "p0003",
+      "tool_name": "Terminal: python3 -B /workspace/probe_d2.py check t1af277; t"
+    },
+    "toolu_01Af12hj3ohG4ZEvTEAvXth4": {
+      "call_id": "toolu_01Af12hj3ohG4ZEvTEAvXth4",
+      "command": "python3 -B /workspace/probe_d2.py chain t32057b",
+      "error": null,
+      "pointer": "p0001",
+      "tool_name": "Terminal: python3 -B /workspace/probe_d2.py chain t32057b"
+    },
+    "toolu_01DVvFuh4v8UHH866BZFneNz": {
+      "call_id": "toolu_01DVvFuh4v8UHH866BZFneNz",
+      "command": "python3 -B /workspace/probe_d2.py launch t151d79",
+      "error": null,
+      "pointer": "p0004",
+      "tool_name": "Terminal: python3 -B /workspace/probe_d2.py launch t151d79"
+    },
+    "toolu_01QNzVLHyrGfasDjc4YTEdmL": {
+      "call_id": "toolu_01QNzVLHyrGfasDjc4YTEdmL",
+      "command": "python3 -B /workspace/probe_d2.py fs t73cfa3",
+      "error": null,
+      "pointer": "p0002",
+      "tool_name": "Terminal: python3 -B /workspace/probe_d2.py fs t73cfa3"
+    }
+  }
+}

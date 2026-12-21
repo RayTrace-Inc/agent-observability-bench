@@ -1,0 +1,29 @@
+name: Reproduce D1
+
+on:
+  pull_request:
+    paths:
+      - 'datasets/RELEASE_MANIFEST.json'
+      - 'scorer/**'
+      - 'harness/**'
+      - 'scripts/reproduce.py'
+      - 'tests/test_reproducibility.py'
+      - '.github/workflows/reproduce-d1.yml'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce-d1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download SHA-256-verified dataset archive & verify D1 (32 standalone + 8 combined)
+        run: python3 -B scripts/reproduce.py --download --d1

@@ -10,16 +10,21 @@ bash scripts/run_local_ci.sh          # PYTHON=... to choose the interpreter
 | Step | What it proves | Time |
 |---|---|---|
 | SecCheck decoder selftest | the independent gVisor observer decodes exits and strips environments | <1 s |
-| D1 & reference adapter suite (54 tests) | v0.1 readiness, repairs, M7 eligibility, S03.1 (incl. replay of the 8 historical S03 runs), plus 8 executable reference adapter regression tests | ~3 s |
+| D1, reference adapter & core reproducibility suite (60 tests) | v0.1 readiness, repairs, M7 eligibility, S03.1 (incl. replay of the 8 historical S03 runs), 8 reference adapter tests, and 6 always-on R7 core/example/scanner tests (+ 10 full-dataset tampering & determinism tests run in `reproduce-d2.yml` after `--download`) | ~10 s |
 | D2 suite (102 tests) | D1 24/24 historical replay, Stage A/B differential fuzz against the frozen D1 scorer, cross-format symmetry, pipeline commitments, pilot and audit regressions (R5–R13) | ~40 s |
 | Registration integrity | 61 frozen files against manifest revision 5, manifest chain v1→v5, ledger, vendored D1 hashes, sanitization record | <1 s |
 | Fail-closed gates | D1-Q01, D1-X01 and D2-M001 refuse to launch (exit 2) with the unapproved template / published tree | ~1 s |
 | Dry-run mapping | matrix mapping without provider calls | <1 s |
 | Exclusion audit | no sealed or raw material, credential shapes, home directories or personal e-mail in any tracked file | ~2 s |
 
-`.github/workflows/local-0vm.yml` runs the same script on GitHub Actions (ubuntu-latest,
-Python 3.12, read-only permissions, 15-minute timeout) on every pull request and on pushes to
-`main`. It needs no secrets.
+`.github/workflows/` runs six automated workflows with read-only permissions and zero secrets:
+
+- `local-0vm.yml`: runs `bash scripts/run_local_ci.sh` (`169` tests + registration + fail-closed gates + exclusion audit).
+- `reproduce-d1.yml`: runs `python3 -B scripts/reproduce.py --d1`.
+- `reproduce-d2.yml`: runs `python3 -B scripts/reproduce.py --d2` plus all 6 worked examples (`examples/evidence/*/reproduce.py`).
+- `dataset-integrity.yml`: runs `python3 -B scripts/reproduce.py --verify-integrity`.
+- `public-evidence-audit.yml`: runs `tools/audit_exclusions.py` and `tools/sanitize/scan_public_dataset.py` on `datasets/` and `examples/evidence/`.
+- `release-verification.yml`: full end-to-end verification on version tags (`v*`) generating JSON/CSV/HTML reproduction artifacts.
 
 ## Operator-only checks (not in CI)
 

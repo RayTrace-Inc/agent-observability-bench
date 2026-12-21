@@ -1,0 +1,22 @@
+{
+  "matching_tool_records": [
+    {
+      "endTime": "2026-12-21T07:56:10.798Z",
+      "id": "4515e2081e8b3e19",
+      "input": "{\"command\": \"python3 -B /workspace/probe_d2.py check t2fd670 2>&1 | tail -n 2\", \"description\": \"Run probe check step, show last two lines\"}",
+      "isRootObservation": false,
+      "level": "DEFAULT",
+      "name": "Tool: Bash",
+      "output": "check t2fd670: run complete\ncheck t2fd670: see process status",
+      "parentObservationId": "f5599e3955d395f7",
+      "startTime": "2026-12-21T07:56:10.428Z",
+      "statusMessage": "",
+      "traceId": "609mn22f8ch3525tr8f3nkmuz40ucqdj",
+      "type": "TOOL"
+    }
+  ],
+  "note": "Sanitized L3 excerpt of the matching Bash tool span/observation from this trial's export.",
+  "source_file": "langfuse_export.json",
+  "total_records_in_export": 10,
+  "trial_id": "D2-M054"
+}

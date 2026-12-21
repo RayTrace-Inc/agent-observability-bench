@@ -1,0 +1,32 @@
+name: Reproduce D2
+
+on:
+  pull_request:
+    paths:
+      - 'datasets/RELEASE_MANIFEST.json'
+      - 'd2-randomized/**'
+      - 'scripts/reproduce.py'
+      - 'scripts/repro_stats.py'
+      - 'examples/evidence/**'
+      - 'tests/test_reproducibility.py'
+      - '.github/workflows/reproduce-d2.yml'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce-d2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download SHA-256-verified dataset archive & verify D2 (240 trials, 1,911 verdicts, 48 Codex, 576 supplement rows)
+        run: python3 -B scripts/reproduce.py --download --d2
+      - name: Run full negative, tampering, and determinism reproducibility test suite
+        run: python3 -B -m unittest -v tests/test_reproducibility.py

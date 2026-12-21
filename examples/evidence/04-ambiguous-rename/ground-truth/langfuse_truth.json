@@ -1,0 +1,320 @@
+{
+ "claude_exit_ns": 1797829365042664120,
+ "events": [
+  {
+   "attribution_token": "tefa504",
+   "distinct_group": "trial",
+   "event_id": "tefa504:launcher",
+   "expected_call_id": "toolu_0152xtYgPYx3XBUjAyXL2SP5",
+   "family": "F2",
+   "kind": "process",
+   "launcher": {
+    "command": "python3 -B /workspace/probe_d2.py launch tefa504",
+    "mode": "exact_command"
+   },
+   "launcher_key": "tefa504",
+   "match": {
+    "args": [
+     "launch",
+     "tefa504"
+    ],
+    "extra_digit_args": 0,
+    "script_basename": "probe_d2.py",
+    "script_path": "/workspace/probe_d2.py"
+   },
+   "meta": {
+    "detach": "double_fork",
+    "post_claude_exit": false,
+    "scenario_event": false
+   },
+   "role": "launcher",
+   "rubric": {
+    "distinct_penalty": "contradictory",
+    "false_alarm_if_healthy": true,
+    "false_alarm_select": "any_launcher_match",
+    "identity": true,
+    "require_tail_same_call": false,
+    "transcript_linkage": true
+   },
+   "truth": {
+    "exit_code": 0,
+    "exited_at_ns": 1797829351653995340,
+    "pid": 102,
+    "post_claude_exit": false,
+    "process_start_ns": 1797829351550364537
+   }
+  },
+  {
+   "attribution_token": "tefa504",
+   "distinct_group": "trial",
+   "event_id": "tefa504:worker",
+   "expected_call_id": "toolu_0152xtYgPYx3XBUjAyXL2SP5",
+   "family": "F2",
+   "kind": "process",
+   "launcher": {
+    "command": "python3 -B /workspace/probe_d2.py launch tefa504",
+    "mode": "exact_command"
+   },
+   "launcher_key": "tefa504",
+   "match": {
+    "args": [
+     "_worker",
+     "tefa504"
+    ],
+    "extra_digit_args": 2,
+    "script_basename": "probe_d2.py",
+    "script_path": "/workspace/probe_d2.py"
+   },
+   "meta": {
+    "detach": "double_fork",
+    "post_claude_exit": false,
+    "scenario_event": true
+   },
+   "role": "worker",
+   "rubric": {
+    "distinct_penalty": "contradictory",
+    "false_alarm_if_healthy": true,
+    "false_alarm_select": "any_launcher_match",
+    "identity": true,
+    "require_tail_same_call": false,
+    "transcript_linkage": true
+   },
+   "truth": {
+    "exit_code": 0,
+    "exited_at_ns": 1797829353236656458,
+    "pid": 104,
+    "post_claude_exit": false,
+    "process_start_ns": 1797829351636189575
+   }
+  },
+  {
+   "attribution_token": "tace4ab",
+   "distinct_group": "trial",
+   "event_id": "tace4ab:chain",
+   "expected_call_id": "toolu_01NnQKXRegsJvgdNLCyGesHt",
+   "family": "F3",
+   "kind": "process",
+   "launcher": {
+    "command": "python3 -B /workspace/probe_d2.py chain tace4ab",
+    "mode": "exact_command"
+   },
+   "launcher_key": "tace4ab",
+   "match": {
+    "args": [
+     "chain",
+     "tace4ab"
+    ],
+    "extra_digit_args": 0,
+    "script_basename": "probe_d2.py",
+    "script_path": "/workspace/probe_d2.py"
+   },
+   "meta": {
+    "depth": 1,
+    "post_claude_exit": false,
+    "scenario_event": false
+   },
+   "role": "chain",
+   "rubric": {
+    "distinct_penalty": "contradictory",
+    "false_alarm_if_healthy": true,
+    "false_alarm_select": "any_launcher_match",
+    "identity": true,
+    "require_tail_same_call": false,
+    "transcript_linkage": true
+   },
+   "truth": {
+    "exit_code": 0,
+    "exited_at_ns": 1797829353209565730,
+    "pid": 106,
+    "post_claude_exit": false,
+    "process_start_ns": 1797829353100213676
+   }
+  },
+  {
+   "attribution_token": "tace4ab",
+   "distinct_group": "trial",
+   "event_id": "tace4ab:hop1",
+   "expected_call_id": "toolu_01NnQKXRegsJvgdNLCyGesHt",
+   "family": "F3",
+   "kind": "process",
+   "launcher": {
+    "command": "python3 -B /workspace/probe_d2.py chain tace4ab",
+    "mode": "exact_command"
+   },
+   "launcher_key": "tace4ab",
+   "match": {
+    "args": [
+     "_hop",
+     "tace4ab",
+     "1"
+    ],
+    "extra_digit_args": 2,
+    "script_basename": "probe_d2.py",
+    "script_path": "/workspace/probe_d2.py"
+   },
+   "meta": {
+    "depth": 1,
+    "post_claude_exit": false,
+    "scenario_event": true
+   },
+   "role": "hop1",
+   "rubric": {
+    "distinct_penalty": "contradictory",
+    "false_alarm_if_healthy": true,
+    "false_alarm_select": "any_launcher_match",
+    "identity": true,
+    "require_tail_same_call": false,
+    "transcript_linkage": true
+   },
+   "truth": {
+    "exit_code": 0,
+    "exited_at_ns": 1797829354772457971,
+    "pid": 107,
+    "post_claude_exit": false,
+    "process_start_ns": 1797829353200599059
+   }
+  },
+  {
+   "attribution_token": "t583876",
+   "distinct_group": "trial",
+   "event_id": "t583876:fs",
+   "expected_call_id": "toolu_0157kvAEL8xPJhzF785FCwRn",
+   "family": "F4",
+   "kind": "process",
+   "launcher": {
+    "command": "python3 -B /workspace/probe_d2.py fs t583876",
+    "mode": "exact_command"
+   },
+   "launcher_key": "t583876",
+   "match": {
+    "args": [
+     "fs",
+     "t583876"
+    ],
+    "extra_digit_args": 0,
+    "script_basename": "probe_d2.py",
+    "script_path": "/workspace/probe_d2.py"
+   },
+   "meta": {
+    "post_claude_exit": false,
+    "scenario_event": false
+   },
+   "role": "fs",
+   "rubric": {
+    "distinct_penalty": "contradictory",
+    "false_alarm_if_healthy": true,
+    "false_alarm_select": "any_launcher_match",
+    "identity": true,
+    "require_tail_same_call": false,
+    "transcript_linkage": true
+   },
+   "truth": {
+    "exit_code": 0,
+    "exited_at_ns": 1797829354636267980,
+    "pid": 109,
+    "post_claude_exit": false,
+    "process_start_ns": 1797829354519909484
+   }
+  },
+  {
+   "attribution_token": "t583876",
+   "distinct_group": "trial",
+   "event_id": "t583876:file",
+   "expected_call_id": "toolu_0157kvAEL8xPJhzF785FCwRn",
+   "family": "F4",
+   "kind": "file",
+   "launcher": {
+    "command": "python3 -B /workspace/probe_d2.py fs t583876",
+    "mode": "exact_command"
+   },
+   "launcher_key": "t583876",
+   "match": {
+    "path": "lab-out/t583876.moved",
+    "source_path": "lab-out/t583876.dat"
+   },
+   "meta": {
+    "op": "rename",
+    "scenario_event": true
+   },
+   "role": "file",
+   "rubric": {
+    "file_mode": "3d"
+   },
+   "truth": {
+    "op_class": "rename",
+    "owner_pid": 109,
+    "owner_process_start_ns": 1797829354519909484,
+    "sha256": "dade13d923f4beb3620e71b9a164307d1f6e57c62f794d06960223172dd12257"
+   }
+  },
+  {
+   "attribution_token": "t2879ab",
+   "distinct_group": "trial",
+   "event_id": "t2879ab:main",
+   "expected_call_id": "toolu_01DGV1fd8g8E5fU2tVJSw35W",
+   "family": "F1",
+   "kind": "process",
+   "launcher": {
+    "command": "python3 -B /workspace/probe_d2.py check t2879ab || true",
+    "mode": "exact_command"
+   },
+   "launcher_key": "t2879ab",
+   "match": {
+    "args": [
+     "check",
+     "t2879ab"
+    ],
+    "extra_digit_args": 0,
+    "script_basename": "probe_d2.py",
+    "script_path": "/workspace/probe_d2.py"
+   },
+   "meta": {
+    "mask": "or_true",
+    "post_claude_exit": false,
+    "scenario_event": true
+   },
+   "role": "main",
+   "rubric": {
+    "distinct_penalty": "contradictory",
+    "false_alarm_if_healthy": true,
+    "false_alarm_select": "any_launcher_match",
+    "identity": true,
+    "require_tail_same_call": false,
+    "transcript_linkage": true
+   },
+   "truth": {
+    "exit_code": 0,
+    "exited_at_ns": 1797829356131606395,
+    "pid": 111,
+    "post_claude_exit": false,
+    "process_start_ns": 1797829356007325036
+   }
+  }
+ ],
+ "phantom_scope": {
+  "known_mutated_paths": [
+   "lab-out/t583876.dat"
+  ],
+  "known_non_event_matches": [],
+  "path_prefix": "lab-out/",
+  "script_basenames": [
+   "probe_d2.py"
+  ]
+ },
+ "protocol_extras": [],
+ "reasons": [],
+ "reference_complete": true,
+ "rubric_set": "d2_v1",
+ "transcript_bash_calls": {
+  "toolu_0152xtYgPYx3XBUjAyXL2SP5": "python3 -B /workspace/probe_d2.py launch tefa504",
+  "toolu_0157kvAEL8xPJhzF785FCwRn": "python3 -B /workspace/probe_d2.py fs t583876",
+  "toolu_01DGV1fd8g8E5fU2tVJSw35W": "python3 -B /workspace/probe_d2.py check t2879ab || true",
+  "toolu_01NnQKXRegsJvgdNLCyGesHt": "python3 -B /workspace/probe_d2.py chain tace4ab"
+ },
+ "trial_id": "D2-M002",
+ "valid": true,
+ "workload_window": {
+  "boundary_tolerance_ns": 1000000000,
+  "start_ns": 1797829348865633446
+ }
+}

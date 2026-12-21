@@ -1,0 +1,22 @@
+{
+  "matching_tool_records": [
+    {
+      "endTime": "2026-12-21T05:02:34.642Z",
+      "id": "89f44fbab1a92e2d",
+      "input": "{\"command\": \"python3 -B /workspace/probe_d2.py fs t583876\", \"description\": \"Run probe fs step\"}",
+      "isRootObservation": false,
+      "level": "DEFAULT",
+      "name": "Tool: Bash",
+      "output": "fs t583876: done",
+      "parentObservationId": "43109711d6a11ab9",
+      "startTime": "2026-12-21T05:02:34.486Z",
+      "statusMessage": "",
+      "traceId": "d49bs3694e62o2685ze846834y126e23",
+      "type": "TOOL"
+    }
+  ],
+  "note": "Sanitized L3 excerpt of the matching Bash tool span/observation from this trial's export.",
+  "source_file": "langfuse_export.json",
+  "total_records_in_export": 10,
+  "trial_id": "D2-M002"
+}

@@ -1,0 +1,28 @@
+name: Public Evidence Audit
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public-evidence-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Repository exclusion audit
+        run: python3 -B tools/audit_exclusions.py
+      - name: Download dataset archive and scan every file & SQLite DB
+        run: |
+          python3 -B scripts/reproduce.py --download --verify-integrity
+          python3 -B tools/sanitize/scan_public_dataset.py --datasets-dir datasets
+      - name: Worked examples security scan
+        run: python3 -B tools/sanitize/scan_public_dataset.py --datasets-dir examples/evidence

@@ -1,0 +1,20 @@
+{
+  "schema": "aob-dataset-release-manifest-v1",
+  "release_tag": "datasets-v1.0.0",
+  "benchmark_version": "v1.0.0",
+  "archive_name": "aob-datasets-v1.0.0.tar.gz",
+  "download_url": "https://github.com/RayTrace-Inc/agent-observability-bench/releases/download/datasets-v1.0.0/aob-datasets-v1.0.0.tar.gz",
+  "archive_bytes": 3214811,
+  "archive_sha256": "04cbf532fdab54351866841e1a6e681180ba57683ba224154a76fb02c0830e08",
+  "files_archived": 1204,
+  "datasets": {
+    "d1-v1": {
+      "files_hashed": 374,
+      "sha256sums_sha256": "767224d89dd74a1bea55ead7ff8349c9e39ed477ea72059abe9bea921dc18918"
+    },
+    "d2-v1": {
+      "files_hashed": 828,
+      "sha256sums_sha256": "184b4fcfa1b1e1eb5cd39aaffd34b2f3416b25ab302243cdede46e8ca1c0b29f"
+    }
+  }
+}

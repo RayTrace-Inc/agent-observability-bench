@@ -1,0 +1,47 @@
+{
+  "agent_tool_calls": [
+    {
+      "arguments_sha": "f9240f4579110fd22da8434de8f8f4b692e64527abbf518a35ab04aa3ee8c43f",
+      "external_call_id": "toolu_01VnQY9rvY8sWQS3fz3HW97z",
+      "id": "4e22c74b-11f4-4128-a8dd-ae40d7a544e1",
+      "reported_result_sha": "df88efd0f4172fd5a10a009235c599c8db283f3e6a95db9ee45da270a6c9da89",
+      "tool_name": "Bash"
+    }
+  ],
+  "file_facts": [],
+  "runtime_attributions": [
+    {
+      "confidence": "exact",
+      "method": "marker",
+      "reported_check": "agrees",
+      "status": "accepted"
+    },
+    {
+      "confidence": "corroborated",
+      "method": "inherited",
+      "reported_check": null,
+      "status": "accepted"
+    },
+    {
+      "confidence": "corroborated",
+      "method": "inherited",
+      "reported_check": null,
+      "status": "accepted"
+    }
+  ],
+  "runtime_processes": [
+    {
+      "exit_code": 0,
+      "exited_at_ns": "1797842130706461760",
+      "identity_basis": "pid+start_time",
+      "observed_ppid": 170,
+      "pid": 171,
+      "start_time_ns": "1797842130599155454"
+    }
+  ],
+  "source_files": [
+    "raytrace-export/evidence.db",
+    "raytrace-export/runtime.db"
+  ],
+  "trial_id": "D2-M083"
+}
