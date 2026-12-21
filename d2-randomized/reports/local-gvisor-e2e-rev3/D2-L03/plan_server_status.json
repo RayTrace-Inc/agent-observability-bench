@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "armed": true,
+  "served": [
+    "t59f32b/main",
+    "t648aee/launcher",
+    "t648aee/worker",
+    "t902c40/chain",
+    "t902c40/hop1",
+    "t902c40/hop2",
+    "td9146e/fs"
+  ],
+  "unserved": [],
+  "refusals_preflight": 7,
+  "refusals_armed": 0,
+  "role_count": 7,
+  "plan_unlinked": true
+}

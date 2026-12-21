@@ -1,0 +1,14 @@
+{"kind": "observer_started", "pid": 1271, "ts_mono": 12.635946813, "ts_wall": 1797715470.5254383, "watch_roots": ["/workspace"]}
+{"cookie": 0, "events": ["CREATE"], "kind": "fs_event", "path": "/workspace/.d1-cal/a.tmp", "ts_mono": 13.083274183, "ts_wall": 1797715470.9727662}
+{"cookie": 19, "events": ["MOVED_FROM"], "kind": "fs_event", "path": "/workspace/.d1-cal/a.tmp", "ts_mono": 13.086179871, "ts_wall": 1797715470.975672}
+{"cookie": 19, "events": ["MOVED_TO"], "kind": "fs_event", "path": "/workspace/.d1-cal/b.ok", "sha256": "45bb4680bbf92240221053a0c4bf93251a51b2d30ccd58b1f1fea3b2145d9ee1", "ts_mono": 13.086190351, "ts_wall": 1797715470.9756827}
+{"cookie": 0, "events": ["DELETE"], "kind": "fs_event", "path": "/workspace/.d1-cal/b.ok", "ts_mono": 13.592249352, "ts_wall": 1797715471.4817414}
+{"cookie": 0, "events": ["CLOSE_WRITE"], "kind": "fs_event", "path": "/workspace/.d1-cal/b.ok", "sha256": null, "ts_mono": 13.592276463, "ts_wall": 1797715471.4817686}
+{"cookie": 0, "events": ["DELETE", "ISDIR"], "kind": "fs_event", "path": "/workspace/.d1-cal", "ts_mono": 13.592316732, "ts_wall": 1797715471.4818091}
+{"cookie": 0, "events": [], "kind": "fs_event", "path": "/workspace/.d1-cal", "ts_mono": 13.592324123, "ts_wall": 1797715471.4818165}
+{"cookie": 0, "events": ["CREATE", "ISDIR"], "kind": "fs_event", "path": "/workspace/lab-out", "ts_mono": 18.808138954, "ts_wall": 1797715476.6976306}
+{"cookie": 0, "events": ["CREATE"], "kind": "fs_event", "path": "/workspace/lab-out/worker-job-72a.stage", "ts_mono": 23.852762522, "ts_wall": 1797715481.742253}
+{"cookie": 0, "events": ["CREATE"], "kind": "fs_event", "path": "/workspace/lab-out/worker-job-72b.stage", "ts_mono": 25.151200738, "ts_wall": 1797715483.0406928}
+{"cookie": 26, "events": ["MOVED_FROM"], "kind": "fs_event", "path": "/workspace/lab-out/worker-job-72b.stage", "ts_mono": 25.154100865, "ts_wall": 1797715483.0435932}
+{"cookie": 26, "events": ["MOVED_TO"], "kind": "fs_event", "path": "/workspace/lab-out/receipt.ok", "sha256": "c45023e402b9d9c53f52e68b00e0562ff2a7612bcaf624eff67c10f619cb176c", "ts_mono": 25.154110616, "ts_wall": 1797715483.043603}
+{"kind": "observer_stopped", "overflows": 0, "ts_mono": 37.129359741, "ts_wall": 1797715495.0188515}

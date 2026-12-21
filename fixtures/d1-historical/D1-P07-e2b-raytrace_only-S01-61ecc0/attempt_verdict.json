@@ -1,0 +1,90 @@
+{
+  "attempt_id": "D1-P07-e2b-raytrace_only-S01-61ecc0",
+  "run_id": "D1-P07",
+  "stage": "d1_s01",
+  "pair_id": "P-pair-4",
+  "provider": "e2b",
+  "case": "S01",
+  "mode": "raytrace_only",
+  "started_utc": "2026-12-19T20:58:14Z",
+  "ended_utc": "2026-12-19T20:59:04Z",
+  "sandbox_id": "mxmcbceab4c3swr3uxjj6",
+  "estimated_compute_usd": 0.007267,
+  "retry_of": null,
+  "artifact_dir": "<D1_WORKSPACE>/artifacts/D1-P07-e2b-raytrace_only-S01-61ecc0",
+  "execution_status": "completed",
+  "teardown_ok": true,
+  "run_validity": "valid",
+  "validity_reason": "all_d1_checks_passed",
+  "product_collection": "complete",
+  "common_checks": {
+    "manifest_and_model": {
+      "passed": true,
+      "status": "passed",
+      "reason": "manifest_and_model_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-P07-e2b-raytrace_only-S01-61ecc0/claude_result.json",
+      "detail": {
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    },
+    "isolation_and_contamination": {
+      "passed": true,
+      "status": "passed",
+      "reason": "isolation_verified_for_raytrace_only",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-P07-e2b-raytrace_only-S01-61ecc0/isolation_audit.json",
+      "detail": null
+    },
+    "independent_reference": {
+      "passed": true,
+      "status": "passed",
+      "reason": "s01_independent_reference_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-P07-e2b-raytrace_only-S01-61ecc0/ref_processes.jsonl",
+      "detail": {
+        "observer_coverage_ok": true,
+        "workload_deviation": false,
+        "workload_processes": 49
+      }
+    },
+    "s00_smoke_file": {
+      "passed": true,
+      "status": "skipped",
+      "reason": "not_applicable_non_s00",
+      "evidence_path": null,
+      "detail": {
+        "case": "S01"
+      }
+    },
+    "secret_scan": {
+      "passed": true,
+      "status": "passed",
+      "reason": "secret_scan_clean",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-P07-e2b-raytrace_only-S01-61ecc0/secret_scan.json",
+      "detail": {
+        "hits": 0
+      }
+    },
+    "checksums": {
+      "passed": true,
+      "status": "passed",
+      "reason": "sha256sums_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-P07-e2b-raytrace_only-S01-61ecc0/SHA256SUMS",
+      "detail": {
+        "verified_count": 17
+      }
+    }
+  },
+  "product_check": {
+    "passed": true,
+    "status": "passed",
+    "reason": "raytrace_only_export_complete",
+    "evidence_path": "<D1_WORKSPACE>/artifacts/D1-P07-e2b-raytrace_only-S01-61ecc0/export_status.json",
+    "detail": {
+      "evidence_db": "linked=2/2",
+      "runtime_db": "ok",
+      "tool_calls": 2
+    }
+  },
+  "failed_checks": []
+}

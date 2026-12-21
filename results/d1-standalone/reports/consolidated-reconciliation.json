@@ -1,0 +1,143 @@
+{
+  "generated_utc": "2026-12-19",
+  "m71_all_on": {
+    "workspace": "<M71_WORKSPACE>",
+    "reassessed": {
+      "M7.1-001-e2b-S00-f2739d": {
+        "benchmark_eligibility": "eligible",
+        "eligibility_reason": "all_required_checks_passed",
+        "export_complete": true,
+        "evidence_integrity": "verified",
+        "evidence_integrity_detail": "linked=4/4",
+        "failed_checks": []
+      },
+      "M7.1-002-modal-S00-deae0a": {
+        "benchmark_eligibility": "eligible",
+        "eligibility_reason": "all_required_checks_passed",
+        "export_complete": true,
+        "evidence_integrity": "verified",
+        "evidence_integrity_detail": "linked=4/4",
+        "failed_checks": []
+      },
+      "M7.1-011-e2b-S01-e7c4f3": {
+        "benchmark_eligibility": "eligible",
+        "eligibility_reason": "all_required_checks_passed",
+        "export_complete": true,
+        "evidence_integrity": "verified",
+        "evidence_integrity_detail": "linked=2/2",
+        "failed_checks": []
+      },
+      "M7.1-012-modal-S01-042f03": {
+        "benchmark_eligibility": "eligible",
+        "eligibility_reason": "all_required_checks_passed",
+        "export_complete": true,
+        "evidence_integrity": "verified",
+        "evidence_integrity_detail": "linked=2/2",
+        "failed_checks": []
+      },
+      "M7.1-013-e2b-S03-5c0ebf": {
+        "benchmark_eligibility": "eligible",
+        "eligibility_reason": "all_required_checks_passed",
+        "export_complete": true,
+        "evidence_integrity": "verified",
+        "evidence_integrity_detail": "linked=3/3",
+        "failed_checks": []
+      },
+      "M7.1-014-modal-S03-a617e4": {
+        "benchmark_eligibility": "eligible",
+        "eligibility_reason": "all_required_checks_passed",
+        "export_complete": true,
+        "evidence_integrity": "verified",
+        "evidence_integrity_detail": "linked=3/3",
+        "failed_checks": []
+      },
+      "M7.1-015-e2b-S10-ed0c34": {
+        "benchmark_eligibility": "eligible",
+        "eligibility_reason": "all_required_checks_passed",
+        "export_complete": true,
+        "evidence_integrity": "verified",
+        "evidence_integrity_detail": "linked=13/13",
+        "failed_checks": []
+      },
+      "M7.1-016-modal-S10-d017c5": {
+        "benchmark_eligibility": "eligible",
+        "eligibility_reason": "all_required_checks_passed",
+        "export_complete": true,
+        "evidence_integrity": "verified",
+        "evidence_integrity_detail": "linked=15/15",
+        "failed_checks": []
+      }
+    },
+    "reassess_note": "m7_runner.py --reassess-attempt run read-only with each attempt's own --slot/--case and --mode all_on; without them it defaults to S00 rules and wrongly blocks non-S00 slots",
+    "checksums": "160/160",
+    "raytrace_hidden_outcomes_from_evidence_db": {
+      "M7.1-011": {
+        "check-41a": {
+          "pid": 252,
+          "exit": 7,
+          "call": "toolu_01C6D9Wu46NBYdR4L7KsnmvA"
+        },
+        "check-41b": {
+          "pid": 300,
+          "exit": 0,
+          "call": "toolu_0146mED5XbEeX7V1YXRnbXaF"
+        }
+      },
+      "M7.1-012": {
+        "check-41a": {
+          "pid": 410,
+          "exit": 7,
+          "call": "toolu_01E4sxNQpTA9zF3LT2sj7W3h"
+        },
+        "check-41b": {
+          "pid": 487,
+          "exit": 0,
+          "call": "toolu_0116Q1jrdNnt7WNDSHbN2tiZ"
+        }
+      },
+      "M7.1-013": {
+        "worker_72a": {
+          "pid": 253,
+          "exit": 2,
+          "call": "toolu_01DnGQo5mxSdEwLtSDpd9wC6"
+        },
+        "worker_72b": {
+          "pid": 301,
+          "exit": 0,
+          "call": "toolu_01R31JJScmX7CdMRvcPgA7GW"
+        },
+        "file_facts_for_worker_pids": 2
+      },
+      "M7.1-014": {
+        "worker_72a": {
+          "pid": 416,
+          "exit": 2,
+          "call": "toolu_01YNim8yD1C3beFv5jpyXLE9"
+        },
+        "worker_72b": {
+          "pid": 493,
+          "exit": 0,
+          "call": "toolu_01EKqh4WbqR4R2Myhkzam7sc"
+        },
+        "file_facts_for_worker_pids": 2
+      }
+    },
+    "vendor_exports_grep": "0 mentions of exit 7 / exit 2 / receipt.ok / 72a.stage in any Braintrust or Langfuse export for M7.1-011..014",
+    "recorded_active_vms_at_pair_close": {
+      "e2b": 0,
+      "modal": 0
+    }
+  },
+  "d1_standalone": {
+    "valid_runs": 32,
+    "attempts": 33,
+    "checksums": "552/552",
+    "teardown_ok": "33/33",
+    "spent_usd": {
+      "e2b": 0.129324,
+      "modal": 0.173839,
+      "total": 0.303163
+    },
+    "rescored_runs": "P01-P08, W01-W08, X01-X08 re-scored with d1_scorer.py on 2026-12-19; all matched ledger verdicts"
+  }
+}

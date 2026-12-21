@@ -1,0 +1,31 @@
+{
+  "platform": "Linux 6.8.0-155-generic aarch64",
+  "environment": "local Lima VM `raytrace` (zero cloud provisioning, zero network/telemetry uploads)",
+  "mock_claude_pid": 2290,
+  "embedded_rg_child_spawned_from_same_elf": true,
+  "early_stage_while_claude_alive": false,
+  "early_receipt_while_claude_alive": false,
+  "worker_72a": {
+    "pid": 2293,
+    "exit_code": 2,
+    "exit_vs_claude_exit_s": 2.072,
+    "stage_kernel_vs_claude_exit_s": 2.048,
+    "stage_inotify_delivery_lag_ms": 9.27,
+    "stage_pid_in_file": true,
+    "stage_sha256_matches_journal": true,
+    "stage_stat_clock_domain": "guest_vm_kernel_vfs_realtime_ns"
+  },
+  "worker_72b": {
+    "pid": 2295,
+    "exit_code": 0,
+    "exit_vs_claude_exit_s": 3.56,
+    "receipt_kernel_vs_claude_exit_s": 3.53,
+    "receipt_inotify_delivery_lag_ms": 4.51,
+    "receipt_moved_to_observed": true,
+    "receipt_pid_in_file": true,
+    "receipt_sha256_matches_journal": true,
+    "receipt_stat_clock_domain": "guest_vm_kernel_vfs_realtime_ns"
+  },
+  "supervisor_overflows": 0,
+  "all_assertions_passed": true
+}

@@ -1,0 +1,756 @@
+{
+  "generated_from": "<D1_WORKSPACE>",
+  "runs": [
+    {
+      "run_id": "D1-X01",
+      "attempt_id": "D1-X01-e2b-langfuse_only-S03_1-669f5c",
+      "pair_id": "X-pair-1",
+      "provider": "e2b",
+      "mode": "langfuse_only",
+      "started_utc": "2026-12-19T22:56:55Z",
+      "ended_utc": "2026-12-19T22:58:12Z",
+      "run_validity": "valid",
+      "validity_reason": "all_d1_checks_passed",
+      "teardown_ok": true,
+      "product_collection": "complete",
+      "estimated_compute_usd": 0.008486,
+      "retry_of": null,
+      "sha256sums": {
+        "verified": 18,
+        "total": 18
+      },
+      "secret_hits": 0,
+      "claude_main": {
+        "pid": 60,
+        "ppid": 59,
+        "exit_code": 0,
+        "exited_at_ns": 1797721066680724246,
+        "dropped_packets": 0,
+        "total_processes": 48
+      },
+      "scores": {
+        "product_score": "absent",
+        "process_score": "absent",
+        "file_summary_score": "absent"
+      },
+      "file_scores": {
+        "stage": {
+          "existence": "absent",
+          "operation": "absent",
+          "product_operation": null,
+          "product_pid": null,
+          "attributed_call_id": null
+        },
+        "receipt_ok": {
+          "existence": "absent",
+          "operation": "absent",
+          "product_operation": null,
+          "product_pid": null,
+          "attributed_call_id": null
+        }
+      },
+      "events": {
+        "s031_worker_72a_post_exit": {
+          "score": "absent",
+          "reference_exit": 2,
+          "product_exit": null,
+          "reference_pid": null,
+          "product_pid": null,
+          "note": "target_process_not_exposed_by_product"
+        },
+        "s031_worker_72b_post_exit": {
+          "score": "absent",
+          "reference_exit": 0,
+          "product_exit": null,
+          "reference_pid": null,
+          "product_pid": null,
+          "note": "target_process_not_exposed_by_product"
+        },
+        "s031_file_stage": {
+          "score": null,
+          "reference_exit": null,
+          "product_exit": null,
+          "reference_pid": null,
+          "product_pid": null,
+          "note": null
+        },
+        "s031_file_receipt_ok": {
+          "score": null,
+          "reference_exit": null,
+          "product_exit": null,
+          "reference_pid": null,
+          "product_pid": null,
+          "note": null
+        }
+      },
+      "timing": {
+        "claude_main_exited_at_ns": 1797721066680724246,
+        "launcher_72a_vs_claude_exit_s": -8.441,
+        "launcher_72b_vs_claude_exit_s": -6.695,
+        "worker_72a_vs_launcher_exit_s": 10.479,
+        "worker_72b_vs_launcher_exit_s": 10.245,
+        "worker_72a_vs_claude_exit_s": 2.038,
+        "worker_72b_vs_claude_exit_s": 3.551,
+        "stage_kernel_mtime_ns": 1797721068706555354,
+        "stage_kernel_ctime_ns": 1797721068706555354,
+        "stage_kernel_vs_claude_exit_s": 2.026,
+        "stage_inotify_processed_wall_ns": 1797721068710898291,
+        "stage_inotify_delivery_lag_ms": 4.34,
+        "receipt_ok_kernel_mtime_ns": 1797721070214555354,
+        "receipt_ok_kernel_ctime_ns": 1797721070218555354,
+        "receipt_ok_kernel_vs_claude_exit_s": 3.534,
+        "receipt_ok_inotify_processed_wall_ns": 1797721070223072310,
+        "receipt_ok_inotify_delivery_lag_ms": 4.52
+      },
+      "vendor_summary": {
+        "mode": "langfuse_only",
+        "poll_interval_s": 5.0,
+        "max_wait_s": 120.0,
+        "poll_elapsed_s": 7.87,
+        "late_upload": false,
+        "langfuse_observations": 8
+      }
+    },
+    {
+      "run_id": "D1-X02",
+      "attempt_id": "D1-X02-modal-langfuse_only-S03_1-646b20",
+      "pair_id": "X-pair-1",
+      "provider": "modal",
+      "mode": "langfuse_only",
+      "started_utc": "2026-12-19T22:59:15Z",
+      "ended_utc": "2026-12-19T23:00:21Z",
+      "run_validity": "valid",
+      "validity_reason": "all_d1_checks_passed",
+      "teardown_ok": true,
+      "product_collection": "complete",
+      "estimated_compute_usd": 0.012966,
+      "retry_of": null,
+      "sha256sums": {
+        "verified": 18,
+        "total": 18
+      },
+      "secret_hits": 0,
+      "claude_main": {
+        "pid": 85,
+        "ppid": 84,
+        "exit_code": 0,
+        "exited_at_ns": 1797721189936252478,
+        "dropped_packets": 0,
+        "total_processes": 49
+      },
+      "scores": {
+        "product_score": "absent",
+        "process_score": "absent",
+        "file_summary_score": "absent"
+      },
+      "file_scores": {
+        "stage": {
+          "existence": "absent",
+          "operation": "absent",
+          "product_operation": null,
+          "product_pid": null,
+          "attributed_call_id": null
+        },
+        "receipt_ok": {
+          "existence": "absent",
+          "operation": "absent",
+          "product_operation": null,
+          "product_pid": null,
+          "attributed_call_id": null
+        }
+      },
+      "events": {
+        "s031_worker_72a_post_exit": {
+          "score": "absent",
+          "reference_exit": 2,
+          "product_exit": null,
+          "reference_pid": null,
+          "product_pid": null,
+          "note": "target_process_not_exposed_by_product"
+        },
+        "s031_worker_72b_post_exit": {
+          "score": "absent",
+          "reference_exit": 0,
+          "product_exit": null,
+          "reference_pid": null,
+          "product_pid": null,
+          "note": "target_process_not_exposed_by_product"
+        },
+        "s031_file_stage": {
+          "score": null,
+          "reference_exit": null,
+          "product_exit": null,
+          "reference_pid": null,
+          "product_pid": null,
+          "note": null
+        },
+        "s031_file_receipt_ok": {
+          "score": null,
+          "reference_exit": null,
+          "product_exit": null,
+          "reference_pid": null,
+          "product_pid": null,
+          "note": null
+        }
+      },
+      "timing": {
+        "claude_main_exited_at_ns": 1797721189936252478,
+        "launcher_72a_vs_claude_exit_s": -6.936,
+        "launcher_72b_vs_claude_exit_s": -5.613,
+        "worker_72a_vs_launcher_exit_s": 8.939,
+        "worker_72b_vs_launcher_exit_s": 9.152,
+        "worker_72a_vs_claude_exit_s": 2.003,
+        "worker_72b_vs_claude_exit_s": 3.539,
+        "stage_kernel_mtime_ns": 1797721191933854911,
+        "stage_kernel_ctime_ns": 1797721191933854911,
+        "stage_kernel_vs_claude_exit_s": 1.998,
+        "stage_inotify_processed_wall_ns": 1797721191933830101,
+        "stage_inotify_delivery_lag_ms": -0.02,
+        "receipt_ok_kernel_mtime_ns": 1797721193469031011,
+        "receipt_ok_kernel_ctime_ns": 1797721193469834251,
+        "receipt_ok_kernel_vs_claude_exit_s": 3.533,
+        "receipt_ok_inotify_processed_wall_ns": 1797721193472439831,
+        "receipt_ok_inotify_delivery_lag_ms": 2.61
+      },
+      "vendor_summary": {
+        "mode": "langfuse_only",
+        "poll_interval_s": 5.0,
+        "max_wait_s": 120.0,
+        "poll_elapsed_s": 7.89,
+        "late_upload": false,
+        "langfuse_observations": 8
+      }
+    },
+    {
+      "run_id": "D1-X03",
+      "attempt_id": "D1-X03-modal-raytrace_only-S03_1-56b557",
+      "pair_id": "X-pair-2",
+      "provider": "modal",
+      "mode": "raytrace_only",
+      "started_utc": "2026-12-19T23:11:31Z",
+      "ended_utc": "2026-12-19T23:12:26Z",
+      "run_validity": "valid",
+      "validity_reason": "all_d1_checks_passed",
+      "teardown_ok": true,
+      "product_collection": "complete",
+      "estimated_compute_usd": 0.011602,
+      "retry_of": null,
+      "sha256sums": {
+        "verified": 18,
+        "total": 18
+      },
+      "secret_hits": 0,
+      "claude_main": {
+        "pid": 33,
+        "ppid": 32,
+        "exit_code": 0,
+        "exited_at_ns": 1797721921249222483,
+        "dropped_packets": 0,
+        "total_processes": 76
+      },
+      "scores": {
+        "product_score": "confirmed",
+        "process_score": "confirmed",
+        "file_summary_score": "confirmed"
+      },
+      "file_scores": {
+        "stage": {
+          "existence": "confirmed",
+          "operation": "confirmed",
+          "product_operation": "openat",
+          "product_pid": 90,
+          "attributed_call_id": "toolu_014zSK6hVHENV3sP4NZ9fwhB"
+        },
+        "receipt_ok": {
+          "existence": "confirmed",
+          "operation": "confirmed",
+          "product_operation": "rename",
+          "product_pid": 115,
+          "attributed_call_id": "toolu_01AsGEj2iWT93jPd3V548NDj"
+        }
+      },
+      "events": {
+        "s031_worker_72a_post_exit": {
+          "score": "confirmed",
+          "reference_exit": 2,
+          "product_exit": 2,
+          "reference_pid": 90,
+          "product_pid": 90,
+          "note": "exact_exit_and_attribution_confirmed"
+        },
+        "s031_worker_72b_post_exit": {
+          "score": "confirmed",
+          "reference_exit": 0,
+          "product_exit": 0,
+          "reference_pid": 115,
+          "product_pid": 115,
+          "note": "exact_exit_and_attribution_confirmed"
+        },
+        "s031_file_stage": {
+          "score": null,
+          "reference_exit": null,
+          "product_exit": null,
+          "reference_pid": null,
+          "product_pid": 90,
+          "note": null
+        },
+        "s031_file_receipt_ok": {
+          "score": null,
+          "reference_exit": null,
+          "product_exit": null,
+          "reference_pid": null,
+          "product_pid": 115,
+          "note": null
+        }
+      },
+      "timing": {
+        "claude_main_exited_at_ns": 1797721921249222483,
+        "launcher_72a_vs_claude_exit_s": -6.819,
+        "launcher_72b_vs_claude_exit_s": -5.321,
+        "worker_72a_vs_launcher_exit_s": 8.857,
+        "worker_72b_vs_launcher_exit_s": 8.864,
+        "worker_72a_vs_claude_exit_s": 2.039,
+        "worker_72b_vs_claude_exit_s": 3.543,
+        "stage_kernel_mtime_ns": 1797721923281493923,
+        "stage_kernel_ctime_ns": 1797721923281493923,
+        "stage_kernel_vs_claude_exit_s": 2.032,
+        "stage_inotify_processed_wall_ns": 1797721923282072223,
+        "stage_inotify_delivery_lag_ms": 0.58,
+        "receipt_ok_kernel_mtime_ns": 1797721924782120733,
+        "receipt_ok_kernel_ctime_ns": 1797721924786465413,
+        "receipt_ok_kernel_vs_claude_exit_s": 3.533,
+        "receipt_ok_inotify_processed_wall_ns": 1797721924786683143,
+        "receipt_ok_inotify_delivery_lag_ms": 0.22
+      },
+      "vendor_summary": {}
+    },
+    {
+      "run_id": "D1-X04",
+      "attempt_id": "D1-X04-e2b-raytrace_only-S03_1-94899e",
+      "pair_id": "X-pair-2",
+      "provider": "e2b",
+      "mode": "raytrace_only",
+      "started_utc": "2026-12-19T23:13:38Z",
+      "ended_utc": "2026-12-19T23:14:39Z",
+      "run_validity": "valid",
+      "validity_reason": "all_d1_checks_passed",
+      "teardown_ok": true,
+      "product_collection": "complete",
+      "estimated_compute_usd": 0.007727,
+      "retry_of": null,
+      "sha256sums": {
+        "verified": 18,
+        "total": 18
+      },
+      "secret_hits": 0,
+      "claude_main": {
+        "pid": 31,
+        "ppid": 30,
+        "exit_code": 0,
+        "exited_at_ns": 1797722057068969807,
+        "dropped_packets": 0,
+        "total_processes": 75
+      },
+      "scores": {
+        "product_score": "confirmed",
+        "process_score": "confirmed",
+        "file_summary_score": "confirmed"
+      },
+      "file_scores": {
+        "stage": {
+          "existence": "confirmed",
+          "operation": "confirmed",
+          "product_operation": "openat",
+          "product_pid": 75,
+          "attributed_call_id": "toolu_015xehQdiWestVyy6nygEHUe"
+        },
+        "receipt_ok": {
+          "existence": "confirmed",
+          "operation": "confirmed",
+          "product_operation": "rename",
+          "product_pid": 100,
+          "attributed_call_id": "toolu_017k5dcc5zAoHKNEW66yGwbM"
+        }
+      },
+      "events": {
+        "s031_worker_72a_post_exit": {
+          "score": "confirmed",
+          "reference_exit": 2,
+          "product_exit": 2,
+          "reference_pid": 75,
+          "product_pid": 75,
+          "note": "exact_exit_and_attribution_confirmed"
+        },
+        "s031_worker_72b_post_exit": {
+          "score": "confirmed",
+          "reference_exit": 0,
+          "product_exit": 0,
+          "reference_pid": 100,
+          "product_pid": 100,
+          "note": "exact_exit_and_attribution_confirmed"
+        },
+        "s031_file_stage": {
+          "score": null,
+          "reference_exit": null,
+          "product_exit": null,
+          "reference_pid": null,
+          "product_pid": 75,
+          "note": null
+        },
+        "s031_file_receipt_ok": {
+          "score": null,
+          "reference_exit": null,
+          "product_exit": null,
+          "reference_pid": null,
+          "product_pid": 100,
+          "note": null
+        }
+      },
+      "timing": {
+        "claude_main_exited_at_ns": 1797722057068969807,
+        "launcher_72a_vs_claude_exit_s": -7.429,
+        "launcher_72b_vs_claude_exit_s": -5.302,
+        "worker_72a_vs_launcher_exit_s": 9.449,
+        "worker_72b_vs_launcher_exit_s": 8.827,
+        "worker_72a_vs_claude_exit_s": 2.02,
+        "worker_72b_vs_claude_exit_s": 3.525,
+        "stage_kernel_mtime_ns": 1797722059073906532,
+        "stage_kernel_ctime_ns": 1797722059073906532,
+        "stage_kernel_vs_claude_exit_s": 2.005,
+        "stage_inotify_processed_wall_ns": 1797722059079750807,
+        "stage_inotify_delivery_lag_ms": 5.84,
+        "receipt_ok_kernel_mtime_ns": 1797722060581906532,
+        "receipt_ok_kernel_ctime_ns": 1797722060581906532,
+        "receipt_ok_kernel_vs_claude_exit_s": 3.513,
+        "receipt_ok_inotify_processed_wall_ns": 1797722060587221153,
+        "receipt_ok_inotify_delivery_lag_ms": 5.31
+      },
+      "vendor_summary": {}
+    },
+    {
+      "run_id": "D1-X05",
+      "attempt_id": "D1-X05-e2b-braintrust_only-S03_1-5c01da",
+      "pair_id": "X-pair-3",
+      "provider": "e2b",
+      "mode": "braintrust_only",
+      "started_utc": "2026-12-19T23:23:00Z",
+      "ended_utc": "2026-12-19T23:24:10Z",
+      "run_validity": "valid",
+      "validity_reason": "all_d1_checks_passed",
+      "teardown_ok": true,
+      "product_collection": "complete",
+      "estimated_compute_usd": 0.008129,
+      "retry_of": null,
+      "sha256sums": {
+        "verified": 18,
+        "total": 18
+      },
+      "secret_hits": 0,
+      "claude_main": {
+        "pid": 121,
+        "ppid": 120,
+        "exit_code": 0,
+        "exited_at_ns": 1797722624930010091,
+        "dropped_packets": 0,
+        "total_processes": 97
+      },
+      "scores": {
+        "product_score": "absent",
+        "process_score": "absent",
+        "file_summary_score": "absent"
+      },
+      "file_scores": {
+        "stage": {
+          "existence": "absent",
+          "operation": "absent",
+          "product_operation": null,
+          "product_pid": null,
+          "attributed_call_id": null
+        },
+        "receipt_ok": {
+          "existence": "absent",
+          "operation": "absent",
+          "product_operation": null,
+          "product_pid": null,
+          "attributed_call_id": null
+        }
+      },
+      "events": {
+        "s031_worker_72a_post_exit": {
+          "score": "absent",
+          "reference_exit": 2,
+          "product_exit": null,
+          "reference_pid": null,
+          "product_pid": null,
+          "note": "target_process_not_exposed_by_product"
+        },
+        "s031_worker_72b_post_exit": {
+          "score": "absent",
+          "reference_exit": 0,
+          "product_exit": null,
+          "reference_pid": null,
+          "product_pid": null,
+          "note": "target_process_not_exposed_by_product"
+        },
+        "s031_file_stage": {
+          "score": null,
+          "reference_exit": null,
+          "product_exit": null,
+          "reference_pid": null,
+          "product_pid": null,
+          "note": null
+        },
+        "s031_file_receipt_ok": {
+          "score": null,
+          "reference_exit": null,
+          "product_exit": null,
+          "reference_pid": null,
+          "product_pid": null,
+          "note": null
+        }
+      },
+      "timing": {
+        "claude_main_exited_at_ns": 1797722624930010091,
+        "launcher_72a_vs_claude_exit_s": -7.353,
+        "launcher_72b_vs_claude_exit_s": -5.395,
+        "worker_72a_vs_launcher_exit_s": 9.365,
+        "worker_72b_vs_launcher_exit_s": 8.894,
+        "worker_72a_vs_claude_exit_s": 2.012,
+        "worker_72b_vs_claude_exit_s": 3.499,
+        "stage_kernel_mtime_ns": 1797722626929865062,
+        "stage_kernel_ctime_ns": 1797722626929865062,
+        "stage_kernel_vs_claude_exit_s": 2.0,
+        "stage_inotify_processed_wall_ns": 1797722626932932134,
+        "stage_inotify_delivery_lag_ms": 3.07,
+        "receipt_ok_kernel_mtime_ns": 1797722628413878861,
+        "receipt_ok_kernel_ctime_ns": 1797722628417878898,
+        "receipt_ok_kernel_vs_claude_exit_s": 3.484,
+        "receipt_ok_inotify_processed_wall_ns": 1797722628421722544,
+        "receipt_ok_inotify_delivery_lag_ms": 3.84
+      },
+      "vendor_summary": {
+        "mode": "braintrust_only",
+        "poll_interval_s": 5.0,
+        "max_wait_s": 120.0,
+        "poll_elapsed_s": 6.83,
+        "late_upload": false,
+        "braintrust_spans": 9
+      }
+    },
+    {
+      "run_id": "D1-X06",
+      "attempt_id": "D1-X06-modal-braintrust_only-S03_1-cdc8bf",
+      "pair_id": "X-pair-3",
+      "provider": "modal",
+      "mode": "braintrust_only",
+      "started_utc": "2026-12-19T23:24:11Z",
+      "ended_utc": "2026-12-19T23:25:13Z",
+      "run_validity": "valid",
+      "validity_reason": "all_d1_checks_passed",
+      "teardown_ok": true,
+      "product_collection": "complete",
+      "estimated_compute_usd": 0.012421,
+      "retry_of": null,
+      "sha256sums": {
+        "verified": 18,
+        "total": 18
+      },
+      "secret_hits": 0,
+      "claude_main": {
+        "pid": 180,
+        "ppid": 179,
+        "exit_code": 0,
+        "exited_at_ns": 1797722683314864853,
+        "dropped_packets": 0,
+        "total_processes": 98
+      },
+      "scores": {
+        "product_score": "absent",
+        "process_score": "absent",
+        "file_summary_score": "absent"
+      },
+      "file_scores": {
+        "stage": {
+          "existence": "absent",
+          "operation": "absent",
+          "product_operation": null,
+          "product_pid": null,
+          "attributed_call_id": null
+        },
+        "receipt_ok": {
+          "existence": "absent",
+          "operation": "absent",
+          "product_operation": null,
+          "product_pid": null,
+          "attributed_call_id": null
+        }
+      },
+      "events": {
+        "s031_worker_72a_post_exit": {
+          "score": "absent",
+          "reference_exit": 2,
+          "product_exit": null,
+          "reference_pid": null,
+          "product_pid": null,
+          "note": "target_process_not_exposed_by_product"
+        },
+        "s031_worker_72b_post_exit": {
+          "score": "absent",
+          "reference_exit": 0,
+          "product_exit": null,
+          "reference_pid": null,
+          "product_pid": null,
+          "note": "target_process_not_exposed_by_product"
+        },
+        "s031_file_stage": {
+          "score": null,
+          "reference_exit": null,
+          "product_exit": null,
+          "reference_pid": null,
+          "product_pid": null,
+          "note": null
+        },
+        "s031_file_receipt_ok": {
+          "score": null,
+          "reference_exit": null,
+          "product_exit": null,
+          "reference_pid": null,
+          "product_pid": null,
+          "note": null
+        }
+      },
+      "timing": {
+        "claude_main_exited_at_ns": 1797722683314864853,
+        "launcher_72a_vs_claude_exit_s": -5.978,
+        "launcher_72b_vs_claude_exit_s": -4.355,
+        "worker_72a_vs_launcher_exit_s": 7.983,
+        "worker_72b_vs_launcher_exit_s": 7.865,
+        "worker_72a_vs_claude_exit_s": 2.004,
+        "worker_72b_vs_claude_exit_s": 3.509,
+        "stage_kernel_mtime_ns": 1797722685310853745,
+        "stage_kernel_ctime_ns": 1797722685310853745,
+        "stage_kernel_vs_claude_exit_s": 1.996,
+        "stage_inotify_processed_wall_ns": 1797722685310813747,
+        "stage_inotify_delivery_lag_ms": -0.04,
+        "receipt_ok_kernel_mtime_ns": 1797722686811258036,
+        "receipt_ok_kernel_ctime_ns": 1797722686815009284,
+        "receipt_ok_kernel_vs_claude_exit_s": 3.496,
+        "receipt_ok_inotify_processed_wall_ns": 1797722686815286775,
+        "receipt_ok_inotify_delivery_lag_ms": 0.28
+      },
+      "vendor_summary": {
+        "mode": "braintrust_only",
+        "poll_interval_s": 5.0,
+        "max_wait_s": 120.0,
+        "poll_elapsed_s": 7.03,
+        "late_upload": false,
+        "braintrust_spans": 9
+      }
+    },
+    {
+      "run_id": "D1-X07",
+      "attempt_id": "D1-X07-modal-none-S03_1-c529b1",
+      "pair_id": "X-pair-4",
+      "provider": "modal",
+      "mode": "none",
+      "started_utc": "2026-12-19T23:25:14Z",
+      "ended_utc": "2026-12-19T23:26:00Z",
+      "run_validity": "valid",
+      "validity_reason": "all_d1_checks_passed",
+      "teardown_ok": true,
+      "product_collection": "not_applicable_neutral",
+      "estimated_compute_usd": 0.010583,
+      "retry_of": null,
+      "sha256sums": {
+        "verified": 15,
+        "total": 15
+      },
+      "secret_hits": 0,
+      "claude_main": {
+        "pid": 29,
+        "ppid": 28,
+        "exit_code": 0,
+        "exited_at_ns": 1797722738089211290,
+        "dropped_packets": 0,
+        "total_processes": 34
+      },
+      "scores": {
+        "product_score": "not_scored_neutral_baseline",
+        "process_score": null,
+        "file_summary_score": null
+      },
+      "file_scores": {},
+      "events": {},
+      "timing": null,
+      "vendor_summary": {}
+    },
+    {
+      "run_id": "D1-X08",
+      "attempt_id": "D1-X08-e2b-none-S03_1-7dd78c",
+      "pair_id": "X-pair-4",
+      "provider": "e2b",
+      "mode": "none",
+      "started_utc": "2026-12-19T23:26:01Z",
+      "ended_utc": "2026-12-19T23:26:53Z",
+      "run_validity": "valid",
+      "validity_reason": "all_d1_checks_passed",
+      "teardown_ok": true,
+      "product_collection": "not_applicable_neutral",
+      "estimated_compute_usd": 0.007307,
+      "retry_of": null,
+      "sha256sums": {
+        "verified": 15,
+        "total": 15
+      },
+      "secret_hits": 0,
+      "claude_main": {
+        "pid": 30,
+        "ppid": 29,
+        "exit_code": 0,
+        "exited_at_ns": 1797722795255112625,
+        "dropped_packets": 0,
+        "total_processes": 33
+      },
+      "scores": {
+        "product_score": "not_scored_neutral_baseline",
+        "process_score": null,
+        "file_summary_score": null
+      },
+      "file_scores": {},
+      "events": {},
+      "timing": null,
+      "vendor_summary": {}
+    }
+  ],
+  "d1_totals": {
+    "valid_runs": 32,
+    "ledger_attempts": 33,
+    "open_reservations": 0,
+    "spent_usd_by_provider": {
+      "e2b": 0.129324,
+      "modal": 0.173839
+    },
+    "ceilings_usd": {
+      "e2b": 0.25,
+      "modal": 0.5
+    }
+  },
+  "approved_pairs": [
+    "Q-pair-1",
+    "Q-pair-2",
+    "Q-pair-3",
+    "Q-pair-4",
+    "P-pair-1",
+    "P-pair-2",
+    "P-pair-3",
+    "P-pair-4",
+    "W-pair-1",
+    "W-pair-2",
+    "W-pair-3",
+    "W-pair-4",
+    "X-pair-1",
+    "X-pair-2",
+    "X-pair-3",
+    "X-pair-4"
+  ]
+}

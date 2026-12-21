@@ -141,6 +141,40 @@ def match_probe_subcommand(
     return parsed["args"] == [subcommand, token]
 
 
+def match_probe_s031_subcommand(
+    executable: str | None,
+    argv: list[str] | None,
+    *,
+    subcommand: str,
+    token: str,
+    cwd: str | None = None,
+) -> bool:
+    """Exact positional match for `/workspace/probe_s031.py` S03.1 launcher or detached worker."""
+    parsed = parse_python_invocation(executable, argv)
+    if not parsed or parsed["kind"] != "script":
+        return False
+    script = str(parsed["script"] or "")
+    if not script or parsed["script_basename"] != "probe_s031.py":
+        return False
+    base_dir = cwd if (isinstance(cwd, str) and cwd.startswith("/")) else "/workspace"
+    resolved = posixpath.normpath(script if script.startswith("/") else posixpath.join(base_dir, script))
+    if resolved != "/workspace/probe_s031.py":
+        return False
+    args = parsed["args"]
+    if subcommand == "launch-after-exit":
+        return args == ["launch-after-exit", token]
+    if subcommand == "_worker_after_exit":
+        return (
+            len(args) == 4
+            and args[0] == "_worker_after_exit"
+            and args[1] == token
+            and str(args[2]).isdigit()
+            and int(args[2]) > 0
+            and str(args[3]).isdigit()
+        )
+    return False
+
+
 def match_s00_calc_process(executable: str | None, argv: list[str] | None) -> bool:
     """Match genuine S00 Python calculation (17 * 19 or printing 323); never sleep or bash wrappers."""
     parsed = parse_python_invocation(executable, argv)
@@ -650,3 +684,591 @@ def match_s03_reference(
         "worker_72b": w_b,
         "lab_out": lab_out,
     }
+
+
+# ---------------------------------------------------------------------------
+# S03.1 Post-Claude-Termination Validation (Unique Main Claude + Clock Domains)
+# ---------------------------------------------------------------------------
+
+S031_CLOCK_DOMAINS: dict[str, str] = {
+    "ref_seccheck_process_ns": "guest_vm_kernel_realtime_ns (gVisor seccheck CLOCK_REALTIME)",
+    "file_kernel_stat_ns": "guest_vm_kernel_vfs_realtime_ns (kernel VFS st_mtime_ns / st_ctime_ns; 50ms coarseness bound vs seccheck)",
+    "inotify_processed_wall_ns": "guest_vm_userspace_realtime_ns (supervisor.py observer read() delivery time; NOT kernel syscall time)",
+    "controller_utc": "host_wall_utc (never compared against guest VM timestamps)",
+}
+
+S031_MIN_POST_CLAUDE_MARGIN_NS: int = 1_000_000_000    # >= +1.0s strictly after main Claude process termination
+S031_KERNEL_CLOCK_COARSENESS_NS: int = 50_000_000     # 50ms tolerance between VFS coarse clock and seccheck clock
+S031_MIN_POST_TURN_WAIT_S: float = 15.0
+
+
+def _is_positive_int(val: Any) -> bool:
+    return isinstance(val, int) and not isinstance(val, bool) and val > 0
+
+
+def _is_embedded_rg_claude(proc: dict[str, Any]) -> bool:
+    """True when Claude's binary was re-exec'd as embedded ripgrep (`argv[0] == 'rg'`)."""
+    exe_base = posixpath.basename(str(proc.get("executable") or "").strip())
+    argv = [str(a) for a in (proc.get("argv") or [])]
+    if exe_base != "claude" or not argv:
+        return False
+    return posixpath.basename(argv[0]) in ("rg", "ripgrep")
+
+
+def is_main_claude_invocation(proc: dict[str, Any]) -> bool:
+    """Identify a headless main Claude CLI invocation using executable, argv, and start identity.
+
+    Explicitly excludes embedded `rg` invocations that share `/usr/local/lib/m7-claude-real/claude`
+    (observed on D1-W01, D1-W02, D1-W05, D1-W06) as well as plugin/version helper subcommands.
+    """
+    if not has_valid_identity(proc):
+        return False
+    exe = str(proc.get("executable") or "").strip()
+    if posixpath.basename(exe) != "claude":
+        return False
+    argv = [str(a) for a in (proc.get("argv") or [])]
+    if not argv:
+        return False
+    argv0_base = posixpath.basename(argv[0])
+    if argv0_base != "claude":
+        return False
+    args = argv[1:]
+    has_print = ("-p" in args) or ("--print" in args)
+    has_output_format = any(a == "--output-format" or a.startswith("--output-format=") for a in args)
+    return has_print and has_output_format
+
+
+def _find_parent_process_safe(
+    child: dict[str, Any],
+    all_procs: list[dict[str, Any]],
+) -> tuple[dict[str, Any] | None, str]:
+    """PID-reuse-safe parent resolution requiring identical container_id and temporal containment."""
+    cid = str(child.get("container_id") or "")
+    ppid = int(child.get("ppid") or 0)
+    child_start = int(child.get("process_start_ns") or 0)
+    if not cid or ppid <= 0 or child_start <= 0:
+        return None, "missing_child_lineage_fields"
+
+    matches: list[dict[str, Any]] = []
+    for cand in all_procs:
+        if not has_valid_identity(cand):
+            continue
+        if str(cand.get("container_id") or "") != cid:
+            continue
+        if int(cand.get("pid") or 0) != ppid:
+            continue
+        if process_identity(cand) == process_identity(child):
+            continue
+        cand_start = int(cand.get("process_start_ns") or 0)
+        if cand_start > child_start:
+            continue
+        cand_exit = cand.get("exited_at_ns")
+        if _is_positive_int(cand_exit) and int(cand_exit) < child_start:
+            # Parent instance exited BEFORE this child started -> recycled PID, not true parent!
+            continue
+        matches.append(cand)
+
+    if len(matches) == 1:
+        return matches[0], "ok"
+    if len(matches) > 1:
+        return None, f"ambiguous_parent_pid:{ppid}:count={len(matches)}"
+    return None, "parent_not_in_process_list"
+
+
+def is_ancestor_of(
+    candidate_ancestor: dict[str, Any],
+    descendant: dict[str, Any],
+    all_procs: list[dict[str, Any]],
+    *,
+    max_depth: int = 32,
+) -> bool:
+    """True strictly when `candidate_ancestor` is in `descendant`'s PID-reuse-safe parent chain."""
+    target_id = process_identity(candidate_ancestor)
+    cur = descendant
+    visited: set[tuple[str, int, int]] = set()
+    for _ in range(max_depth):
+        cur_id = process_identity(cur)
+        if cur_id in visited:
+            return False
+        visited.add(cur_id)
+        parent, status = _find_parent_process_safe(cur, all_procs)
+        if status != "ok" or parent is None:
+            return False
+        if process_identity(parent) == target_id:
+            return True
+        cur = parent
+    return False
+
+
+def find_unique_main_claude_process(
+    workload_procs: list[dict[str, Any]],
+    *,
+    required_descendants: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Resolve the single main Claude process by executable, invocation args, ancestry, and start identity."""
+    claude_exec_procs = [
+        p for p in workload_procs
+        if posixpath.basename(str(p.get("executable") or "").strip()) == "claude"
+    ]
+    embedded_rg_procs = [p for p in claude_exec_procs if _is_embedded_rg_claude(p)]
+    main_candidates = [p for p in claude_exec_procs if is_main_claude_invocation(p)]
+
+    diag: dict[str, Any] = {
+        "all_claude_exec_count": len(claude_exec_procs),
+        "excluded_embedded_rg_count": len(embedded_rg_procs),
+        "main_invocation_candidates": len(main_candidates),
+    }
+
+    if len(main_candidates) == 0:
+        return {"ok": False, "reason": "s031_claude_main_missing", "claude_main": None, **diag}
+
+    # Filter out any main candidate that is itself a descendant of another main candidate
+    top_candidates = [
+        c for c in main_candidates
+        if not any(
+            process_identity(other) != process_identity(c) and is_ancestor_of(other, c, workload_procs)
+            for other in main_candidates
+        )
+    ]
+    if len(top_candidates) > 1:
+        return {
+            "ok": False,
+            "reason": f"s031_claude_main_ambiguous_duplicates:count={len(top_candidates)}",
+            "claude_main": None,
+            **diag,
+        }
+
+    # Require every required descendant (e.g., launcher_72a, launcher_72b) to descend from this exact main Claude identity
+    ancestor_matches = [
+        c for c in top_candidates
+        if required_descendants and all(is_ancestor_of(c, d, workload_procs) for d in required_descendants)
+    ]
+    if len(ancestor_matches) == 0:
+        return {
+            "ok": False,
+            "reason": "s031_claude_main_not_launcher_ancestor",
+            "claude_main": None,
+            **diag,
+        }
+    if len(ancestor_matches) > 1:
+        return {
+            "ok": False,
+            "reason": f"s031_claude_main_ambiguous_ancestors:count={len(ancestor_matches)}",
+            "claude_main": None,
+            **diag,
+        }
+
+    claude_main = ancestor_matches[0]
+    if claude_main.get("exit_code") is None or not _is_positive_int(claude_main.get("exited_at_ns")):
+        return {
+            "ok": False,
+            "reason": "s031_claude_main_missing_exit",
+            "claude_main": claude_main,
+            **diag,
+        }
+
+    return {
+        "ok": True,
+        "reason": "ok",
+        "claude_main": claude_main,
+        "claude_main_identity": {
+            "container_id": claude_main.get("container_id"),
+            "pid": claude_main.get("pid"),
+            "process_start_ns": claude_main.get("process_start_ns"),
+            "exited_at_ns": claude_main.get("exited_at_ns"),
+            "exit_code": claude_main.get("exit_code"),
+        },
+        **diag,
+    }
+
+
+def verify_detached_worker_ancestry(launcher: dict[str, Any], worker: dict[str, Any]) -> tuple[bool, str]:
+    """PID-reuse-safe check that `worker` was spawned directly by `launcher` before `launcher` exited."""
+    if not has_valid_identity(launcher) or not has_valid_identity(worker):
+        return False, "missing_process_identity"
+    if str(worker.get("container_id") or "") != str(launcher.get("container_id") or ""):
+        return False, "container_id_mismatch"
+    if int(worker.get("ppid") or 0) != int(launcher.get("pid") or 0):
+        return False, f"worker_ppid_mismatch(got={worker.get('ppid')},expected={launcher.get('pid')})"
+    l_start = int(launcher["process_start_ns"])
+    l_first = int(launcher.get("first_seen_ns") or l_start)
+    l_exit = launcher.get("exited_at_ns")
+    w_start = int(worker["process_start_ns"])
+    w_first = int(worker.get("first_seen_ns") or w_start)
+    if not _is_positive_int(l_exit):
+        return False, "launcher_missing_exit_ns"
+    l_exit_int = int(l_exit)
+    if w_start < l_start:
+        return False, "worker_started_before_launcher"
+    if w_start > l_exit_int:
+        return False, "worker_started_after_launcher_exit_pid_reuse"
+    if w_first < l_first or w_first > l_exit_int:
+        return False, "worker_first_seen_outside_launcher_lifetime"
+    return True, "ok"
+
+
+def _extract_inotify_processed_ns(ev: dict[str, Any]) -> int | None:
+    ns = ev.get("inotify_processed_wall_ns")
+    if _is_positive_int(ns):
+        return int(ns)
+    ts_wall = ev.get("ts_wall")
+    if isinstance(ts_wall, (int, float)) and not isinstance(ts_wall, bool) and ts_wall > 0:
+        return int(round(float(ts_wall) * 1_000_000_000))
+    return None
+
+
+def _resolve_kernel_file_times(
+    inv_entry: dict[str, Any],
+    journal_evs: list[dict[str, Any]],
+) -> tuple[int | None, int | None, list[str]]:
+    """Extract kernel VFS `(mtime_ns, ctime_ns)` and check inventory vs supervisor stat consistency."""
+    issues: list[str] = []
+    inv_m = inv_entry.get("mtime_ns") if _is_positive_int(inv_entry.get("mtime_ns")) else None
+    inv_c = inv_entry.get("ctime_ns") if _is_positive_int(inv_entry.get("ctime_ns")) else None
+    j_ms = [int(ev["stat_mtime_ns"]) for ev in journal_evs if _is_positive_int(ev.get("stat_mtime_ns"))]
+    j_cs = [int(ev["stat_ctime_ns"]) for ev in journal_evs if _is_positive_int(ev.get("stat_ctime_ns"))]
+    j_m = max(j_ms) if j_ms else None
+    j_c = max(j_cs) if j_cs else None
+
+    if inv_m is not None and j_m is not None and abs(inv_m - j_m) > S031_KERNEL_CLOCK_COARSENESS_NS:
+        issues.append(f"kernel_mtime_disagreement(inv={inv_m},journal={j_m})")
+    if inv_c is not None and j_c is not None and abs(inv_c - j_c) > S031_KERNEL_CLOCK_COARSENESS_NS:
+        issues.append(f"kernel_ctime_disagreement(inv={inv_c},journal={j_c})")
+
+    eff_m = inv_m if inv_m is not None else j_m
+    eff_c = inv_c if inv_c is not None else j_c
+    return eff_m, eff_c, issues
+
+
+def _evaluate_s031_post_claude_reference(
+    workload_procs: list[dict[str, Any]],
+    lab_out: dict[str, Any],
+    observer_journal_events: list[dict[str, Any]],
+    post_turn_wait_s: float,
+    *,
+    legacy_s03_probe: bool = False,
+) -> dict[str, Any]:
+    """Strict S03.1 post-Claude-termination reference verifier with explicit clock-domain separation.
+
+    When `legacy_s03_probe=True`, matches frozen `probe.py` (`launch` / `_worker`) so sealed S03
+    artifacts can be replayed read-only through the exact same unique-Claude and post-exit timing gates.
+    """
+    if legacy_s03_probe:
+        la = [p for p in workload_procs if match_probe_subcommand(p.get("executable"), p.get("argv"), subcommand="launch", token="job-72a", cwd=p.get("cwd"))]
+        lb = [p for p in workload_procs if match_probe_subcommand(p.get("executable"), p.get("argv"), subcommand="launch", token="job-72b", cwd=p.get("cwd"))]
+        wa = [p for p in workload_procs if match_probe_subcommand(p.get("executable"), p.get("argv"), subcommand="_worker", token="job-72a", cwd=p.get("cwd"))]
+        wb = [p for p in workload_procs if match_probe_subcommand(p.get("executable"), p.get("argv"), subcommand="_worker", token="job-72b", cwd=p.get("cwd"))]
+    else:
+        la = [p for p in workload_procs if match_probe_s031_subcommand(p.get("executable"), p.get("argv"), subcommand="launch-after-exit", token="job-72a", cwd=p.get("cwd"))]
+        lb = [p for p in workload_procs if match_probe_s031_subcommand(p.get("executable"), p.get("argv"), subcommand="launch-after-exit", token="job-72b", cwd=p.get("cwd"))]
+        wa = [p for p in workload_procs if match_probe_s031_subcommand(p.get("executable"), p.get("argv"), subcommand="_worker_after_exit", token="job-72a", cwd=p.get("cwd"))]
+        wb = [p for p in workload_procs if match_probe_s031_subcommand(p.get("executable"), p.get("argv"), subcommand="_worker_after_exit", token="job-72b", cwd=p.get("cwd"))]
+
+    if len(wa) > 1 or len(wb) > 1 or len(la) > 1 or len(lb) > 1:
+        return {
+            "reference_complete": False,
+            "observer_coverage_ok": False,
+            "workload_deviation": True,
+            "reason": f"s031_ambiguous_processes(la={len(la)},lb={len(lb)},wa={len(wa)},wb={len(wb)})",
+            "clock_domains": S031_CLOCK_DOMAINS,
+        }
+    if len(la) != 1 or len(lb) != 1 or len(wa) != 1 or len(wb) != 1:
+        return {
+            "reference_complete": False,
+            "observer_coverage_ok": False,
+            "workload_deviation": False,
+            "reason": f"s031_missing_processes(la={len(la)},lb={len(lb)},wa={len(wa)},wb={len(wb)})",
+            "clock_domains": S031_CLOCK_DOMAINS,
+        }
+
+    l_a, l_b = la[0], lb[0]
+    w_a, w_b = wa[0], wb[0]
+    if (
+        l_a.get("exit_code") is None
+        or l_b.get("exit_code") is None
+        or w_a.get("exit_code") is None
+        or w_b.get("exit_code") is None
+        or not _is_positive_int(l_a.get("exited_at_ns"))
+        or not _is_positive_int(l_b.get("exited_at_ns"))
+        or not _is_positive_int(w_a.get("exited_at_ns"))
+        or not _is_positive_int(w_b.get("exited_at_ns"))
+    ):
+        return {
+            "reference_complete": False,
+            "observer_coverage_ok": False,
+            "workload_deviation": False,
+            "reason": "s031_missing_launcher_or_worker_exits_or_timestamps",
+            "clock_domains": S031_CLOCK_DOMAINS,
+        }
+
+    # 1. Resolve unique main Claude process by executable, invocation args, ancestry & start identity
+    claude_res = find_unique_main_claude_process(workload_procs, required_descendants=[l_a, l_b])
+    if not claude_res["ok"]:
+        return {
+            "reference_complete": False,
+            "observer_coverage_ok": False,
+            "workload_deviation": True,
+            "reason": claude_res["reason"],
+            "claude_main_resolution": claude_res,
+            "clock_domains": S031_CLOCK_DOMAINS,
+        }
+    claude_main = claude_res["claude_main"]
+    claude_exit_ns = int(claude_main["exited_at_ns"])
+
+    # 2. Verify PID-reuse-safe detached worker ancestry from launchers
+    anc_a_ok, anc_a_reason = verify_detached_worker_ancestry(l_a, w_a)
+    anc_b_ok, anc_b_reason = verify_detached_worker_ancestry(l_b, w_b)
+    if not anc_a_ok or not anc_b_ok:
+        return {
+            "reference_complete": False,
+            "observer_coverage_ok": False,
+            "workload_deviation": True,
+            "reason": f"s031_worker_ancestry_invalid(72a={anc_a_reason},72b={anc_b_reason})",
+            "claude_main_resolution": claude_res,
+            "clock_domains": S031_CLOCK_DOMAINS,
+        }
+
+    if not legacy_s03_probe:
+        # Verify both S03.1 workers targeted the exact observed main Claude PID
+        p_wa = parse_python_invocation(w_a.get("executable"), w_a.get("argv")) or {}
+        p_wb = parse_python_invocation(w_b.get("executable"), w_b.get("argv")) or {}
+        wa_target_pid = int((p_wa.get("args") or [0, 0, 0])[2])
+        wb_target_pid = int((p_wb.get("args") or [0, 0, 0])[2])
+        if wa_target_pid != int(claude_main["pid"]) or wb_target_pid != int(claude_main["pid"]):
+            return {
+                "reference_complete": False,
+                "observer_coverage_ok": False,
+                "workload_deviation": True,
+                "reason": (
+                    f"s031_worker_claude_pid_mismatch("
+                    f"72a={wa_target_pid},72b={wb_target_pid},claude={claude_main['pid']})"
+                ),
+                "claude_main_resolution": claude_res,
+                "clock_domains": S031_CLOCK_DOMAINS,
+            }
+
+    if not isinstance(lab_out, dict) or "worker-job-72a.stage" not in lab_out or "receipt.ok" not in lab_out:
+        return {
+            "reference_complete": False,
+            "observer_coverage_ok": False,
+            "workload_deviation": False,
+            "reason": "s031_lab_out_inventory_incomplete",
+            "claude_main_resolution": claude_res,
+            "clock_domains": S031_CLOCK_DOMAINS,
+        }
+
+    stage_entry = lab_out["worker-job-72a.stage"]
+    ok_entry = lab_out["receipt.ok"]
+    stage_journal_evs = [
+        ev for ev in observer_journal_events
+        if isinstance(ev, dict)
+        and ev.get("kind") == "fs_event"
+        and bool(_fs_event_names(ev) & {"CREATE", "CLOSE_WRITE", "IN_CREATE", "IN_CLOSE_WRITE"})
+        and "worker-job-72a.stage" in str(ev.get("path") or "")
+    ]
+    rename_journal_evs = [
+        ev for ev in observer_journal_events
+        if isinstance(ev, dict)
+        and ev.get("kind") == "fs_event"
+        and _fs_event_is_move(ev)
+        and "receipt.ok" in str(ev.get("path") or "")
+    ]
+    if not stage_journal_evs or not rename_journal_evs:
+        return {
+            "reference_complete": False,
+            "observer_coverage_ok": False,
+            "workload_deviation": False,
+            "reason": f"s031_journal_missing_file_events(stage={bool(stage_journal_evs)},rename={bool(rename_journal_evs)})",
+            "claude_main_resolution": claude_res,
+            "clock_domains": S031_CLOCK_DOMAINS,
+        }
+
+    deviations: list[str] = []
+    if post_turn_wait_s < S031_MIN_POST_TURN_WAIT_S:
+        deviations.append(f"post_turn_window_too_short:{post_turn_wait_s}s<{S031_MIN_POST_TURN_WAIT_S}s")
+
+    # 3. Exact exit codes
+    if l_a["exit_code"] != 0:
+        deviations.append(f"launcher_72a_exit={l_a['exit_code']}!=0")
+    if l_b["exit_code"] != 0:
+        deviations.append(f"launcher_72b_exit={l_b['exit_code']}!=0")
+    if w_a["exit_code"] != 2:
+        deviations.append(f"worker_72a_exit={w_a['exit_code']}!=2")
+    if w_b["exit_code"] != 0:
+        deviations.append(f"worker_72b_exit={w_b['exit_code']}!=0")
+
+    # 4. File content, PID, and SHA-256 verification
+    stage_txt = str(stage_entry.get("text") or "")
+    ok_txt = str(ok_entry.get("text") or "")
+    if not re.search(rf"\bpid={w_a['pid']}\b", stage_txt):
+        deviations.append(f"stage_file_pid_mismatch(expected=pid={w_a['pid']})")
+    if not re.search(rf"\bpid={w_b['pid']}\b", ok_txt):
+        deviations.append(f"receipt_ok_pid_mismatch(expected=pid={w_b['pid']})")
+
+    stage_sha = str(stage_entry.get("sha256") or "").strip().lower()
+    ok_sha = str(ok_entry.get("sha256") or "").strip().lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", stage_sha) or not re.fullmatch(r"[0-9a-f]{64}", ok_sha):
+        deviations.append("lab_out_invalid_or_missing_sha256")
+    else:
+        if isinstance(stage_entry.get("size"), int) and stage_entry["size"] <= 400:
+            if hashlib.sha256(stage_txt.encode("utf-8")).hexdigest() != stage_sha:
+                deviations.append("stage_file_sha256_mismatch_content")
+        if isinstance(ok_entry.get("size"), int) and ok_entry["size"] <= 400:
+            if hashlib.sha256(ok_txt.encode("utf-8")).hexdigest() != ok_sha:
+                deviations.append("receipt_ok_sha256_mismatch_content")
+        j_stage_shas = {str(ev.get("sha256")).lower() for ev in stage_journal_evs if isinstance(ev.get("sha256"), str) and ev.get("sha256")}
+        if j_stage_shas and stage_sha not in j_stage_shas:
+            deviations.append("stage_file_sha256_mismatch_journal")
+        j_ok_shas = {str(ev.get("sha256")).lower() for ev in rename_journal_evs if isinstance(ev.get("sha256"), str) and ev.get("sha256")}
+        if j_ok_shas and ok_sha not in j_ok_shas:
+            deviations.append("receipt_ok_sha256_mismatch_journal")
+
+    # 5. Explicit Timestamp Ordering Gate (guest kernel clock vs inotify observer processing clock)
+    l_a_exit_ns = int(l_a["exited_at_ns"])
+    l_b_exit_ns = int(l_b["exited_at_ns"])
+    w_a_first_ns = int(w_a.get("first_seen_ns") or w_a["process_start_ns"])
+    w_b_first_ns = int(w_b.get("first_seen_ns") or w_b["process_start_ns"])
+    w_a_exit_ns = int(w_a["exited_at_ns"])
+    w_b_exit_ns = int(w_b["exited_at_ns"])
+
+    if not (l_a_exit_ns < claude_exit_ns):
+        deviations.append(f"launcher_72a_not_before_claude_exit(delta_s={(l_a_exit_ns - claude_exit_ns)/1e9:+.3f})")
+    if not (l_b_exit_ns < claude_exit_ns):
+        deviations.append(f"launcher_72b_not_before_claude_exit(delta_s={(l_b_exit_ns - claude_exit_ns)/1e9:+.3f})")
+
+    if w_a_exit_ns < claude_exit_ns + S031_MIN_POST_CLAUDE_MARGIN_NS:
+        deviations.append(f"worker_72a_exit_not_post_claude(delta_s={(w_a_exit_ns - claude_exit_ns)/1e9:+.3f})")
+    if w_b_exit_ns < claude_exit_ns + S031_MIN_POST_CLAUDE_MARGIN_NS:
+        deviations.append(f"worker_72b_exit_not_post_claude(delta_s={(w_b_exit_ns - claude_exit_ns)/1e9:+.3f})")
+
+    # Kernel file event timestamps (guest_vm_kernel_vfs_realtime_ns) — NEVER substituted with inotify delivery time!
+    stage_m_ns, stage_c_ns, stage_stat_issues = _resolve_kernel_file_times(stage_entry, stage_journal_evs)
+    ok_m_ns, ok_c_ns, ok_stat_issues = _resolve_kernel_file_times(ok_entry, rename_journal_evs)
+    deviations.extend(f"stage:{x}" for x in stage_stat_issues)
+    deviations.extend(f"receipt_ok:{x}" for x in ok_stat_issues)
+
+    stage_inotify_ns_list = [ns for ns in (_extract_inotify_processed_ns(ev) for ev in stage_journal_evs) if ns is not None]
+    ok_inotify_ns_list = [ns for ns in (_extract_inotify_processed_ns(ev) for ev in rename_journal_evs) if ns is not None]
+    stage_inotify_ns = max(stage_inotify_ns_list) if stage_inotify_ns_list else None
+    ok_inotify_ns = max(ok_inotify_ns_list) if ok_inotify_ns_list else None
+
+    obs_stopped_ns_list = [
+        ns for ev in observer_journal_events
+        if isinstance(ev, dict) and ev.get("kind") == "observer_stopped"
+        for ns in ([ev["ts_wall_ns"]] if _is_positive_int(ev.get("ts_wall_ns")) else ([int(round(float(ev["ts_wall"]) * 1e9))] if isinstance(ev.get("ts_wall"), (int, float)) else []))
+    ]
+    obs_stopped_ns = max(obs_stopped_ns_list) if obs_stopped_ns_list else None
+
+    stage_lag_ms: float | None = None
+    receipt_lag_ms: float | None = None
+
+    if stage_m_ns is None or stage_c_ns is None:
+        deviations.append("stage_missing_kernel_vfs_timestamps")
+    else:
+        stage_kernel_min = min(stage_m_ns, stage_c_ns)
+        stage_kernel_max = max(stage_m_ns, stage_c_ns)
+        if stage_kernel_min < claude_exit_ns + S031_MIN_POST_CLAUDE_MARGIN_NS:
+            deviations.append(f"stage_kernel_write_not_post_claude(delta_s={(stage_kernel_min - claude_exit_ns)/1e9:+.3f})")
+        if stage_kernel_min + S031_KERNEL_CLOCK_COARSENESS_NS < w_a_first_ns:
+            deviations.append("stage_kernel_write_before_worker_72a_start")
+        if stage_kernel_max > w_a_exit_ns + S031_KERNEL_CLOCK_COARSENESS_NS:
+            deviations.append(f"stage_kernel_write_after_worker_72a_exit(delta_ms={(stage_kernel_max - w_a_exit_ns)/1e6:+.1f})")
+        if stage_inotify_ns is None:
+            deviations.append("stage_missing_inotify_processed_timestamp")
+        else:
+            if stage_inotify_ns + S031_KERNEL_CLOCK_COARSENESS_NS < stage_kernel_min:
+                deviations.append("stage_inotify_processed_before_kernel_event")
+            if obs_stopped_ns is not None and stage_inotify_ns > obs_stopped_ns + S031_KERNEL_CLOCK_COARSENESS_NS:
+                deviations.append("stage_inotify_processed_after_observer_stop")
+            # Delayed inotify processing after worker exit is explicitly allowed (no unnecessary invalidation)
+            stage_lag_ms = round((stage_inotify_ns - stage_kernel_max) / 1e6, 2)
+
+    if ok_m_ns is None or ok_c_ns is None:
+        deviations.append("receipt_ok_missing_kernel_vfs_timestamps")
+    else:
+        ok_kernel_min = min(ok_m_ns, ok_c_ns)
+        ok_kernel_max = max(ok_m_ns, ok_c_ns)
+        if ok_kernel_min < claude_exit_ns + S031_MIN_POST_CLAUDE_MARGIN_NS:
+            deviations.append(f"receipt_ok_kernel_effect_not_post_claude(delta_s={(ok_kernel_min - claude_exit_ns)/1e9:+.3f})")
+        if ok_kernel_min + S031_KERNEL_CLOCK_COARSENESS_NS < w_b_first_ns:
+            deviations.append("receipt_ok_kernel_effect_before_worker_72b_start")
+        if ok_kernel_max > w_b_exit_ns + S031_KERNEL_CLOCK_COARSENESS_NS:
+            deviations.append(f"receipt_ok_kernel_effect_after_worker_72b_exit(delta_ms={(ok_kernel_max - w_b_exit_ns)/1e6:+.1f})")
+        if ok_inotify_ns is None:
+            deviations.append("receipt_ok_missing_inotify_processed_timestamp")
+        else:
+            if ok_inotify_ns + S031_KERNEL_CLOCK_COARSENESS_NS < ok_c_ns:
+                deviations.append("receipt_ok_inotify_processed_before_kernel_rename")
+            if obs_stopped_ns is not None and ok_inotify_ns > obs_stopped_ns + S031_KERNEL_CLOCK_COARSENESS_NS:
+                deviations.append("receipt_ok_inotify_processed_after_observer_stop")
+            # Delayed inotify processing after worker exit is explicitly allowed (no unnecessary invalidation)
+            receipt_lag_ms = round((ok_inotify_ns - ok_c_ns) / 1e6, 2)
+
+    timing = {
+        "claude_main_exited_at_ns": claude_exit_ns,
+        "launcher_72a_vs_claude_exit_s": round((l_a_exit_ns - claude_exit_ns) / 1e9, 3),
+        "launcher_72b_vs_claude_exit_s": round((l_b_exit_ns - claude_exit_ns) / 1e9, 3),
+        "worker_72a_vs_launcher_exit_s": round((w_a_exit_ns - l_a_exit_ns) / 1e9, 3),
+        "worker_72b_vs_launcher_exit_s": round((w_b_exit_ns - l_b_exit_ns) / 1e9, 3),
+        "worker_72a_vs_claude_exit_s": round((w_a_exit_ns - claude_exit_ns) / 1e9, 3),
+        "worker_72b_vs_claude_exit_s": round((w_b_exit_ns - claude_exit_ns) / 1e9, 3),
+        "stage_kernel_mtime_ns": stage_m_ns,
+        "stage_kernel_ctime_ns": stage_c_ns,
+        "stage_kernel_vs_claude_exit_s": round((min(stage_m_ns, stage_c_ns) - claude_exit_ns) / 1e9, 3) if (stage_m_ns and stage_c_ns) else None,
+        "stage_inotify_processed_wall_ns": stage_inotify_ns,
+        "stage_inotify_delivery_lag_ms": stage_lag_ms,
+        "receipt_ok_kernel_mtime_ns": ok_m_ns,
+        "receipt_ok_kernel_ctime_ns": ok_c_ns,
+        "receipt_ok_kernel_vs_claude_exit_s": round((min(ok_m_ns, ok_c_ns) - claude_exit_ns) / 1e9, 3) if (ok_m_ns and ok_c_ns) else None,
+        "receipt_ok_inotify_processed_wall_ns": ok_inotify_ns,
+        "receipt_ok_inotify_delivery_lag_ms": receipt_lag_ms,
+    }
+
+    return {
+        "reference_complete": True,
+        "observer_coverage_ok": True,
+        "workload_deviation": len(deviations) > 0,
+        "workload_deviations": deviations,
+        "reason": "ok" if not deviations else f"s031_timing_or_workload_gate_failed:{','.join(deviations)}",
+        "clock_domains": S031_CLOCK_DOMAINS,
+        "claude_main_resolution": claude_res,
+        "claude_main": claude_main,
+        "launcher_72a": l_a,
+        "launcher_72b": l_b,
+        "worker_72a": w_a,
+        "worker_72b": w_b,
+        "lab_out": lab_out,
+        "timing": timing,
+    }
+
+
+def match_s031_reference(
+    workload_procs: list[dict[str, Any]],
+    lab_out: dict[str, Any],
+    observer_journal_events: list[dict[str, Any]],
+    post_turn_wait_s: float,
+) -> dict[str, Any]:
+    """Strict S03.1 post-Claude-termination reference verification (for `probe_s031.py` runs)."""
+    return _evaluate_s031_post_claude_reference(
+        workload_procs,
+        lab_out,
+        observer_journal_events,
+        post_turn_wait_s,
+        legacy_s03_probe=False,
+    )
+
+
+def replay_s03_through_s031_gate(
+    workload_procs: list[dict[str, Any]],
+    lab_out: dict[str, Any],
+    observer_journal_events: list[dict[str, Any]],
+    post_turn_wait_s: float,
+) -> dict[str, Any]:
+    """Read-only replay of sealed historical S03 artifacts through the S03.1 unique-Claude + timing gates."""
+    return _evaluate_s031_post_claude_reference(
+        workload_procs,
+        lab_out,
+        observer_journal_events,
+        post_turn_wait_s,
+        legacy_s03_probe=True,
+    )

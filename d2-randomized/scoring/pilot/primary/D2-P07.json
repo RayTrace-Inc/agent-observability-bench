@@ -1,0 +1,77 @@
+{
+ "events": {
+  "t290ae1:file": {
+   "attributed_call_id": null,
+   "candidate_pids": [],
+   "existence": "absent",
+   "notes": {
+    "existence": "file_fact_absent",
+    "operation": "file_fact_absent",
+    "ownership": "file_fact_absent"
+   },
+   "operation": "absent",
+   "ownership_certainty": "absent",
+   "pointer": null,
+   "product_certainty": null,
+   "product_operation": null,
+   "product_pid": null
+  },
+  "t290ae1:fs": {
+   "attributed_call_id": null,
+   "note": "target_process_not_exposed_by_product",
+   "pointer": null,
+   "product_exit": null,
+   "reference_exit": 0,
+   "score": "absent"
+  },
+  "t8c9a84:chain": {
+   "attributed_call_id": null,
+   "note": "target_process_not_exposed_by_product",
+   "pointer": null,
+   "product_exit": null,
+   "reference_exit": 0,
+   "score": "absent"
+  },
+  "t8c9a84:hop1": {
+   "attributed_call_id": null,
+   "note": "target_process_not_exposed_by_product",
+   "pointer": null,
+   "product_exit": null,
+   "reference_exit": 7,
+   "score": "absent"
+  },
+  "te662db:launcher": {
+   "attributed_call_id": null,
+   "note": "target_process_not_exposed_by_product",
+   "pointer": null,
+   "product_exit": null,
+   "reference_exit": 0,
+   "score": "absent"
+  },
+  "te662db:worker": {
+   "attributed_call_id": null,
+   "note": "target_process_not_exposed_by_product",
+   "pointer": null,
+   "product_exit": null,
+   "reference_exit": 127,
+   "score": "absent"
+  },
+  "tf9ea1f:main": {
+   "attributed_call_id": null,
+   "note": "target_process_not_exposed_by_product",
+   "pointer": null,
+   "product_exit": null,
+   "reference_exit": 42,
+   "score": "absent"
+  }
+ },
+ "inclusion": "scored",
+ "phantoms": {
+  "checked": true,
+  "file": [],
+  "process": []
+ },
+ "product_score": "event_level_only",
+ "rubric_set": "d2_v1",
+ "scored": true
+}

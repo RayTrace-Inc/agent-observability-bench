@@ -1,0 +1,3 @@
+{"clock_domain": "guest_vm_userspace_realtime_ns", "kind": "observer_started", "pid": 11939, "ts_mono": 1518.699214292, "ts_wall": 1797744674.3489368, "ts_wall_ns": 1797744674348936994, "watch_roots": ["/workspace"]}
+{"clock_domain": "guest_vm_userspace_realtime_ns", "cookie": 0, "events": ["DELETE"], "inotify_processed_wall_ns": 1797744676440023280, "kind": "fs_event", "path": "/workspace/lab-out/t4ea6e8.dat", "ts_mono": 1520.790304203, "ts_wall": 1797744676.4400232}
+{"clock_domain": "guest_vm_userspace_realtime_ns", "kind": "observer_stopped", "overflows": 0, "ts_mono": 1541.905944575, "ts_wall": 1797744697.5556636, "ts_wall_ns": 1797744697555665694}

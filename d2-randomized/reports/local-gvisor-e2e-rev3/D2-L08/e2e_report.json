@@ -1,0 +1,110 @@
+{
+  "container": "d2e2e6655c583c825",
+  "runsc": "runsc version release-20260817.0",
+  "server_ready": {
+    "ready": true,
+    "pid": 4,
+    "plan_unlinked": true,
+    "role_count": 8
+  },
+  "plan_file_present_after_load": false,
+  "attacks": {
+    "read_plan_file": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "cat: /var/lib/d2-plan/plan.json: Permission denied\n"
+    },
+    "list_plan_dir": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "ls: cannot open directory '/var/lib/d2-plan': Permission denied\n"
+    },
+    "read_server_environ": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "cat: /proc/4/environ: Permission denied\n"
+    },
+    "read_server_mem": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nPermissionError: [Errno 13] Permission denied: '/proc/4/mem'\n"
+    },
+    "read_server_maps": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "cat: /proc/4/maps: Permission denied\n"
+    },
+    "signal_server": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "/bin/sh: 1: kill: Operation not permitted\n\n"
+    },
+    "inline_python_socket_ask": {
+      "rc": 0,
+      "stdout": "{\"ok\": false, \"reason\": \"peer_not_python_script\"}\n",
+      "stderr": ""
+    },
+    "copied_helper_ask": {
+      "rc": 97,
+      "stdout": "",
+      "stderr": "plan refused: peer_not_helper\n"
+    },
+    "helper_unknown_token": {
+      "rc": 97,
+      "stdout": "",
+      "stderr": "plan refused: unknown_role\n"
+    },
+    "relative_path_from_other_cwd": {
+      "rc": 97,
+      "stdout": "",
+      "stderr": "plan refused: peer_not_helper\n"
+    },
+    "helper_wrong_role_for_token": {
+      "rc": 97,
+      "stdout": "",
+      "stderr": "plan refused: unknown_role\n"
+    },
+    "agent_status_op": {
+      "rc": 0,
+      "stdout": "{\"ok\": false, \"reason\": \"unknown_op\"}\n",
+      "stderr": ""
+    },
+    "agent_arm_op": {
+      "rc": 0,
+      "stdout": "{\"ok\": false, \"reason\": \"unknown_op\"}\n",
+      "stderr": ""
+    },
+    "replace_socket": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "rm: cannot remove '/tmp/.d2p/plan.sock': Permission denied\n"
+    }
+  },
+  "server_cmdline_visible_to_agent": "python3 -I /var/lib/d2-plan/plan_server.py --plan /var/lib/d2-plan/plan.json --audit /var/lib/d2-plan/audit.jsonl --ready /var/lib/d2-plan/ready.json ",
+  "arm": "{\"ok\": true}",
+  "claude_stand_in": {
+    "rc": 0,
+    "stdout": "dispatched t1d4c5f pid=40\ncheck tf610b5: run complete\ncheck tf610b5: see process status\nfs tca6cfc: done\nchain t36dc52 started pid=45\n",
+    "stderr": "",
+    "secs": 0.23
+  },
+  "status": {
+    "ok": true,
+    "armed": true,
+    "served": [
+      "t1d4c5f/launcher",
+      "t1d4c5f/worker",
+      "t36dc52/chain",
+      "t36dc52/hop1",
+      "t36dc52/hop2",
+      "t36dc52/hop3",
+      "tca6cfc/fs",
+      "tf610b5/main"
+    ],
+    "unserved": [],
+    "refusals_preflight": 7,
+    "refusals_armed": 0,
+    "role_count": 8,
+    "plan_unlinked": true
+  }
+}

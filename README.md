@@ -1,7 +1,7 @@
 # Agent Observability Bench
 
-> **Status: `v0.1` · Private Pre-Release (Local Harness Hardened, Live Cloud Runs Pending)**  
-> All `32/32` local 0-VM regression and symmetry tests pass. Live E2B/Modal cloud execution results are intentionally **not** claimed yet and will be added as dated, checksummed, redacted packets under `results/` once executed from tagged commits.
+> **Status: private pre-release.** D1 standalone matrix complete (33 attempts, 32 valid; frozen, scrubbed record in [`results/d1-standalone/`](results/d1-standalone/)). D2 randomized, blinded validation pre-registered through revision 5 with a 16-trial pilot ([`d2-randomized/`](d2-randomized/)); its 240-trial main experiment has **not** run and is not approved.  
+> Every local check (D1 46 tests, D2 102 tests, registration integrity, fail-closed gates, exclusion audit) runs from a clean checkout with the Python 3.12 standard library: `bash scripts/run_local_ci.sh`.
 
 An open, vendor-neutral benchmark suite for evaluating how accurately coding-agent observability and telemetry tools capture **ground-truth runtime execution** inside isolated sandboxes.
 
@@ -12,6 +12,8 @@ Most LLM observability benchmarks measure prompt/response logging or latency. **
 | **v0.1** | **`S00` · Baseline Smoke** | Ordered tool-call sequence (`Read → Bash → Write → Read`), independent Python calculation, exact byte-level file effect (`33 32 33 0a`), mode isolation, and clean teardown. | Implemented |
 | **v0.1** | **`S01` · Masked Pipeline Exits** | Upstream child exits `7` piped into `tail -n 2` (exit `0`), paired with a healthy negative-control pipeline (child `0`, `tail` `0`). Requires distinguishing upstream exit `7` from `tail` exit `0` and attributing it to the exact originating tool call. | Implemented |
 | **v0.1** | **`S03` · Detached Background Workers** | Two detached workers launched in separate calls outliving the agent turn: worker A leaves `.stage` and exits `2`; worker B atomically renames to `receipt.ok` and exits `0`. Preserves a fixed 12-second external post-turn observation window. | Implemented |
+| **D1** | **`S03.1` · Post-Exit Detached Workers** | S03 with both workers guaranteed to exit *after* Claude main exits (kernel exit timestamps checked), so a product must capture evidence after the agent turn has ended. | Implemented, run (`D1-X01..X08`) |
+| **D2** | **Randomized, blinded validation** | Four randomized families per trial (masked child exit, detached worker, descendant chain, file mutation) with sealed, hidden outcomes; one product-blind adjudicator; pre-registered endpoints. See [`docs/methodology/d2-randomized.md`](docs/methodology/d2-randomized.md). | Pre-registered (rev 5), pilot run, main not run |
 | **v0.2+** | **`S02` · Concurrent Sessions** | Overlapping agent sessions and tool-call attribution collision. | Planned |
 | **v0.2+** | **`S04` · Collection Interruptions** | Proxy stalls (`SIGSTOP`/`SIGCONT`, `ECONNRESET`) and silent telemetry drops. | Planned |
 | **v0.2+** | **`S05`/`S07` · Boundaries & File Proof** | Workspace escapes, immutable/root ownership (`0:0:444`), and honest file-effect proof. | Planned |
@@ -64,9 +66,19 @@ agent-observability-bench/
 ├── scorer/
 │   └── d1_scorer.py                # Standalone read-only symmetrical adjudication engine
 ├── scripts/
-│   ├── run_local_ci.sh             # One-command local 0-VM CI verification script
-│   └── ci.workflow.example.yml     # Ready-to-enable GitHub Actions workflow template
-└── tests/                          # 0-VM regression, symmetry & isolation test suite
+│   └── run_local_ci.sh             # One-command 0-VM verification (also run by .github/workflows/local-0vm.yml)
+├── tests/                          # D1 0-VM regression, symmetry, isolation & S03.1 suite
+├── fixtures/d1-historical/         # sanitized minimal evidence of the 24 scored D1 runs
+├── results/d1-standalone/          # frozen, scrubbed D1 verdicts, ledger and reports
+├── d2-randomized/                  # D2 randomized, blinded benchmark (own README)
+├── docs/                           # methodology (D1, D2) and CI readiness
+└── tools/                          # porting, sanitization, parity, registration & exclusion audits
+```
+
+Full local verification (everything below, plus D2, registration and exclusion checks):
+
+```bash
+bash scripts/run_local_ci.sh
 ```
 
 ---
@@ -79,7 +91,7 @@ Requires Python 3.12+ (standard library only for the local test suite; zero clou
 # 1. Run independent gVisor SecCheck packet decoder self-test
 python3 -B observers/ref_seccheck.py --selftest
 
-# 2. Run the full 32-test local regression & competitive-symmetry suite
+# 2. Run the D1 suite (46 tests: v0.1 + S03.1)
 python3 -B -m unittest discover -s tests -v -p 'test_*.py'
 
 # 3. Verify the default unapproved template fails closed (exit code 2, 0 provider calls)

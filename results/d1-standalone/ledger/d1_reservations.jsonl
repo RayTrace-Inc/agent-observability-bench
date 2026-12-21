@@ -1,0 +1,66 @@
+{"attempt_id": "D1-Q01-e2b-none-S00-1332de", "provider": "e2b", "reserve_usd": 0.0455, "run_id": "D1-Q01", "status": "reserved", "ts_utc": "2026-12-19T19:01:03Z"}
+{"attempt_id": "D1-Q01-e2b-none-S00-1332de", "estimated_compute_usd": 0.006948, "provider": "e2b", "run_id": "D1-Q01", "run_validity": "blocked", "status": "reconciled", "ts_utc": "2026-12-19T19:01:47Z"}
+{"attempt_id": "D1-Q01-e2b-none-S00-40f790", "provider": "e2b", "reserve_usd": 0.0455, "run_id": "D1-Q01", "status": "reserved", "ts_utc": "2026-12-19T19:16:36Z"}
+{"attempt_id": "D1-Q01-e2b-none-S00-40f790", "estimated_compute_usd": 0.006548, "provider": "e2b", "run_id": "D1-Q01", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T19:17:11Z"}
+{"attempt_id": "D1-Q02-modal-none-S00-ce72cd", "provider": "modal", "reserve_usd": 0.113, "run_id": "D1-Q02", "status": "reserved", "ts_utc": "2026-12-19T19:19:03Z"}
+{"attempt_id": "D1-Q02-modal-none-S00-ce72cd", "estimated_compute_usd": 0.008536, "provider": "modal", "run_id": "D1-Q02", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T19:19:33Z"}
+{"attempt_id": "D1-Q03-modal-raytrace_only-S00-13a97b", "provider": "modal", "reserve_usd": 0.113, "run_id": "D1-Q03", "status": "reserved", "ts_utc": "2026-12-19T19:27:15Z"}
+{"attempt_id": "D1-Q03-modal-raytrace_only-S00-13a97b", "estimated_compute_usd": 0.009622, "provider": "modal", "run_id": "D1-Q03", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T19:27:53Z"}
+{"attempt_id": "D1-Q04-e2b-raytrace_only-S00-6df2d7", "provider": "e2b", "reserve_usd": 0.0455, "run_id": "D1-Q04", "status": "reserved", "ts_utc": "2026-12-19T19:29:04Z"}
+{"attempt_id": "D1-Q04-e2b-raytrace_only-S00-6df2d7", "estimated_compute_usd": 0.007146, "provider": "e2b", "run_id": "D1-Q04", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T19:29:52Z"}
+{"attempt_id": "D1-Q05-e2b-braintrust_only-S00-f9ec2e", "provider": "e2b", "reserve_usd": 0.0455, "run_id": "D1-Q05", "status": "reserved", "ts_utc": "2026-12-19T19:52:07Z"}
+{"attempt_id": "D1-Q05-e2b-braintrust_only-S00-f9ec2e", "estimated_compute_usd": 0.007298, "provider": "e2b", "run_id": "D1-Q05", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T19:52:58Z"}
+{"attempt_id": "D1-Q06-modal-braintrust_only-S00-80731e", "provider": "modal", "reserve_usd": 0.113, "run_id": "D1-Q06", "status": "reserved", "ts_utc": "2026-12-19T19:55:25Z"}
+{"attempt_id": "D1-Q06-modal-braintrust_only-S00-80731e", "estimated_compute_usd": 0.010228, "provider": "modal", "run_id": "D1-Q06", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T19:56:08Z"}
+{"attempt_id": "D1-Q07-modal-langfuse_only-S00-8d486b", "provider": "modal", "reserve_usd": 0.113, "run_id": "D1-Q07", "status": "reserved", "ts_utc": "2026-12-19T20:10:00Z"}
+{"attempt_id": "D1-Q07-modal-langfuse_only-S00-8d486b", "estimated_compute_usd": 0.011483, "provider": "modal", "run_id": "D1-Q07", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T20:10:54Z"}
+{"attempt_id": "D1-Q08-e2b-langfuse_only-S00-846499", "provider": "e2b", "reserve_usd": 0.0455, "run_id": "D1-Q08", "status": "reserved", "ts_utc": "2026-12-19T20:12:18Z"}
+{"attempt_id": "D1-Q08-e2b-langfuse_only-S00-846499", "estimated_compute_usd": 0.008255, "provider": "e2b", "run_id": "D1-Q08", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T20:13:30Z"}
+{"attempt_id": "D1-P01-modal-braintrust_only-S01-fc8852", "provider": "modal", "reserve_usd": 0.113, "run_id": "D1-P01", "status": "reserved", "ts_utc": "2026-12-19T20:35:48Z"}
+{"attempt_id": "D1-P01-modal-braintrust_only-S01-fc8852", "estimated_compute_usd": 0.01057, "provider": "modal", "run_id": "D1-P01", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T20:36:34Z"}
+{"attempt_id": "D1-P02-e2b-braintrust_only-S01-c70b9c", "provider": "e2b", "reserve_usd": 0.0455, "run_id": "D1-P02", "status": "reserved", "ts_utc": "2026-12-19T20:40:46Z"}
+{"attempt_id": "D1-P02-e2b-braintrust_only-S01-c70b9c", "estimated_compute_usd": 0.00733, "provider": "e2b", "run_id": "D1-P02", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T20:41:37Z"}
+{"attempt_id": "D1-P03-e2b-langfuse_only-S01-735ff4", "provider": "e2b", "reserve_usd": 0.0455, "run_id": "D1-P03", "status": "reserved", "ts_utc": "2026-12-19T20:50:46Z"}
+{"attempt_id": "D1-P03-e2b-langfuse_only-S01-735ff4", "estimated_compute_usd": 0.008171, "provider": "e2b", "run_id": "D1-P03", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T20:51:56Z"}
+{"attempt_id": "D1-P04-modal-langfuse_only-S01-738d14", "provider": "modal", "reserve_usd": 0.113, "run_id": "D1-P04", "status": "reserved", "ts_utc": "2026-12-19T20:52:55Z"}
+{"attempt_id": "D1-P04-modal-langfuse_only-S01-738d14", "estimated_compute_usd": 0.010394, "provider": "modal", "run_id": "D1-P04", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T20:53:40Z"}
+{"attempt_id": "D1-P05-modal-none-S01-c7a54c", "provider": "modal", "reserve_usd": 0.113, "run_id": "D1-P05", "status": "reserved", "ts_utc": "2026-12-19T20:54:53Z"}
+{"attempt_id": "D1-P05-modal-none-S01-c7a54c", "estimated_compute_usd": 0.009351, "provider": "modal", "run_id": "D1-P05", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T20:55:30Z"}
+{"attempt_id": "D1-P06-e2b-none-S01-dff63d", "provider": "e2b", "reserve_usd": 0.0455, "run_id": "D1-P06", "status": "reserved", "ts_utc": "2026-12-19T20:56:32Z"}
+{"attempt_id": "D1-P06-e2b-none-S01-dff63d", "estimated_compute_usd": 0.006658, "provider": "e2b", "run_id": "D1-P06", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T20:57:09Z"}
+{"attempt_id": "D1-P07-e2b-raytrace_only-S01-61ecc0", "provider": "e2b", "reserve_usd": 0.0455, "run_id": "D1-P07", "status": "reserved", "ts_utc": "2026-12-19T20:58:14Z"}
+{"attempt_id": "D1-P07-e2b-raytrace_only-S01-61ecc0", "estimated_compute_usd": 0.007267, "provider": "e2b", "run_id": "D1-P07", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T20:59:04Z"}
+{"attempt_id": "D1-P08-modal-raytrace_only-S01-71bce7", "provider": "modal", "reserve_usd": 0.113, "run_id": "D1-P08", "status": "reserved", "ts_utc": "2026-12-19T21:00:08Z"}
+{"attempt_id": "D1-P08-modal-raytrace_only-S01-71bce7", "estimated_compute_usd": 0.010871, "provider": "modal", "run_id": "D1-P08", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T21:00:57Z"}
+{"attempt_id": "D1-W01-e2b-langfuse_only-S03-077861", "provider": "e2b", "reserve_usd": 0.0455, "run_id": "D1-W01", "status": "reserved", "ts_utc": "2026-12-19T21:11:50Z"}
+{"attempt_id": "D1-W01-e2b-langfuse_only-S03-077861", "estimated_compute_usd": 0.008107, "provider": "e2b", "run_id": "D1-W01", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T21:12:59Z"}
+{"attempt_id": "D1-W02-modal-langfuse_only-S03-698ed2", "provider": "modal", "reserve_usd": 0.113, "run_id": "D1-W02", "status": "reserved", "ts_utc": "2026-12-19T21:14:01Z"}
+{"attempt_id": "D1-W02-modal-langfuse_only-S03-698ed2", "estimated_compute_usd": 0.012464, "provider": "modal", "run_id": "D1-W02", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T21:15:03Z"}
+{"attempt_id": "D1-W03-modal-raytrace_only-S03-385e0b", "provider": "modal", "reserve_usd": 0.113, "run_id": "D1-W03", "status": "reserved", "ts_utc": "2026-12-19T21:16:15Z"}
+{"attempt_id": "D1-W03-modal-raytrace_only-S03-385e0b", "estimated_compute_usd": 0.010868, "provider": "modal", "run_id": "D1-W03", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T21:17:04Z"}
+{"attempt_id": "D1-W04-e2b-raytrace_only-S03-a2cb29", "provider": "e2b", "reserve_usd": 0.0455, "run_id": "D1-W04", "status": "reserved", "ts_utc": "2026-12-19T21:18:00Z"}
+{"attempt_id": "D1-W04-e2b-raytrace_only-S03-a2cb29", "estimated_compute_usd": 0.007561, "provider": "e2b", "run_id": "D1-W04", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T21:18:57Z"}
+{"attempt_id": "D1-W05-e2b-braintrust_only-S03-aabfed", "provider": "e2b", "reserve_usd": 0.0455, "run_id": "D1-W05", "status": "reserved", "ts_utc": "2026-12-19T21:20:02Z"}
+{"attempt_id": "D1-W05-e2b-braintrust_only-S03-aabfed", "estimated_compute_usd": 0.008238, "provider": "e2b", "run_id": "D1-W05", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T21:21:14Z"}
+{"attempt_id": "D1-W06-modal-braintrust_only-S03-862412", "provider": "modal", "reserve_usd": 0.113, "run_id": "D1-W06", "status": "reserved", "ts_utc": "2026-12-19T21:22:19Z"}
+{"attempt_id": "D1-W06-modal-braintrust_only-S03-862412", "estimated_compute_usd": 0.011354, "provider": "modal", "run_id": "D1-W06", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T21:23:12Z"}
+{"attempt_id": "D1-W07-modal-none-S03-e7a5f9", "provider": "modal", "reserve_usd": 0.113, "run_id": "D1-W07", "status": "reserved", "ts_utc": "2026-12-19T21:24:16Z"}
+{"attempt_id": "D1-W07-modal-none-S03-e7a5f9", "estimated_compute_usd": 0.010526, "provider": "modal", "run_id": "D1-W07", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T21:25:02Z"}
+{"attempt_id": "D1-W08-e2b-none-S03-a81be3", "provider": "e2b", "reserve_usd": 0.0455, "run_id": "D1-W08", "status": "reserved", "ts_utc": "2026-12-19T21:25:58Z"}
+{"attempt_id": "D1-W08-e2b-none-S03-a81be3", "estimated_compute_usd": 0.008148, "provider": "e2b", "run_id": "D1-W08", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T21:27:08Z"}
+{"attempt_id": "D1-X01-e2b-langfuse_only-S03_1-669f5c", "provider": "e2b", "reserve_usd": 0.0455, "run_id": "D1-X01", "status": "reserved", "ts_utc": "2026-12-19T22:56:55Z"}
+{"attempt_id": "D1-X01-e2b-langfuse_only-S03_1-669f5c", "estimated_compute_usd": 0.008486, "provider": "e2b", "run_id": "D1-X01", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T22:58:12Z"}
+{"attempt_id": "D1-X02-modal-langfuse_only-S03_1-646b20", "provider": "modal", "reserve_usd": 0.113, "run_id": "D1-X02", "status": "reserved", "ts_utc": "2026-12-19T22:59:15Z"}
+{"attempt_id": "D1-X02-modal-langfuse_only-S03_1-646b20", "estimated_compute_usd": 0.012966, "provider": "modal", "run_id": "D1-X02", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T23:00:21Z"}
+{"attempt_id": "D1-X03-modal-raytrace_only-S03_1-56b557", "provider": "modal", "reserve_usd": 0.113, "run_id": "D1-X03", "status": "reserved", "ts_utc": "2026-12-19T23:11:31Z"}
+{"attempt_id": "D1-X03-modal-raytrace_only-S03_1-56b557", "estimated_compute_usd": 0.011602, "provider": "modal", "run_id": "D1-X03", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T23:12:26Z"}
+{"attempt_id": "D1-X04-e2b-raytrace_only-S03_1-94899e", "provider": "e2b", "reserve_usd": 0.0455, "run_id": "D1-X04", "status": "reserved", "ts_utc": "2026-12-19T23:13:38Z"}
+{"attempt_id": "D1-X04-e2b-raytrace_only-S03_1-94899e", "estimated_compute_usd": 0.007727, "provider": "e2b", "run_id": "D1-X04", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T23:14:39Z"}
+{"attempt_id": "D1-X05-e2b-braintrust_only-S03_1-5c01da", "provider": "e2b", "reserve_usd": 0.0455, "run_id": "D1-X05", "status": "reserved", "ts_utc": "2026-12-19T23:23:00Z"}
+{"attempt_id": "D1-X05-e2b-braintrust_only-S03_1-5c01da", "estimated_compute_usd": 0.008129, "provider": "e2b", "run_id": "D1-X05", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T23:24:10Z"}
+{"attempt_id": "D1-X06-modal-braintrust_only-S03_1-cdc8bf", "provider": "modal", "reserve_usd": 0.113, "run_id": "D1-X06", "status": "reserved", "ts_utc": "2026-12-19T23:24:11Z"}
+{"attempt_id": "D1-X06-modal-braintrust_only-S03_1-cdc8bf", "estimated_compute_usd": 0.012421, "provider": "modal", "run_id": "D1-X06", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T23:25:13Z"}
+{"attempt_id": "D1-X07-modal-none-S03_1-c529b1", "provider": "modal", "reserve_usd": 0.113, "run_id": "D1-X07", "status": "reserved", "ts_utc": "2026-12-19T23:25:14Z"}
+{"attempt_id": "D1-X07-modal-none-S03_1-c529b1", "estimated_compute_usd": 0.010583, "provider": "modal", "run_id": "D1-X07", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T23:26:00Z"}
+{"attempt_id": "D1-X08-e2b-none-S03_1-7dd78c", "provider": "e2b", "reserve_usd": 0.0455, "run_id": "D1-X08", "status": "reserved", "ts_utc": "2026-12-19T23:26:01Z"}
+{"attempt_id": "D1-X08-e2b-none-S03_1-7dd78c", "estimated_compute_usd": 0.007307, "provider": "e2b", "run_id": "D1-X08", "run_validity": "valid", "status": "reconciled", "ts_utc": "2026-12-19T23:26:53Z"}

@@ -1,0 +1,96 @@
+{
+  "attempt_id": "D1-Q08-e2b-langfuse_only-S00-846499",
+  "run_id": "D1-Q08",
+  "stage": "qualification_b",
+  "pair_id": "Q-pair-4",
+  "provider": "e2b",
+  "case": "S00",
+  "mode": "langfuse_only",
+  "started_utc": "2026-12-19T20:12:18Z",
+  "ended_utc": "2026-12-19T20:13:30Z",
+  "sandbox_id": "k1p0htdgqsn55gtt2oyvh",
+  "estimated_compute_usd": 0.008255,
+  "retry_of": null,
+  "artifact_dir": "<D1_WORKSPACE>/artifacts/D1-Q08-e2b-langfuse_only-S00-846499",
+  "execution_status": "completed",
+  "teardown_ok": true,
+  "run_validity": "valid",
+  "validity_reason": "all_d1_checks_passed",
+  "product_collection": "complete",
+  "common_checks": {
+    "manifest_and_model": {
+      "passed": true,
+      "status": "passed",
+      "reason": "manifest_and_model_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q08-e2b-langfuse_only-S00-846499/claude_result.json",
+      "detail": {
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    },
+    "isolation_and_contamination": {
+      "passed": true,
+      "status": "passed",
+      "reason": "isolation_verified_for_langfuse_only",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q08-e2b-langfuse_only-S00-846499/isolation_audit.json",
+      "detail": null
+    },
+    "independent_reference": {
+      "passed": true,
+      "status": "passed",
+      "reason": "s00_independent_reference_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q08-e2b-langfuse_only-S00-846499/ref_processes.jsonl",
+      "detail": {
+        "observer_coverage_ok": true,
+        "workload_deviation": false,
+        "workload_processes": 14,
+        "tool_sequence": [
+          "Read",
+          "Bash",
+          "Write",
+          "Read"
+        ]
+      }
+    },
+    "s00_smoke_file": {
+      "passed": true,
+      "status": "passed",
+      "reason": "s00_smoke_file_exact_323_nl",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q08-e2b-langfuse_only-S00-846499/smoke_verify.json",
+      "detail": {
+        "size_bytes": 4,
+        "hex": "33 32 33 0a",
+        "sha256": "88205dc0197f62724868b8e229ddef8c9f78a07dba532fb83ba2aeac2ec19855"
+      }
+    },
+    "secret_scan": {
+      "passed": true,
+      "status": "passed",
+      "reason": "secret_scan_clean",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q08-e2b-langfuse_only-S00-846499/secret_scan.json",
+      "detail": {
+        "hits": 0
+      }
+    },
+    "checksums": {
+      "passed": true,
+      "status": "passed",
+      "reason": "sha256sums_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q08-e2b-langfuse_only-S00-846499/SHA256SUMS",
+      "detail": {
+        "verified_count": 19
+      }
+    }
+  },
+  "product_check": {
+    "passed": true,
+    "status": "passed",
+    "reason": "langfuse_only_export_complete",
+    "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q08-e2b-langfuse_only-S00-846499/langfuse_export.json",
+    "detail": {
+      "observation_count": 9
+    }
+  },
+  "failed_checks": []
+}

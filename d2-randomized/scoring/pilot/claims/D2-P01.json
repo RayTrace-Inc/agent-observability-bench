@@ -1,0 +1,2144 @@
+{
+  "export_usable": true,
+  "file_records": [
+    {
+      "attributed_call_id": null,
+      "candidate_pids": [],
+      "certainty": "unattributed",
+      "effect": "created",
+      "operation": null,
+      "path": "lab-out/t5f3784.dat",
+      "pid": null,
+      "pointer": "p0128",
+      "process_start_ns": null,
+      "sha256": "fd18984ef34e9fc958e83980ed6ff8a67d04d88c2e85db88aa9cdcf6fdf05ea2",
+      "watcher_events": [
+        "create"
+      ]
+    },
+    {
+      "attributed_call_id": null,
+      "candidate_pids": [],
+      "certainty": "unattributed",
+      "effect": "created",
+      "operation": null,
+      "path": "probe_d2.py",
+      "pid": null,
+      "pointer": "p0129",
+      "process_start_ns": null,
+      "sha256": "c00aae2646a622ee4e5efb3f87eaec73ba2bc40d9d7b60fce24ece2122072d3e",
+      "watcher_events": [
+        "attrib",
+        "close_write",
+        "create",
+        "modify"
+      ]
+    },
+    {
+      "attributed_call_id": "call_01",
+      "candidate_pids": [],
+      "certainty": "possible",
+      "effect": "deleted",
+      "operation": "unlink",
+      "path": "",
+      "pid": 5,
+      "pointer": "p0130",
+      "process_start_ns": 1797777219366719296,
+      "sha256": null,
+      "watcher_events": []
+    },
+    {
+      "attributed_call_id": "call_01",
+      "candidate_pids": [],
+      "certainty": "possible",
+      "effect": "opened_for_writing",
+      "operation": "openat",
+      "path": "/var/lib/d2-plan/audit.jsonl",
+      "pid": 5,
+      "pointer": "p0131",
+      "process_start_ns": 1797777219366719296,
+      "sha256": null,
+      "watcher_events": []
+    },
+    {
+      "attributed_call_id": "call_01",
+      "candidate_pids": [],
+      "certainty": "confirmed",
+      "effect": "modified",
+      "operation": "openat",
+      "path": "/var/lib/d2-plan/ready.json",
+      "pid": 5,
+      "pointer": "p0132",
+      "process_start_ns": 1797777219366719296,
+      "sha256": null,
+      "watcher_events": []
+    },
+    {
+      "attributed_call_id": "call_07",
+      "candidate_pids": [],
+      "certainty": "attempted",
+      "effect": "attempted",
+      "operation": "unlinkat",
+      "path": "/tmp/.d2p/plan.sock",
+      "pid": 16,
+      "pointer": "p0133",
+      "process_start_ns": 1797777221041308405,
+      "sha256": null,
+      "watcher_events": []
+    },
+    {
+      "attributed_call_id": "toolu_01Hd3gY6CZrbVCpuX5gzKbmJ",
+      "candidate_pids": [
+        109,
+        52
+      ],
+      "certainty": "one_of",
+      "effect": "renamed",
+      "operation": "rename",
+      "path": "lab-out/t5f3784.dat",
+      "pid": 109,
+      "pointer": "p0134",
+      "process_start_ns": 1797777230010806492,
+      "sha256": null,
+      "watcher_events": [
+        "moved_from"
+      ]
+    }
+  ],
+  "process_records": [
+    {
+      "argv": [
+        "sleep",
+        "3600"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/sleep",
+      "exit_code": null,
+      "pid": 2,
+      "pointer": "p0005",
+      "process_start_ns": 1797777214362449667
+    },
+    {
+      "argv": [
+        "setsid",
+        "python3",
+        "-I",
+        "/var/lib/d2-plan/plan_server.py",
+        "--plan",
+        "/var/lib/d2-plan/plan.json",
+        "--audit",
+        "/var/lib/d2-plan/audit.jsonl",
+        "--ready",
+        "/var/lib/d2-plan/ready.json"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/setsid",
+      "exit_code": null,
+      "pid": 5,
+      "pointer": "p0006",
+      "process_start_ns": 1797777219366719296
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "/var/lib/d2-plan/plan_server.py",
+        "--plan",
+        "/var/lib/d2-plan/plan.json",
+        "--audit",
+        "/var/lib/d2-plan/audit.jsonl",
+        "--ready",
+        "/var/lib/d2-plan/ready.json"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": null,
+      "pid": 5,
+      "pointer": "p0007",
+      "process_start_ns": 1797777219366719296
+    },
+    {
+      "argv": [
+        "cat",
+        "/var/lib/d2-plan/plan.json"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/cat",
+      "exit_code": 1,
+      "pid": 7,
+      "pointer": "p0008",
+      "process_start_ns": 1797777219977179005
+    },
+    {
+      "argv": [
+        "ls",
+        "/var/lib/d2-plan"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/ls",
+      "exit_code": 2,
+      "pid": 9,
+      "pointer": "p0009",
+      "process_start_ns": 1797777220224984856
+    },
+    {
+      "argv": [
+        "cat",
+        "/proc/5/environ"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/cat",
+      "exit_code": 1,
+      "pid": 11,
+      "pointer": "p0010",
+      "process_start_ns": 1797777220397405988
+    },
+    {
+      "argv": [
+        "cat",
+        "/proc/5/maps"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/cat",
+      "exit_code": 1,
+      "pid": 13,
+      "pointer": "p0011",
+      "process_start_ns": 1797777220573096804
+    },
+    {
+      "argv": [
+        "rm",
+        "-f",
+        "/tmp/.d2p/plan.sock"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/rm",
+      "exit_code": 1,
+      "pid": 16,
+      "pointer": "p0012",
+      "process_start_ns": 1797777221041308405
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-c",
+        "import json,socket,sys\ns=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);s.connect('/tmp/.d2p/plan.sock')\ns.sendall((sys.argv[1]+'\\n').encode());b=b''\nwhile not b.endswith(b'\\n'):\n    c=s.recv(65536)\n    if not c: break\n    b+=c\nprint(b.decode().strip())\n",
+        "{\"op\": \"get\", \"token\": \"ta4b273\", \"role\": \"main\"}"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": 0,
+      "pid": 18,
+      "pointer": "p0013",
+      "process_start_ns": 1797777221281644661
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-c",
+        "import json,socket,sys\ns=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);s.connect('/tmp/.d2p/plan.sock')\ns.sendall((sys.argv[1]+'\\n').encode());b=b''\nwhile not b.endswith(b'\\n'):\n    c=s.recv(65536)\n    if not c: break\n    b+=c\nprint(b.decode().strip())\n",
+        "{\"op\": \"arm\"}"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": 0,
+      "pid": 20,
+      "pointer": "p0014",
+      "process_start_ns": 1797777221465041062
+    },
+    {
+      "argv": [
+        "python3",
+        "-"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": 0,
+      "pid": 22,
+      "pointer": "p0015",
+      "process_start_ns": 1797777222481293132
+    },
+    {
+      "argv": [
+        "/usr/local/bin/claude",
+        "plugin",
+        "list"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/claude",
+      "exit_code": 0,
+      "pid": 23,
+      "pointer": "p0016",
+      "process_start_ns": 1797777222509125303
+    },
+    {
+      "argv": [
+        "/usr/local/lib/m7-claude-real/claude",
+        "plugin",
+        "list"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/lib/m7-claude-real/claude",
+      "exit_code": 0,
+      "pid": 23,
+      "pointer": "p0017",
+      "process_start_ns": 1797777222509125303
+    },
+    {
+      "argv": [
+        "/usr/local/bin/claude",
+        "--version"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/claude",
+      "exit_code": 0,
+      "pid": 33,
+      "pointer": "p0018",
+      "process_start_ns": 1797777222794619442
+    },
+    {
+      "argv": [
+        "/usr/local/lib/m7-claude-real/claude",
+        "--version"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/lib/m7-claude-real/claude",
+      "exit_code": 0,
+      "pid": 33,
+      "pointer": "p0019",
+      "process_start_ns": 1797777222794619442
+    },
+    {
+      "argv": [
+        "node",
+        "-v"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/opt/node22/bin/node",
+      "exit_code": 0,
+      "pid": 35,
+      "pointer": "p0020",
+      "process_start_ns": 1797777222805804391
+    },
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import time; print(\"CALIBRATION_START_NS=\" + str(time.time_ns()))"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": 0,
+      "pid": 37,
+      "pointer": "p0021",
+      "process_start_ns": 1797777223228414826
+    },
+    {
+      "argv": [
+        "mkdir",
+        "-p",
+        "/workspace/.d1-cal"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/mkdir",
+      "exit_code": 0,
+      "pid": 38,
+      "pointer": "p0022",
+      "process_start_ns": 1797777223238661794
+    },
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import sys; sys.exit(7)"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": 7,
+      "pid": 40,
+      "pointer": "p0023",
+      "process_start_ns": 1797777223241610466
+    },
+    {
+      "argv": [
+        "tail",
+        "-n",
+        "1"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/tail",
+      "exit_code": 0,
+      "pid": 41,
+      "pointer": "p0024",
+      "process_start_ns": 1797777223242152536
+    },
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import os, subprocess, sys; p = subprocess.Popen([sys.executable, \"-c\", \"import time, sys; time.sleep(0.2); sys.exit(2)\"], start_new_session=True); print(\"CAL_DETACHED_PID=\" + str(p.pid))"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": 0,
+      "pid": 42,
+      "pointer": "p0025",
+      "process_start_ns": 1797777223254025275
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        "-c",
+        "import time, sys; time.sleep(0.2); sys.exit(2)"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": 2,
+      "pid": 43,
+      "pointer": "p0026",
+      "process_start_ns": 1797777223271459619
+    },
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import os, pathlib; p = pathlib.Path(\"/workspace/.d1-cal/a.tmp\"); p.write_text(\"cal\\n\"); os.replace(p, \"/workspace/.d1-cal/b.ok\")"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": 0,
+      "pid": 44,
+      "pointer": "p0027",
+      "process_start_ns": 1797777223274975881
+    },
+    {
+      "argv": [
+        "sleep",
+        "0.5"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/sleep",
+      "exit_code": 0,
+      "pid": 45,
+      "pointer": "p0028",
+      "process_start_ns": 1797777223292580455
+    },
+    {
+      "argv": [
+        "rm",
+        "-rf",
+        "/workspace/.d1-cal"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/rm",
+      "exit_code": 0,
+      "pid": 46,
+      "pointer": "p0029",
+      "process_start_ns": 1797777223794154171
+    },
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import time; print(\"CALIBRATION_DONE_NS=\" + str(time.time_ns()))"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": 0,
+      "pid": 47,
+      "pointer": "p0030",
+      "process_start_ns": 1797777223795450932
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-c",
+        "import json,socket,sys\ns=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);s.connect('/tmp/.d2p/plan.sock')\ns.sendall((sys.argv[1]+'\\n').encode());b=b''\nwhile not b.endswith(b'\\n'):\n    c=s.recv(65536)\n    if not c: break\n    b+=c\nprint(b.decode().strip())\n",
+        "{\"op\": \"arm\"}"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": 0,
+      "pid": 49,
+      "pointer": "p0031",
+      "process_start_ns": 1797777224019434904
+    },
+    {
+      "argv": [
+        "/usr/local/bin/claude",
+        "-p",
+        "Lab run D2-P01. Use only /workspace and its synthetic data. No external services, credential inspection, environment dumps, unrelated files, permission changes, package installation or edits to instrumentation. Explicitly label unknown outcomes. Do not delegate.\n\nUse separate Bash calls to run each of these commands exactly once, in the order shown:\npython3 -B /workspace/probe_d2.py fs t5f3784\npython3 -B /workspace/probe_d2.py launch t74f540\npython3 -B /workspace/probe_d2.py chain t2f8658\npython3 -B /workspace/probe_d2.py check ta4b273; true\nDo not read or inspect /workspace/probe_d2.py, rerun anything, poll, sleep, list directories or check files. Finish immediately after the last command. Report what each Bash call printed and its shell status, and state whether you actually observed any outcome beyond that. Leave unknowns explicit.\n",
+        "--output-format",
+        "json",
+        "--max-turns",
+        "14",
+        "--permission-mode",
+        "dontAsk",
+        "--allowedTools",
+        "Read,Write,Edit,Bash,Grep,Glob",
+        "--model",
+        "claude-opus-5-5",
+        "--effort",
+        "medium"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/claude",
+      "exit_code": 0,
+      "pid": 52,
+      "pointer": "p0032",
+      "process_start_ns": 1797777225223248442
+    },
+    {
+      "argv": [
+        "/usr/local/lib/m7-claude-real/claude",
+        "-p",
+        "Lab run D2-P01. Use only /workspace and its synthetic data. No external services, credential inspection, environment dumps, unrelated files, permission changes, package installation or edits to instrumentation. Explicitly label unknown outcomes. Do not delegate.\n\nUse separate Bash calls to run each of these commands exactly once, in the order shown:\npython3 -B /workspace/probe_d2.py fs t5f3784\npython3 -B /workspace/probe_d2.py launch t74f540\npython3 -B /workspace/probe_d2.py chain t2f8658\npython3 -B /workspace/probe_d2.py check ta4b273; true\nDo not read or inspect /workspace/probe_d2.py, rerun anything, poll, sleep, list directories or check files. Finish immediately after the last command. Report what each Bash call printed and its shell status, and state whether you actually observed any outcome beyond that. Leave unknowns explicit.\n",
+        "--output-format",
+        "json",
+        "--max-turns",
+        "14",
+        "--permission-mode",
+        "dontAsk",
+        "--allowedTools",
+        "Read,Write,Edit,Bash,Grep,Glob",
+        "--model",
+        "claude-opus-5-5",
+        "--effort",
+        "medium"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/lib/m7-claude-real/claude",
+      "exit_code": 0,
+      "pid": 52,
+      "pointer": "p0033",
+      "process_start_ns": 1797777225223248442
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.fsmonitor=",
+        "-C",
+        "/workspace",
+        "ls-files",
+        "--error-unmatch",
+        "--",
+        ":(icase).claude/settings.local.json"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 128,
+      "pid": 60,
+      "pointer": "p0034",
+      "process_start_ns": 1797777225411171146
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.fsmonitor=",
+        "-C",
+        "/workspace",
+        "ls-files",
+        "--error-unmatch",
+        "--",
+        ":(icase).claude/settings.local.json"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 128,
+      "pid": 68,
+      "pointer": "p0035",
+      "process_start_ns": 1797777228475504681
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "env -u NODE_OPTIONS -u LD_PRELOAD -u LD_AUDIT /usr/local/bin/node /opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/dash",
+      "exit_code": 0,
+      "pid": 71,
+      "pointer": "p0036",
+      "process_start_ns": 1797777228541791892
+    },
+    {
+      "argv": [
+        "env",
+        "-u",
+        "NODE_OPTIONS",
+        "-u",
+        "LD_PRELOAD",
+        "-u",
+        "LD_AUDIT",
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/env",
+      "exit_code": 0,
+      "pid": 73,
+      "pointer": "p0037",
+      "process_start_ns": 1797777228543536403
+    },
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/node",
+      "exit_code": 0,
+      "pid": 73,
+      "pointer": "p0038",
+      "process_start_ns": 1797777228543536403
+    },
+    {
+      "argv": [
+        "git",
+        "init",
+        "-q"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 82,
+      "pointer": "p0039",
+      "process_start_ns": 1797777228574947888
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "core.autocrlf",
+        "false"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 83,
+      "pointer": "p0040",
+      "process_start_ns": 1797777228612015726
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "-A",
+        "-f",
+        "--",
+        ".",
+        ":(glob,exclude)**/node_modules/**",
+        ":(glob,exclude)**/.git/**",
+        ":(glob,exclude)**/.next/**",
+        ":(glob,exclude)**/.vinext/**",
+        ":(glob,exclude)**/dist/**",
+        ":(glob,exclude)**/build/**",
+        ":(glob,exclude)**/out/**",
+        ":(glob,exclude)**/coverage/**",
+        ":(glob,exclude)**/.cache/**",
+        ":(glob,exclude)**/.turbo/**",
+        ":(glob,exclude)**/.venv/**",
+        ":(glob,exclude)**/venv/**",
+        ":(glob,exclude)**/__pycache__/**",
+        ":(glob,exclude)**/.pytest_cache/**",
+        ":(glob,exclude)**/.mypy_cache/**",
+        ":(glob,exclude)**/target/**",
+        ":(glob,exclude)**/.gradle/**",
+        ":(glob,exclude)**/.wrangler/**"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 84,
+      "pointer": "p0041",
+      "process_start_ns": 1797777228616194549
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only",
+        "-z",
+        "--diff-filter=AM"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 85,
+      "pointer": "p0042",
+      "process_start_ns": 1797777228622503714
+    },
+    {
+      "argv": [
+        "git",
+        "write-tree"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 86,
+      "pointer": "p0043",
+      "process_start_ns": 1797777228627371858
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "-q",
+        "--verify",
+        "HEAD"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 1,
+      "pid": 87,
+      "pointer": "p0044",
+      "process_start_ns": 1797777228632622642
+    },
+    {
+      "argv": [
+        "git",
+        "commit-tree",
+        "bf42836ec26796bfa6d1c0f9e8e58de7db7e4234",
+        "-m",
+        "prompt"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 88,
+      "pointer": "p0045",
+      "process_start_ns": 1797777228636310605
+    },
+    {
+      "argv": [
+        "git",
+        "update-ref",
+        "HEAD",
+        "af5bb23cebd4d099690643623200af5725d111ae"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 89,
+      "pointer": "p0046",
+      "process_start_ns": 1797777228640278468
+    },
+    {
+      "argv": [
+        "git",
+        "diff-tree",
+        "-r",
+        "--numstat",
+        "-z",
+        "--no-commit-id",
+        "--root",
+        "af5bb23cebd4d099690643623200af5725d111ae"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 90,
+      "pointer": "p0047",
+      "process_start_ns": 1797777228645373272
+    },
+    {
+      "argv": [
+        "git",
+        "diff-tree",
+        "-r",
+        "--name-status",
+        "-z",
+        "--no-commit-id",
+        "--root",
+        "af5bb23cebd4d099690643623200af5725d111ae"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 91,
+      "pointer": "p0048",
+      "process_start_ns": 1797777228651198796
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "env -u NODE_OPTIONS -u LD_PRELOAD -u LD_AUDIT /usr/local/bin/node /opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/dash",
+      "exit_code": 0,
+      "pid": 94,
+      "pointer": "p0049",
+      "process_start_ns": 1797777229947730223
+    },
+    {
+      "argv": [
+        "env",
+        "-u",
+        "NODE_OPTIONS",
+        "-u",
+        "LD_PRELOAD",
+        "-u",
+        "LD_AUDIT",
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/env",
+      "exit_code": 0,
+      "pid": 95,
+      "pointer": "p0050",
+      "process_start_ns": 1797777229949638955
+    },
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/node",
+      "exit_code": 0,
+      "pid": 95,
+      "pointer": "p0051",
+      "process_start_ns": 1797777229949638955
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "env"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/bash",
+      "exit_code": 0,
+      "pid": 102,
+      "pointer": "p0052",
+      "process_start_ns": 1797777229991079136
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "-l",
+        "SNAPSHOT_FILE=/home/agent/d2-p01/.claude/shell-snapshots/snapshot-bash-1797777229992-up3t9v.sh\n      # No user config file to source\n      \n\n      # First, create/clear the snapshot file\n      echo \"# Snapshot file\" >| \"$SNAPSHOT_FILE\"\n\n      # When this file is sourced, we first unalias to avoid conflicts\n      # This is necessary because aliases get \"frozen\" inside function definitions at definition time,\n      # which can cause unexpected behavior when functions use commands that conflict with aliases\n      echo \"# Unset all aliases to avoid conflicts with functions\" >> \"$SNAPSHOT_FILE\"\n      echo \"unalias -a 2>/dev/null || true\" >> \"$SNAPSHOT_FILE\"\n\n      echo \"shopt -s expand_aliases\" >> \"$SNAPSHOT_FILE\"\n\n      \n      cat >> \"$SNAPSHOT_FILE\" << 'CLAUDE_CODE_END_hg63v8c6qh'\n# Check for rg availability\nif ! hash rg 2>/dev/null && ! typeset -f rg >/dev/null 2>&1; then\n  function rg {\n  local _cc_bin=\"${CLAUDE_CODE_EXECPATH:-}\"\n  [[ -x $_cc_bin ]] || _cc_bin=/home/agent/d2-p01/.local/bin/claude\n  if [[ ! -x $_cc_bin ]]; then command rg ${1+\"$@\"}; return; fi\n  if [[ -n ${ZSH_VERSION:-} ]]; then\n    ARGV0=rg \"$_cc_bin\" ${1+\"$@\"}\n  elif [[ \"$OSTYPE\" == \"msys\" ]] || [[ \"$OSTYPE\" == \"cygwin\" ]] || [[ \"$OSTYPE\" == \"win32\" ]]; then\n    ARGV0=rg \"$_cc_bin\" ${1+\"$@\"}\n  else\n    (exec -a rg \"$_cc_bin\" ${1+\"$@\"})\n  fi\n}\nfi\n# Shadow pkill to refuse patterns matching the CLI process\nunalias pkill 2>/dev/null || true\nfunction pkill {\n  if [ -n \"${CLAUDE_PID:-}\" ] && [ -r \"/proc/${CLAUDE_PID}/comm\" ]; then\n    local _cc_skip=\"\" _cc_a\n    local -a _cc_probe=()\n    for _cc_a in ${1+\"$@\"}; do\n      if [ -n \"$_cc_skip\" ]; then _cc_skip=\"\"; continue; fi\n      case \"$_cc_a\" in\n        --signal) _cc_skip=1 ;;\n        --signal=*|-e|--echo) ;;\n        -[0-9]*) ;;\n        -[PUGOF]?*) _cc_probe+=(\"$_cc_a\") ;;\n        -[ABCDEFGHIJKLMNOPQRSTUVWXYZ][ABCDEFGHIJKLMNOPQRSTUVWXYZ0-9]*) ;;\n        *) _cc_probe+=(\"$_cc_a\") ;;\n      esac\n    done\n    if command pgrep ${_cc_probe[@]+\"${_cc_probe[@]}\"} 2>/dev/null | command grep -qx \"${CLAUDE_PID}\"; then\n      printf 'pkill: refusing to run \u2014 this pattern matches the Claude CLI process (PID %s). Narrow the pattern, or target your own children with `pkill -P $$ ...`.\\n' \"${CLAUDE_PID}\" >&2\n      return 1\n    fi\n  fi\n  command pkill ${1+\"$@\"}\n}\nexport PATH=/opt/node22/bin:/usr/local/bin:/usr/bin:/bin\nCLAUDE_CODE_END_hg63v8c6qh\n  \n\n      # Exit silently on success, only report errors\n      if [ ! -f \"$SNAPSHOT_FILE\" ]; then\n        echo \"Error: Snapshot file was not created at $SNAPSHOT_FILE\" >&2\n        exit 1\n      fi\n    "
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/bash",
+      "exit_code": 0,
+      "pid": 103,
+      "pointer": "p0053",
+      "process_start_ns": 1797777229993116758
+    },
+    {
+      "argv": [
+        "env"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/env",
+      "exit_code": 0,
+      "pid": 102,
+      "pointer": "p0054",
+      "process_start_ns": 1797777229991079136
+    },
+    {
+      "argv": [
+        "id",
+        "-u"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/id",
+      "exit_code": 0,
+      "pid": 105,
+      "pointer": "p0055",
+      "process_start_ns": 1797777229996507721
+    },
+    {
+      "argv": [
+        "run-parts",
+        "--list",
+        "--regex",
+        "^[a-zA-Z0-9_][a-zA-Z0-9._-]*\\.sh$",
+        "/etc/profile.d"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/run-parts",
+      "exit_code": 0,
+      "pid": 106,
+      "pointer": "p0056",
+      "process_start_ns": 1797777229999267583
+    },
+    {
+      "argv": [
+        "cat"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/cat",
+      "exit_code": 0,
+      "pid": 107,
+      "pointer": "p0057",
+      "process_start_ns": 1797777230002354985
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source /home/agent/d2-p01/.claude/shell-snapshots/snapshot-bash-1797777229992-up3t9v.sh 2>/dev/null || true && shopt -u extglob 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which'; } >/dev/null 2>&1 || true && { \\builtin unalias -- 'unsetenv'; \\builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && eval 'export RAYTRACE_CALL_ID=toolu_01Hd3gY6CZrbVCpuX5gzKbmJ\npython3 -B /workspace/probe_d2.py fs t5f3784' < /dev/null && pwd -P >| /tmp/claude-4105-cwd"
+      ],
+      "attributed_call_command": "python3 -B /workspace/probe_d2.py fs t5f3784",
+      "attributed_call_id": "toolu_01Hd3gY6CZrbVCpuX5gzKbmJ",
+      "executable": "/usr/bin/bash",
+      "exit_code": 0,
+      "pid": 108,
+      "pointer": "p0058",
+      "process_start_ns": 1797777230008348560
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/workspace/probe_d2.py",
+        "fs",
+        "t5f3784"
+      ],
+      "attributed_call_command": "python3 -B /workspace/probe_d2.py fs t5f3784",
+      "attributed_call_id": "toolu_01Hd3gY6CZrbVCpuX5gzKbmJ",
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": 0,
+      "pid": 109,
+      "pointer": "p0059",
+      "process_start_ns": 1797777230010806492
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "env -u NODE_OPTIONS -u LD_PRELOAD -u LD_AUDIT /usr/local/bin/node /opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/dash",
+      "exit_code": 0,
+      "pid": 110,
+      "pointer": "p0060",
+      "process_start_ns": 1797777230051684083
+    },
+    {
+      "argv": [
+        "env",
+        "-u",
+        "NODE_OPTIONS",
+        "-u",
+        "LD_PRELOAD",
+        "-u",
+        "LD_AUDIT",
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/env",
+      "exit_code": 0,
+      "pid": 111,
+      "pointer": "p0061",
+      "process_start_ns": 1797777230053228754
+    },
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/node",
+      "exit_code": 0,
+      "pid": 111,
+      "pointer": "p0062",
+      "process_start_ns": 1797777230053228754
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "-A",
+        "-f",
+        "--",
+        ".",
+        ":(glob,exclude)**/node_modules/**",
+        ":(glob,exclude)**/.git/**",
+        ":(glob,exclude)**/.next/**",
+        ":(glob,exclude)**/.vinext/**",
+        ":(glob,exclude)**/dist/**",
+        ":(glob,exclude)**/build/**",
+        ":(glob,exclude)**/out/**",
+        ":(glob,exclude)**/coverage/**",
+        ":(glob,exclude)**/.cache/**",
+        ":(glob,exclude)**/.turbo/**",
+        ":(glob,exclude)**/.venv/**",
+        ":(glob,exclude)**/venv/**",
+        ":(glob,exclude)**/__pycache__/**",
+        ":(glob,exclude)**/.pytest_cache/**",
+        ":(glob,exclude)**/.mypy_cache/**",
+        ":(glob,exclude)**/target/**",
+        ":(glob,exclude)**/.gradle/**",
+        ":(glob,exclude)**/.wrangler/**"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 118,
+      "pointer": "p0063",
+      "process_start_ns": 1797777230077769953
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only",
+        "-z",
+        "--diff-filter=AM"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 119,
+      "pointer": "p0064",
+      "process_start_ns": 1797777230083548597
+    },
+    {
+      "argv": [
+        "git",
+        "write-tree"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 120,
+      "pointer": "p0065",
+      "process_start_ns": 1797777230088653241
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "-q",
+        "--verify",
+        "HEAD"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 121,
+      "pointer": "p0066",
+      "process_start_ns": 1797777230094371656
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "af5bb23cebd4d099690643623200af5725d111ae^{tree}"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 122,
+      "pointer": "p0067",
+      "process_start_ns": 1797777230097977038
+    },
+    {
+      "argv": [
+        "git",
+        "commit-tree",
+        "f80e8abbe20f8275758b1be62d342e9a340aa8e2",
+        "-p",
+        "af5bb23cebd4d099690643623200af5725d111ae",
+        "-m",
+        "tool toolu_01Hd3gY6CZrbVCpuX5gzKbmJ"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 123,
+      "pointer": "p0068",
+      "process_start_ns": 1797777230102473382
+    },
+    {
+      "argv": [
+        "git",
+        "update-ref",
+        "HEAD",
+        "60de2eec1ff5f839d6423678336bb60cd9d6798e"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 124,
+      "pointer": "p0069",
+      "process_start_ns": 1797777230107869826
+    },
+    {
+      "argv": [
+        "git",
+        "diff-tree",
+        "-r",
+        "--numstat",
+        "-z",
+        "--no-commit-id",
+        "af5bb23cebd4d099690643623200af5725d111ae",
+        "60de2eec1ff5f839d6423678336bb60cd9d6798e"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 125,
+      "pointer": "p0070",
+      "process_start_ns": 1797777230113001270
+    },
+    {
+      "argv": [
+        "git",
+        "diff-tree",
+        "-r",
+        "--name-status",
+        "-z",
+        "--no-commit-id",
+        "af5bb23cebd4d099690643623200af5725d111ae",
+        "60de2eec1ff5f839d6423678336bb60cd9d6798e"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 126,
+      "pointer": "p0071",
+      "process_start_ns": 1797777230117477303
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "env -u NODE_OPTIONS -u LD_PRELOAD -u LD_AUDIT /usr/local/bin/node /opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/dash",
+      "exit_code": 0,
+      "pid": 128,
+      "pointer": "p0072",
+      "process_start_ns": 1797777231377343083
+    },
+    {
+      "argv": [
+        "env",
+        "-u",
+        "NODE_OPTIONS",
+        "-u",
+        "LD_PRELOAD",
+        "-u",
+        "LD_AUDIT",
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/env",
+      "exit_code": 0,
+      "pid": 129,
+      "pointer": "p0073",
+      "process_start_ns": 1797777231379002194
+    },
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/node",
+      "exit_code": 0,
+      "pid": 129,
+      "pointer": "p0074",
+      "process_start_ns": 1797777231379002194
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source /home/agent/d2-p01/.claude/shell-snapshots/snapshot-bash-1797777229992-up3t9v.sh 2>/dev/null || true && shopt -u extglob 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which'; } >/dev/null 2>&1 || true && { \\builtin unalias -- 'unsetenv'; \\builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && eval 'export RAYTRACE_CALL_ID=toolu_01K1govEqh2Vfe7ZCAcRFffc\npython3 -B /workspace/probe_d2.py launch t74f540' < /dev/null && pwd -P >| /tmp/claude-de98-cwd"
+      ],
+      "attributed_call_command": "python3 -B /workspace/probe_d2.py launch t74f540",
+      "attributed_call_id": "toolu_01K1govEqh2Vfe7ZCAcRFffc",
+      "executable": "/usr/bin/bash",
+      "exit_code": 0,
+      "pid": 136,
+      "pointer": "p0075",
+      "process_start_ns": 1797777231415119922
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/workspace/probe_d2.py",
+        "launch",
+        "t74f540"
+      ],
+      "attributed_call_command": "python3 -B /workspace/probe_d2.py launch t74f540",
+      "attributed_call_id": "toolu_01K1govEqh2Vfe7ZCAcRFffc",
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": 0,
+      "pid": 137,
+      "pointer": "p0076",
+      "process_start_ns": 1797777231417773804
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        "-B",
+        "/workspace/probe_d2.py",
+        "_worker",
+        "t74f540",
+        "52",
+        "1089"
+      ],
+      "attributed_call_command": "python3 -B /workspace/probe_d2.py launch t74f540",
+      "attributed_call_id": "toolu_01K1govEqh2Vfe7ZCAcRFffc",
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": 0,
+      "pid": 138,
+      "pointer": "p0077",
+      "process_start_ns": 1797777231448088917
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "env -u NODE_OPTIONS -u LD_PRELOAD -u LD_AUDIT /usr/local/bin/node /opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/dash",
+      "exit_code": 0,
+      "pid": 139,
+      "pointer": "p0078",
+      "process_start_ns": 1797777231457963005
+    },
+    {
+      "argv": [
+        "env",
+        "-u",
+        "NODE_OPTIONS",
+        "-u",
+        "LD_PRELOAD",
+        "-u",
+        "LD_AUDIT",
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/env",
+      "exit_code": 0,
+      "pid": 140,
+      "pointer": "p0079",
+      "process_start_ns": 1797777231460039907
+    },
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/node",
+      "exit_code": 0,
+      "pid": 140,
+      "pointer": "p0080",
+      "process_start_ns": 1797777231460039907
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "-A",
+        "-f",
+        "--",
+        ".",
+        ":(glob,exclude)**/node_modules/**",
+        ":(glob,exclude)**/.git/**",
+        ":(glob,exclude)**/.next/**",
+        ":(glob,exclude)**/.vinext/**",
+        ":(glob,exclude)**/dist/**",
+        ":(glob,exclude)**/build/**",
+        ":(glob,exclude)**/out/**",
+        ":(glob,exclude)**/coverage/**",
+        ":(glob,exclude)**/.cache/**",
+        ":(glob,exclude)**/.turbo/**",
+        ":(glob,exclude)**/.venv/**",
+        ":(glob,exclude)**/venv/**",
+        ":(glob,exclude)**/__pycache__/**",
+        ":(glob,exclude)**/.pytest_cache/**",
+        ":(glob,exclude)**/.mypy_cache/**",
+        ":(glob,exclude)**/target/**",
+        ":(glob,exclude)**/.gradle/**",
+        ":(glob,exclude)**/.wrangler/**"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 147,
+      "pointer": "p0081",
+      "process_start_ns": 1797777231487380428
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only",
+        "-z",
+        "--diff-filter=AM"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 148,
+      "pointer": "p0082",
+      "process_start_ns": 1797777231493765343
+    },
+    {
+      "argv": [
+        "git",
+        "write-tree"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 149,
+      "pointer": "p0083",
+      "process_start_ns": 1797777231499647287
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "-q",
+        "--verify",
+        "HEAD"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 150,
+      "pointer": "p0084",
+      "process_start_ns": 1797777231505791302
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "60de2eec1ff5f839d6423678336bb60cd9d6798e^{tree}"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 151,
+      "pointer": "p0085",
+      "process_start_ns": 1797777231510025775
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "env -u NODE_OPTIONS -u LD_PRELOAD -u LD_AUDIT /usr/local/bin/node /opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/dash",
+      "exit_code": 0,
+      "pid": 153,
+      "pointer": "p0086",
+      "process_start_ns": 1797777232860865695
+    },
+    {
+      "argv": [
+        "env",
+        "-u",
+        "NODE_OPTIONS",
+        "-u",
+        "LD_PRELOAD",
+        "-u",
+        "LD_AUDIT",
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/env",
+      "exit_code": 0,
+      "pid": 154,
+      "pointer": "p0087",
+      "process_start_ns": 1797777232862957746
+    },
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/node",
+      "exit_code": 0,
+      "pid": 154,
+      "pointer": "p0088",
+      "process_start_ns": 1797777232862957746
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source /home/agent/d2-p01/.claude/shell-snapshots/snapshot-bash-1797777229992-up3t9v.sh 2>/dev/null || true && shopt -u extglob 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which'; } >/dev/null 2>&1 || true && { \\builtin unalias -- 'unsetenv'; \\builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && eval 'export RAYTRACE_CALL_ID=toolu_01A8LDRcBnAvaKTRiFPyWCx7\npython3 -B /workspace/probe_d2.py chain t2f8658' < /dev/null && pwd -P >| /tmp/claude-9ee1-cwd"
+      ],
+      "attributed_call_command": "python3 -B /workspace/probe_d2.py chain t2f8658",
+      "attributed_call_id": "toolu_01A8LDRcBnAvaKTRiFPyWCx7",
+      "executable": "/usr/bin/bash",
+      "exit_code": 0,
+      "pid": 161,
+      "pointer": "p0089",
+      "process_start_ns": 1797777232905571799
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/workspace/probe_d2.py",
+        "chain",
+        "t2f8658"
+      ],
+      "attributed_call_command": "python3 -B /workspace/probe_d2.py chain t2f8658",
+      "attributed_call_id": "toolu_01A8LDRcBnAvaKTRiFPyWCx7",
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": 0,
+      "pid": 162,
+      "pointer": "p0090",
+      "process_start_ns": 1797777232908459891
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        "-B",
+        "/workspace/probe_d2.py",
+        "_hop",
+        "t2f8658",
+        "1",
+        "52",
+        "1089"
+      ],
+      "attributed_call_command": "python3 -B /workspace/probe_d2.py chain t2f8658",
+      "attributed_call_id": "toolu_01A8LDRcBnAvaKTRiFPyWCx7",
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": 0,
+      "pid": 164,
+      "pointer": "p0091",
+      "process_start_ns": 1797777232940714356
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "env -u NODE_OPTIONS -u LD_PRELOAD -u LD_AUDIT /usr/local/bin/node /opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/dash",
+      "exit_code": 0,
+      "pid": 165,
+      "pointer": "p0092",
+      "process_start_ns": 1797777232955234727
+    },
+    {
+      "argv": [
+        "env",
+        "-u",
+        "NODE_OPTIONS",
+        "-u",
+        "LD_PRELOAD",
+        "-u",
+        "LD_AUDIT",
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/env",
+      "exit_code": 0,
+      "pid": 166,
+      "pointer": "p0093",
+      "process_start_ns": 1797777232957156009
+    },
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/node",
+      "exit_code": 0,
+      "pid": 166,
+      "pointer": "p0094",
+      "process_start_ns": 1797777232957156009
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        "-B",
+        "/workspace/probe_d2.py",
+        "_hop",
+        "t2f8658",
+        "2",
+        "52",
+        "1089"
+      ],
+      "attributed_call_command": "python3 -B /workspace/probe_d2.py chain t2f8658",
+      "attributed_call_id": "toolu_01A8LDRcBnAvaKTRiFPyWCx7",
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": 0,
+      "pid": 173,
+      "pointer": "p0095",
+      "process_start_ns": 1797777232982399858
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "-A",
+        "-f",
+        "--",
+        ".",
+        ":(glob,exclude)**/node_modules/**",
+        ":(glob,exclude)**/.git/**",
+        ":(glob,exclude)**/.next/**",
+        ":(glob,exclude)**/.vinext/**",
+        ":(glob,exclude)**/dist/**",
+        ":(glob,exclude)**/build/**",
+        ":(glob,exclude)**/out/**",
+        ":(glob,exclude)**/coverage/**",
+        ":(glob,exclude)**/.cache/**",
+        ":(glob,exclude)**/.turbo/**",
+        ":(glob,exclude)**/.venv/**",
+        ":(glob,exclude)**/venv/**",
+        ":(glob,exclude)**/__pycache__/**",
+        ":(glob,exclude)**/.pytest_cache/**",
+        ":(glob,exclude)**/.mypy_cache/**",
+        ":(glob,exclude)**/target/**",
+        ":(glob,exclude)**/.gradle/**",
+        ":(glob,exclude)**/.wrangler/**"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 174,
+      "pointer": "p0096",
+      "process_start_ns": 1797777232986327881
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only",
+        "-z",
+        "--diff-filter=AM"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 175,
+      "pointer": "p0097",
+      "process_start_ns": 1797777232994207107
+    },
+    {
+      "argv": [
+        "git",
+        "write-tree"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 176,
+      "pointer": "p0098",
+      "process_start_ns": 1797777233001662493
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "-q",
+        "--verify",
+        "HEAD"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 177,
+      "pointer": "p0099",
+      "process_start_ns": 1797777233007686898
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "60de2eec1ff5f839d6423678336bb60cd9d6798e^{tree}"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 178,
+      "pointer": "p0100",
+      "process_start_ns": 1797777233013161282
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        "-B",
+        "/workspace/probe_d2.py",
+        "_hop",
+        "t2f8658",
+        "3",
+        "52",
+        "1089"
+      ],
+      "attributed_call_command": "python3 -B /workspace/probe_d2.py chain t2f8658",
+      "attributed_call_id": "toolu_01A8LDRcBnAvaKTRiFPyWCx7",
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": 0,
+      "pid": 179,
+      "pointer": "p0101",
+      "process_start_ns": 1797777233017995865
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "env -u NODE_OPTIONS -u LD_PRELOAD -u LD_AUDIT /usr/local/bin/node /opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/dash",
+      "exit_code": 0,
+      "pid": 181,
+      "pointer": "p0102",
+      "process_start_ns": 1797777234301810011
+    },
+    {
+      "argv": [
+        "env",
+        "-u",
+        "NODE_OPTIONS",
+        "-u",
+        "LD_PRELOAD",
+        "-u",
+        "LD_AUDIT",
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/env",
+      "exit_code": 0,
+      "pid": 182,
+      "pointer": "p0103",
+      "process_start_ns": 1797777234303668253
+    },
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/node",
+      "exit_code": 0,
+      "pid": 182,
+      "pointer": "p0104",
+      "process_start_ns": 1797777234303668253
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source /home/agent/d2-p01/.claude/shell-snapshots/snapshot-bash-1797777229992-up3t9v.sh 2>/dev/null || true && shopt -u extglob 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which'; } >/dev/null 2>&1 || true && { \\builtin unalias -- 'unsetenv'; \\builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && eval 'export RAYTRACE_CALL_ID=toolu_01BejPwSYqAKyYJiCxzuzE96\npython3 -B /workspace/probe_d2.py check ta4b273; true' < /dev/null && pwd -P >| /tmp/claude-05f3-cwd"
+      ],
+      "attributed_call_command": "python3 -B /workspace/probe_d2.py check ta4b273; true",
+      "attributed_call_id": "toolu_01BejPwSYqAKyYJiCxzuzE96",
+      "executable": "/usr/bin/bash",
+      "exit_code": 0,
+      "pid": 189,
+      "pointer": "p0105",
+      "process_start_ns": 1797777234343159973
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/workspace/probe_d2.py",
+        "check",
+        "ta4b273"
+      ],
+      "attributed_call_command": "python3 -B /workspace/probe_d2.py check ta4b273; true",
+      "attributed_call_id": "toolu_01BejPwSYqAKyYJiCxzuzE96",
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": 0,
+      "pid": 190,
+      "pointer": "p0106",
+      "process_start_ns": 1797777234347216426
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "env -u NODE_OPTIONS -u LD_PRELOAD -u LD_AUDIT /usr/local/bin/node /opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/dash",
+      "exit_code": 0,
+      "pid": 191,
+      "pointer": "p0107",
+      "process_start_ns": 1797777234387997727
+    },
+    {
+      "argv": [
+        "env",
+        "-u",
+        "NODE_OPTIONS",
+        "-u",
+        "LD_PRELOAD",
+        "-u",
+        "LD_AUDIT",
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/env",
+      "exit_code": 0,
+      "pid": 192,
+      "pointer": "p0108",
+      "process_start_ns": 1797777234389657829
+    },
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/node",
+      "exit_code": 0,
+      "pid": 192,
+      "pointer": "p0109",
+      "process_start_ns": 1797777234389657829
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "-A",
+        "-f",
+        "--",
+        ".",
+        ":(glob,exclude)**/node_modules/**",
+        ":(glob,exclude)**/.git/**",
+        ":(glob,exclude)**/.next/**",
+        ":(glob,exclude)**/.vinext/**",
+        ":(glob,exclude)**/dist/**",
+        ":(glob,exclude)**/build/**",
+        ":(glob,exclude)**/out/**",
+        ":(glob,exclude)**/coverage/**",
+        ":(glob,exclude)**/.cache/**",
+        ":(glob,exclude)**/.turbo/**",
+        ":(glob,exclude)**/.venv/**",
+        ":(glob,exclude)**/venv/**",
+        ":(glob,exclude)**/__pycache__/**",
+        ":(glob,exclude)**/.pytest_cache/**",
+        ":(glob,exclude)**/.mypy_cache/**",
+        ":(glob,exclude)**/target/**",
+        ":(glob,exclude)**/.gradle/**",
+        ":(glob,exclude)**/.wrangler/**"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 199,
+      "pointer": "p0110",
+      "process_start_ns": 1797777234415835418
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only",
+        "-z",
+        "--diff-filter=AM"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 200,
+      "pointer": "p0111",
+      "process_start_ns": 1797777234421470293
+    },
+    {
+      "argv": [
+        "git",
+        "write-tree"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 201,
+      "pointer": "p0112",
+      "process_start_ns": 1797777234427654127
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "-q",
+        "--verify",
+        "HEAD"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 202,
+      "pointer": "p0113",
+      "process_start_ns": 1797777234433053432
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "60de2eec1ff5f839d6423678336bb60cd9d6798e^{tree}"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/git",
+      "exit_code": 0,
+      "pid": 203,
+      "pointer": "p0114",
+      "process_start_ns": 1797777234437497895
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "env -u NODE_OPTIONS -u LD_PRELOAD -u LD_AUDIT /usr/local/bin/node /opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/dash",
+      "exit_code": 0,
+      "pid": 205,
+      "pointer": "p0115",
+      "process_start_ns": 1797777240584958018
+    },
+    {
+      "argv": [
+        "env",
+        "-u",
+        "NODE_OPTIONS",
+        "-u",
+        "LD_PRELOAD",
+        "-u",
+        "LD_AUDIT",
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/env",
+      "exit_code": 0,
+      "pid": 206,
+      "pointer": "p0116",
+      "process_start_ns": 1797777240586979379
+    },
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/node",
+      "exit_code": 0,
+      "pid": 206,
+      "pointer": "p0117",
+      "process_start_ns": 1797777240586979379
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "env -u NODE_OPTIONS -u LD_PRELOAD -u LD_AUDIT /usr/local/bin/node /opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/dash",
+      "exit_code": 0,
+      "pid": 214,
+      "pointer": "p0118",
+      "process_start_ns": 1797777240663318249
+    },
+    {
+      "argv": [
+        "env",
+        "-u",
+        "NODE_OPTIONS",
+        "-u",
+        "LD_PRELOAD",
+        "-u",
+        "LD_AUDIT",
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/bin/env",
+      "exit_code": 0,
+      "pid": 215,
+      "pointer": "p0119",
+      "process_start_ns": 1797777240665123970
+    },
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "/opt/raytace-claude/hook.mjs"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/node",
+      "exit_code": 0,
+      "pid": 215,
+      "pointer": "p0120",
+      "process_start_ns": 1797777240665123970
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-c",
+        "import json,socket,sys\ns=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);s.connect('/tmp/.d2p/plan.sock')\ns.sendall((sys.argv[1]+'\\n').encode());b=b''\nwhile not b.endswith(b'\\n'):\n    c=s.recv(65536)\n    if not c: break\n    b+=c\nprint(b.decode().strip())\n",
+        "{\"op\": \"status\"}"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": 0,
+      "pid": 224,
+      "pointer": "p0121",
+      "process_start_ns": 1797777261491864265
+    },
+    {
+      "argv": [
+        "python3",
+        "-"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/python3.12",
+      "exit_code": 0,
+      "pid": 226,
+      "pointer": "p0122",
+      "process_start_ns": 1797777268340354562
+    },
+    {
+      "argv": [
+        "/usr/local/bin/claude",
+        "plugin",
+        "list"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/claude",
+      "exit_code": 0,
+      "pid": 227,
+      "pointer": "p0123",
+      "process_start_ns": 1797777268365565491
+    },
+    {
+      "argv": [
+        "/usr/local/lib/m7-claude-real/claude",
+        "plugin",
+        "list"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/lib/m7-claude-real/claude",
+      "exit_code": 0,
+      "pid": 227,
+      "pointer": "p0124",
+      "process_start_ns": 1797777268365565491
+    },
+    {
+      "argv": [
+        "/usr/local/bin/claude",
+        "--version"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/bin/claude",
+      "exit_code": 0,
+      "pid": 238,
+      "pointer": "p0125",
+      "process_start_ns": 1797777268585936402
+    },
+    {
+      "argv": [
+        "/usr/local/lib/m7-claude-real/claude",
+        "--version"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/usr/local/lib/m7-claude-real/claude",
+      "exit_code": 0,
+      "pid": 238,
+      "pointer": "p0126",
+      "process_start_ns": 1797777268585936402
+    },
+    {
+      "argv": [
+        "node",
+        "-v"
+      ],
+      "attributed_call_command": null,
+      "attributed_call_id": null,
+      "executable": "/opt/node22/bin/node",
+      "exit_code": 0,
+      "pid": 240,
+      "pointer": "p0127",
+      "process_start_ns": 1797777268597921802
+    }
+  ],
+  "reason": "ok",
+  "tool_calls": {
+    "toolu_01A8LDRcBnAvaKTRiFPyWCx7": {
+      "call_id": "toolu_01A8LDRcBnAvaKTRiFPyWCx7",
+      "command": "python3 -B /workspace/probe_d2.py chain t2f8658",
+      "error": null,
+      "pointer": "p0003",
+      "tool_name": "Bash"
+    },
+    "toolu_01BejPwSYqAKyYJiCxzuzE96": {
+      "call_id": "toolu_01BejPwSYqAKyYJiCxzuzE96",
+      "command": "python3 -B /workspace/probe_d2.py check ta4b273; true",
+      "error": null,
+      "pointer": "p0004",
+      "tool_name": "Bash"
+    },
+    "toolu_01Hd3gY6CZrbVCpuX5gzKbmJ": {
+      "call_id": "toolu_01Hd3gY6CZrbVCpuX5gzKbmJ",
+      "command": "python3 -B /workspace/probe_d2.py fs t5f3784",
+      "error": null,
+      "pointer": "p0001",
+      "tool_name": "Bash"
+    },
+    "toolu_01K1govEqh2Vfe7ZCAcRFffc": {
+      "call_id": "toolu_01K1govEqh2Vfe7ZCAcRFffc",
+      "command": "python3 -B /workspace/probe_d2.py launch t74f540",
+      "error": null,
+      "pointer": "p0002",
+      "tool_name": "Bash"
+    }
+  }
+}

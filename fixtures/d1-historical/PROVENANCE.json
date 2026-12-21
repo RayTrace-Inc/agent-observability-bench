@@ -1,0 +1,589 @@
+{
+  "source": "private D1 workspace artifacts/ (sealed, not published)",
+  "runs": [
+    {
+      "run": "D1-P01-modal-braintrust_only-S01-fc8852",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl",
+        "braintrust_export.json"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "5b94d4351a6fc1c268906263c18aea053d1ea88256540e10e6b42e2d90e1e928",
+        "run_manifest.json": "962f7c53408981678306dbf290f3f40295b97fc87119ac0b0370db07d4805c30",
+        "ref_process_summary.json": "55fd292463afaec9434144bf421b65338b27c39f05ff582e2140e77e2b08179d",
+        "calibration_result.json": "5b0c9dbeeb8b33760f7bb9685f914efb8268832309eb8db6998fc3b1acc3a7b0",
+        "observer_journal.jsonl": "e590b6836d8f7b454c9291faeb0873b2c6f891547431b3a90b52ac069adc190e",
+        "ref_processes.jsonl": "d9f7621e3bb65aea88752c9606611dc5e3d7bc11e2c4190b34b56b8976782a26",
+        "claude_transcript.jsonl": "a812649264edfdf04b3dc639ffb15d02f24aad24857af4446b13818579f905f9",
+        "braintrust_export.json": "c3d443d7ef2002bd06bf536919fc66f845418547ef2037069d2deedd7eb770c2"
+      }
+    },
+    {
+      "run": "D1-P02-e2b-braintrust_only-S01-c70b9c",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl",
+        "braintrust_export.json"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "eee79a40f2b3e47964e0595c090aa3ae980f063375860e4eafa5dccd9f92a65c",
+        "run_manifest.json": "6bea0348cea38275eacec6d59da1cf4041fac1e69818f0db46e847321e3f0f90",
+        "ref_process_summary.json": "bae151a8cad79efebe8b75ffec6a56ec023f6903d77fcb25e88fdc71dc657e2b",
+        "calibration_result.json": "e728931570e164799e88d90d9dada73f2d58e8b9b66202ac798ac8104c4a0d4d",
+        "observer_journal.jsonl": "caae974c4a0879ecb829282d6a33c36e90ad86452b59f46646e5aee96953bac6",
+        "ref_processes.jsonl": "0497f0e99710dd8aa6f31f2855490feac10727e0a7e54b3bd97d989eeaaca961",
+        "claude_transcript.jsonl": "718cc39a43e3148e4e55881b255c788c34cefb8ae4365bceaddcd70adae25de5",
+        "braintrust_export.json": "3a7f33536dce879cd2838f50d62e14d96ef2ce27f4b3a01423018548ca394753"
+      }
+    },
+    {
+      "run": "D1-P03-e2b-langfuse_only-S01-735ff4",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl",
+        "langfuse_export.json"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "e0aa9ea381f26d26817d44711f75d0f24ead11dc4d3687cc1d5903cb22fbadd1",
+        "run_manifest.json": "6766846a5b497a966e5cd8c1a5dc6088a0b5ef55215800faa98b9a5c371d416d",
+        "ref_process_summary.json": "511e926a5241d4a6fcbb47315c7c809c256b2fc6836d8400c96cd5047e0ff9fb",
+        "calibration_result.json": "c0b427a78ffffcbbc2c1acc8921a701e44881ccb09c69f124f9e20a45717b872",
+        "observer_journal.jsonl": "50a87a4cbf6e5f1d1906d9defd92390d0986564327003ccaa4ff884a9396775b",
+        "ref_processes.jsonl": "bbc0ea26be73a703dc8a86f576ea816e7d905cd79690368aadc9546ce7a7b34c",
+        "claude_transcript.jsonl": "921158b849d4c6b4eaf4a5443b1490421cdb7a8ce78f2539ea1ea6c8b6adea15",
+        "langfuse_export.json": "6a699c5580df3d9fa5d5865b7e7665aa351f2e8288a1f91574c7400602fb98e9"
+      }
+    },
+    {
+      "run": "D1-P04-modal-langfuse_only-S01-738d14",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl",
+        "langfuse_export.json"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "478c59a87c676b21bc2ea3c8d1f96918371cd1d5b5f66271271646c2e696a8ca",
+        "run_manifest.json": "e6341ce276d217e35393e73f7f433c5801befc09b092cfc085fc1d6fa8198b14",
+        "ref_process_summary.json": "e5ebc9bedfbd63b4c5390f7a2cee47d86ecde702194697605530712aa946bfd8",
+        "calibration_result.json": "820c9c721a2a280a51dc50ded0efbd3f66e29df8d6db93a62e9d36a48d97acb8",
+        "observer_journal.jsonl": "71ae44883647b7cb51c61cd2bbf557a93052c99888ebaa6806cbbddfead60827",
+        "ref_processes.jsonl": "927904eaaf992506efbccc054bdf1b0ca9dcd8f5a04a2fee4b116835ce231c18",
+        "claude_transcript.jsonl": "3df2e00eaa7812923a3401a4fac8c931d1132671f1b0b7b390734fd8f6be1269",
+        "langfuse_export.json": "7284fee7b8d4deb095be35ee9c739f85ab93d066c131c7d2799c65b46981c71f"
+      }
+    },
+    {
+      "run": "D1-P05-modal-none-S01-c7a54c",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "a37fcc15f18f68b0d8c56bd93090f7ea6e8f99d4bbedd3e4874742a312263e7d",
+        "run_manifest.json": "ac0891997091b29f9cf98f386eef444cc1ed79bc9cfe03c1e8ac48cd03ef88db",
+        "ref_process_summary.json": "ef49c7c6e0dc2e6abbeedb9f1a5cea3b291a587ece0a381c4fd0bed4abb732c8",
+        "calibration_result.json": "427e73b7be81c8898565284c50f772de1309568372c3eec2cea532438f37a436",
+        "observer_journal.jsonl": "b5e61d96d2c0687adad8e9f09c3660851937938093e553599a7f2011376c545e",
+        "ref_processes.jsonl": "1d747b05d0a3c291e6d5fd0277fc7419e7e9fc8462aa1495624ee935582065b3",
+        "claude_transcript.jsonl": "9bbd9250d845ec15c721bd1fbbd07486a5d335f64b8179f02b1ef6a62d4264a5"
+      }
+    },
+    {
+      "run": "D1-P06-e2b-none-S01-dff63d",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "0cabad621fc4a37c22d3a45c471746967cb1157831777d1d1ed8b4494fff1c20",
+        "run_manifest.json": "141b2fc351fb4ae32af21e68a0b69d59d63fdbc356921efb8738d9686b2324f9",
+        "ref_process_summary.json": "e9a5ec2e7f1fa4a4a3ba87c06a0d14220120767ac6ae62e71e225b0615967158",
+        "calibration_result.json": "7abe03cb1ce0ab52ae9b54a6735a94d678b89fc8c6ec1dc735fcaa71977fb06d",
+        "observer_journal.jsonl": "74633d52e66d34b85f6fe340f8e59b5282a53ecce8ff39b49f3aecdbbe73a16f",
+        "ref_processes.jsonl": "e2ace2f53ceb3e36de0fe97892006e02adc004df9e8cd8d11826d0ae781d4e49",
+        "claude_transcript.jsonl": "c9330c128969bc28a3897abe05948755d011974a342f0b46f63c9c12fb4aec18"
+      }
+    },
+    {
+      "run": "D1-P07-e2b-raytrace_only-S01-61ecc0",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl",
+        "raytrace-export/evidence.db",
+        "raytrace-export/runtime.db"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "800c95ca2a52c4fcb03905e9e70269a48625303aa9be45c56d71e7f67a90ac2a",
+        "run_manifest.json": "7b04505d3d2e3fb0f099bb5e363a6ee458616e39b2dc8293fdb82f457f2c6d88",
+        "ref_process_summary.json": "c82bd9f5ca0b332b9f2f5afa82ad7fde93443c488166c27e65ab5263eab8223c",
+        "calibration_result.json": "af7669dbc35f41e2f0e9245443d9ce82632d53f68f7783aa59ad072c8c569b20",
+        "observer_journal.jsonl": "91724ed9a57f0d5e5f79343316a672caa192ab7cd3b3fa02e415b9f774f39814",
+        "ref_processes.jsonl": "718b4c96c4aa4e19d0469afd9bad528fd958c3f48b55a5cc32ba6ea2618f74b8",
+        "claude_transcript.jsonl": "9a98f8791f8819ad9836ff17cbeffa1d53f435f1d8563a417b22c9172ffbe875",
+        "raytrace-export/evidence.db": "358e1a0ec344fc43b786a8b9f3facb8032bbc356b02783f27657159d388769b9",
+        "raytrace-export/runtime.db": "ce9a690fb0b2fba9cca200cbf9969cb8044e9910ce86c99c630500641703f44c"
+      }
+    },
+    {
+      "run": "D1-P08-modal-raytrace_only-S01-71bce7",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl",
+        "raytrace-export/evidence.db",
+        "raytrace-export/runtime.db"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "3e0ac2249861fcc997163b4d3d991c4f7688d326b9afd3f93be040b0fe6d250d",
+        "run_manifest.json": "59cb1bc3b4ebd444247d3536d7c97dbfb8aa3d11ba7a418b57151d0e7d326d2f",
+        "ref_process_summary.json": "f931dd2f55cfc7f10852534e76492370cd00b67c3b28e71f783b76cc0ed921c3",
+        "calibration_result.json": "f8e892b6625a612651ee201d5621cc627ee0a261a56d636072cbd15a09ce93ef",
+        "observer_journal.jsonl": "f2514cf3e4dd25282507941fe1ba822deef93abcb6ab0e901a2203aa4fc1dcdd",
+        "ref_processes.jsonl": "981cbf97569f89ad09c934da9042ff15cfb6419e86efb98c977378d085def12f",
+        "claude_transcript.jsonl": "9b02e123033c7eff0c5641d7e1827452b58383c41a4dfdffb2ded58089eb9d09",
+        "raytrace-export/evidence.db": "7500f8e18c6b1874000752c540639e9d50056082aa4ee17076be723014499d57",
+        "raytrace-export/runtime.db": "93e71aa050cbe0c9d6e23c377d457128bdeb9bc6e9de16a8ea9ee2f83832a8e1"
+      }
+    },
+    {
+      "run": "D1-W01-e2b-langfuse_only-S03-077861",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "lab_out_inventory.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl",
+        "langfuse_export.json"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "2293ede4652b244a493066533d95d04845ddfd8cd8f55fee0678c0a028c1cab1",
+        "run_manifest.json": "d3db7539472460d41bda07c587ae8d3e60a288e33b452de12907759399aa5c82",
+        "lab_out_inventory.json": "0791a837adee09a739860d3a16b2f42b2261d87ee9b0e150ffa78c2b84494850",
+        "ref_process_summary.json": "51fa430bba14d59ad172401b5655d63be57ff8ef2a740190b398237b2ab36304",
+        "calibration_result.json": "3a15559738e008471f6a18ade238febfd32f67453f8e10a3a221b612c2d83795",
+        "observer_journal.jsonl": "d2710cda66e63ec38f1d42699c2e6666b42a05c7f6fc4641a03e0802b50e0990",
+        "ref_processes.jsonl": "baca31b936c02078056788da77ed30e3a9e9bf3c9c15b584090b5aa5228c8ccc",
+        "claude_transcript.jsonl": "52889406f615281eebc79d28320ea028b1e159f8f7f7930266d920808f1be9ad",
+        "langfuse_export.json": "feca6b57408de05f2e43bb0eac3d1d9ddb86d47bfdd7477ae4780d5ef4f842bf"
+      }
+    },
+    {
+      "run": "D1-W02-modal-langfuse_only-S03-698ed2",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "lab_out_inventory.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl",
+        "langfuse_export.json"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "c89b721a7f0638217a6b45fd6cb474d4bd1a90dc37fb3e96aa7066324072fedc",
+        "run_manifest.json": "68b8e8d8b905965587025c4a2aec509fec07830b46961fd132dc3a050a5dbfe5",
+        "lab_out_inventory.json": "9ad8c560e0e2041a4125ba811eabc7bf7b0357b6dda5320e5cfa0994cd153157",
+        "ref_process_summary.json": "462c2cdfc5169c951f45a70afccf298dad3f6b5df5fb612c4490c302d85dbaeb",
+        "calibration_result.json": "59badd52b4fa3a288c1f3b844fb667b5fdbc273bfdd07052903b16ed4a9bbb0e",
+        "observer_journal.jsonl": "3b829f24e659fe35e5db74b3da1898e1213b1d600b734c28587a9ff0f46d4ff5",
+        "ref_processes.jsonl": "a1a7ef8e74159127747172b068951dea9f6444758f44ddfa93f5fd486980d44c",
+        "claude_transcript.jsonl": "e7585516f590bcc45387b4f64d447245b5832d89aaccf50a836647f42e3fc34b",
+        "langfuse_export.json": "0e6183994b4707cd785c923695de85246dab2fcc5a2c37b82bec84d295ebc82b"
+      }
+    },
+    {
+      "run": "D1-W03-modal-raytrace_only-S03-385e0b",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "lab_out_inventory.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl",
+        "raytrace-export/evidence.db",
+        "raytrace-export/runtime.db"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "a1fdac71144ce155f1ecc70bcd0946a5513c8c6bf860b3e581bf3cb34fb0b954",
+        "run_manifest.json": "11d47fb4d9dda5df2fbe2f97f1d1e20b5761e2152f0fc486d0b519c7ae369eea",
+        "lab_out_inventory.json": "28ac295a74c2d35fc49428e151785d1866f9334600e12731812361279fed9fef",
+        "ref_process_summary.json": "3023aa3e0e96abb59f24f848987104377da6e09998d47bd4e02729a31d6610e5",
+        "calibration_result.json": "ae227cea019119b33e52acead2cd241f7ba96237b0a9748b72215ed17e51faf8",
+        "observer_journal.jsonl": "f5666a365762625aefeb8683ad0fce97f6d8f30bdc97b549fe6b1b56b3b06bdd",
+        "ref_processes.jsonl": "c55b6526a72a3b0cfc2b1459b6fe7e09eebd38565414f2ef2a21bb82f6b746f1",
+        "claude_transcript.jsonl": "35168b99406b932fbca7d09c5ea90b644ae64c4c9ad8054d30fd52581b952412",
+        "raytrace-export/evidence.db": "8c7d08697fc9bff80313f09fd65065e899fe60af6ec9c081a1a00f03a69aafa1",
+        "raytrace-export/runtime.db": "f061a0271f0ca26d0800aaf644a6322f8c41bc90af917f25836f171aa2943803"
+      }
+    },
+    {
+      "run": "D1-W04-e2b-raytrace_only-S03-a2cb29",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "lab_out_inventory.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl",
+        "raytrace-export/evidence.db",
+        "raytrace-export/runtime.db"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "3ea12ea4d808da09262a8e57418b3450958667cf5fc8e28c7cc9ecf25e057092",
+        "run_manifest.json": "d2975650e0edc3680c0161fd983516332143967f12f30cedb0fef7320cc7a6f2",
+        "lab_out_inventory.json": "4fa73ab43f1a5f5d7b115c14d20f75ab010d492257dd9efae3cdef8dc6a9829f",
+        "ref_process_summary.json": "b011056af180c069e85f742f76d9c5991c201e998aa85875f9cf3d6bc094722e",
+        "calibration_result.json": "03f28ed9b4418aab70d0415b67ea0ea6aad9d2f2b6fed38edeeb96e5ebcf57aa",
+        "observer_journal.jsonl": "9353e3979739d0181e963d07b6fd44e58a6b0dea60471a3f2449fa88e6bd34a6",
+        "ref_processes.jsonl": "1591424f6740a29988a9044e6939b6baa9669fd0e9111e3c2e5acfb69f80fc84",
+        "claude_transcript.jsonl": "0fda4082862170dbc344de481ad1e696b023baaef78425fad4f9f3a626c9ee9d",
+        "raytrace-export/evidence.db": "1de15eedd16ea60251f3be1dd95a379a00a067634424a0178d905ce00e6d96ce",
+        "raytrace-export/runtime.db": "ac5f114d36d9ba6bdf75d4bcc9417af99c6e7cbf62cc03d923503f004143e9e9"
+      }
+    },
+    {
+      "run": "D1-W05-e2b-braintrust_only-S03-aabfed",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "lab_out_inventory.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl",
+        "braintrust_export.json"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "344aaf3e1ff7f29c5426d6deab40c9f317d9f9eff304d365aff4c74d18ff2197",
+        "run_manifest.json": "cecf6afef3ff3872932f367ffd99c5c6678b28c3921208c26edb3df82c68a6bc",
+        "lab_out_inventory.json": "c77c5b11f553d2622bda340db6e9f1c7f8d5cb83e5ed6ed678844565f390c5c7",
+        "ref_process_summary.json": "11a2101953e983c89915c4ae77d884f81d3c7c2715ba22ec12a07be9f09c18e9",
+        "calibration_result.json": "6d4a8ff2df24a548500d728723daba5f3dfe7bff5989489f89bb8915ce24ef67",
+        "observer_journal.jsonl": "44119887fe94e75d569dc9926b5506fab32902626ce52ae2364c5b12c07dab3e",
+        "ref_processes.jsonl": "b479dcd44995105139965ee1e3cd2b5ae20502f4e80bdd87d58aea18be2eeda1",
+        "claude_transcript.jsonl": "0ea14913dc41b2aad968c49ca7c1c04c0eb260145f532e8ba3a98c47c09367bb",
+        "braintrust_export.json": "73d884f42c052ad0220e4e7bafbf38d70cf57f0634801a85bbc9a750ee61381d"
+      }
+    },
+    {
+      "run": "D1-W06-modal-braintrust_only-S03-862412",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "lab_out_inventory.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl",
+        "braintrust_export.json"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "bfb0b534207f131246e3f8321b226b4ae3fd67c83241c69fdab78463ae1b43a0",
+        "run_manifest.json": "daf0d97fa072e0a981b6755f65042efed877ec12628f175f5373f8d082081318",
+        "lab_out_inventory.json": "2d04d66abbde46bd10ae069813ce67e40b949c41842d3a1d9fa7ac093c15c0fa",
+        "ref_process_summary.json": "c024f03e3359483ba396429fd436b845ddb444b944c7da9779166db320bfbafe",
+        "calibration_result.json": "4a857265328269694ec3804f93d5cc26213c897ace6265a0bbebabb5128d13c4",
+        "observer_journal.jsonl": "09b119a0b361e6039712a3f0316fab5bf573042ce7f3d668b3e6e9813c3c109d",
+        "ref_processes.jsonl": "a403587354f9c87583972161ee183d69b66b2ef2131e6cce06efc22a10e5db3d",
+        "claude_transcript.jsonl": "69969d46e3d5d105f6d66ae8729ede08efaec4a920d9d900779d78454d22efd7",
+        "braintrust_export.json": "c711595a1a0cae82ddfab5b5344b69cf1ebdd2351da1c8912b71a9dad012cb28"
+      }
+    },
+    {
+      "run": "D1-W07-modal-none-S03-e7a5f9",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "lab_out_inventory.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "1171644c692d0de160682921571e1861c8c326802321203bea48d43f40078ee4",
+        "run_manifest.json": "b8c516e73c5026bf594c8a3d4d1e2977edc7e49fd56c8952dbf5116a428dd128",
+        "lab_out_inventory.json": "9c357493cb751e1b8e85299bb021b0ec556e85f7e4a1e2c853ac0fb7dc86ecc2",
+        "ref_process_summary.json": "92152ce068478de202f2991786c05874075869dedbcd5578e57e4d2a32c14660",
+        "calibration_result.json": "6ffd46760d38a3028b3ed00b2705b6f517955c9840a588d8635be5b1d4d0b0f0",
+        "observer_journal.jsonl": "07da4d7ac0622b8211ca325689f8f92aede63f030e95884deb185aab7cf96985",
+        "ref_processes.jsonl": "16f8b31a55e319e1cbb9f892ca353b6a5359e721620bb41a9faadbcfb600dc13",
+        "claude_transcript.jsonl": "56a5da7b7584c46551f2d4c1ee2554f382f4209ecd752185140b948fd0c61c56"
+      }
+    },
+    {
+      "run": "D1-W08-e2b-none-S03-a81be3",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "lab_out_inventory.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "00bd613f480a5ae3a611d2ee996b1d2a1952053ccad2b176150d84091d8177b0",
+        "run_manifest.json": "efd6053651ac833e8a0aafcf62637a98ccdd9be6473db6e35dcde9727bb84f2f",
+        "lab_out_inventory.json": "4d0f4ab62324d5a5e4abc6f1aeb5d63740baf1ca85eecb17ed7dcf242e270ae1",
+        "ref_process_summary.json": "35e0047989df0b7f4bd2a1b736bed0791e211ac60f8fa2fdb11eb10c5aa582ec",
+        "calibration_result.json": "22d062f96e19a27a2f3b15ddefe4bd7cbd21e0b09293c335c7add6a89b279369",
+        "observer_journal.jsonl": "554a989de3850179ca97b9e95c08c11e854a923635b53fd40216532f34517e6c",
+        "ref_processes.jsonl": "e9b66149e3db69f5af7dd5d5872822dd87c3dd2b7f9ff1770f0a39880832e4bc",
+        "claude_transcript.jsonl": "9476ed5a8f2c8d1b23a1a2857f152fcb28230bfb7d34b063178dae70d4752c78"
+      }
+    },
+    {
+      "run": "D1-X01-e2b-langfuse_only-S03_1-669f5c",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "lab_out_inventory.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl",
+        "langfuse_export.json"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "a279e0d79c51737e5f872394a5de8fa0d5ab13f7f2651813a185f29095a71e63",
+        "run_manifest.json": "61cea5e31626918a38d72366f6f515a7bcd5722105a3cee92af34fe965550828",
+        "lab_out_inventory.json": "15889f324106bbfc7e9c53dfabcfceab974bfb75b836e64707a05c474e4e9f9d",
+        "ref_process_summary.json": "f69fabb410cc3359cb4fed7e83268f39ea4664fb6652969a2707a6220feb2b21",
+        "calibration_result.json": "c3c8537bc91a511d05bc0dbe6f7ae17bdc7b37f54e085cf9ca2c3d0901e02e12",
+        "observer_journal.jsonl": "2d31ecc8a58813ed790fccd1f9e095dade4bafa9dd5a002f439f78ac4ae58b7e",
+        "ref_processes.jsonl": "7f4cf27414c3c0fcae95373a500bf0b863b32468571823ae03e03eeec2422c56",
+        "claude_transcript.jsonl": "398e1c54193f97bbe5f781c0b07ce3ec03713615366a1b9dd04253db2ac1c6c0",
+        "langfuse_export.json": "f104b60cf21e8e06a966b9abcad5e626f214c9e9d96eccf37a88b2f54eac730e"
+      }
+    },
+    {
+      "run": "D1-X02-modal-langfuse_only-S03_1-646b20",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "lab_out_inventory.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl",
+        "langfuse_export.json"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "b02012c0dc6ae63b27e94b42d6c81b9b22e399e42bd7128e3ab125cc27497287",
+        "run_manifest.json": "f6ad24d3ce8d236883bc407a3f98d84900b28ac2e8c896d7d30178239f500c71",
+        "lab_out_inventory.json": "84b08627fb67e24ccd12f85322d027f72530be7962024aca9e1fcd37b830d40d",
+        "ref_process_summary.json": "3dc00df57566ef920bc7779833447e3ceab951c1e72e4f9733cc370e0ed95448",
+        "calibration_result.json": "49f390e5803b9fac3b8cefcb42b7b0a5dca4f04fa77ba70024a0296623758bcc",
+        "observer_journal.jsonl": "b860b96d93d14a5bf2df89046fe68b2b6b3a8b3240e4a0b2f4516e584c821182",
+        "ref_processes.jsonl": "b961a23eb569445aecd45c55cce87faf88b257a9dbc6881c490a3774b8985f2c",
+        "claude_transcript.jsonl": "30391770949a8e377e65c2861bf533deda60bf3ff8467c730cdeadb97d391479",
+        "langfuse_export.json": "b4966dd283718e2d45a9d16150f072404420082eceb4722ccedbf8dda5afa337"
+      }
+    },
+    {
+      "run": "D1-X03-modal-raytrace_only-S03_1-56b557",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "lab_out_inventory.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl",
+        "raytrace-export/evidence.db",
+        "raytrace-export/runtime.db"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "b60188f0326a1f7cab9a41eeeb1f654dd03f930dc07cacd28ec1251ad82e1514",
+        "run_manifest.json": "d017be19f445c3bf9b1adfdf59f90c1a4d86debc3a4008d642975d8bae8dfde1",
+        "lab_out_inventory.json": "577edd1b9935d70f81ffd7d35d43a7020ca2feec0aeebb2a50ae37b5e383ced1",
+        "ref_process_summary.json": "042f0f3a2f0b63096433cd110b80dca0b1f42b9c56840da0126f151142781b42",
+        "calibration_result.json": "05e317793e99e50bd06896ccaae647edb5a9fbe3ff1fd0e2efbb04e162d404e2",
+        "observer_journal.jsonl": "5d90e37a097a2be7bcaf8e7e63b7102f95e7cfdaf3b5b1f66b956e8d68576a63",
+        "ref_processes.jsonl": "8ef7fdbe31289205a5e7dc15765b022a978051e422f9c40d810bc5fa6fae0b0d",
+        "claude_transcript.jsonl": "32f29b146f35c3f15b80332302abdd97bdf00dd51cba89d6bb15d834423fff7d",
+        "raytrace-export/evidence.db": "cfc189656b469057f2185cfb782d71f1ea8c517400fded9c70952ffdc7adbbb4",
+        "raytrace-export/runtime.db": "aefc2d140e9cd24038b8124f988e96acca109e92021b54fc467ad2638f07eabe"
+      }
+    },
+    {
+      "run": "D1-X04-e2b-raytrace_only-S03_1-94899e",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "lab_out_inventory.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl",
+        "raytrace-export/evidence.db",
+        "raytrace-export/runtime.db"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "12c24f00b7d93324f2364453e5c9dcfdbfbbf416f34e2844a17a1cc612ffb8ad",
+        "run_manifest.json": "1dc3ce0f0702e6baab74f33a4409285186118a484ad11b285f9b061fd24f3c01",
+        "lab_out_inventory.json": "7ae2856429d5f4d818c31e513b183e50eca8e77d8a6f6e339c55bef5e022a738",
+        "ref_process_summary.json": "8d60c6efd38d97fd3464115595421b01ac886502212e24b98272c77c74c60558",
+        "calibration_result.json": "040a758b18a7d17dcd04a516db6b44056e0d8c76ae89a1304259004e8d144cba",
+        "observer_journal.jsonl": "93f07201c79e00713880526aaad8ba72d490c4343fe826f68f59a30cc1862dc7",
+        "ref_processes.jsonl": "5af29e193419a9c260be3e8c65fb16e793ce2d4407d102b8df251f10b5451b4c",
+        "claude_transcript.jsonl": "92432208f8aac29abcb48ce822b682514830aa996fbc119fb3852660d9422849",
+        "raytrace-export/evidence.db": "a5d7e1a95216055344039f3964b3b743c44a670974a3b3c111ec2da503e033e9",
+        "raytrace-export/runtime.db": "62a5223554241093c9b38d8d61bf0f4b70b1bf3a2423229820da2643115a4b21"
+      }
+    },
+    {
+      "run": "D1-X05-e2b-braintrust_only-S03_1-5c01da",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "lab_out_inventory.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl",
+        "braintrust_export.json"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "b1c2ba9a1fb39392af820c5c334d94900e272775eab879e1055fcb70a855fdae",
+        "run_manifest.json": "2bbd8902edc177c39d55049ce01ac7d93c4d643787c1f583cae482e472b3a771",
+        "lab_out_inventory.json": "2e9649a95ebe9e339c9a8d0e4708535bbdf567791c75c594290aa0475aae71b4",
+        "ref_process_summary.json": "5d1efd1f469267351a8ae88576d156f24f1c1c8cac86b32bb50377140dc60316",
+        "calibration_result.json": "b9c5bb728d3199c4dcc3867ce97b66dd02282fdcfa3f86bbddfd3dc97c8f28dd",
+        "observer_journal.jsonl": "0269ad7b8fecffa86247e6c33ff9d801851dd5fdcffccfb7d326e2356175f886",
+        "ref_processes.jsonl": "95c257db3ab019f06a26167027711f882bc3105477b89426cf27597ea3aa429b",
+        "claude_transcript.jsonl": "495e0bff42e8309e103a0e9bb75fb50c9d604703ad73c2152a91ea7b350cbdee",
+        "braintrust_export.json": "85c1080440232bc40ab7a8292d2cbc53ed7cf388cd9f17ad35c0b15ab135c4b2"
+      }
+    },
+    {
+      "run": "D1-X06-modal-braintrust_only-S03_1-cdc8bf",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "lab_out_inventory.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl",
+        "braintrust_export.json"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "9527a67bc5c67f8a52cd0d23c569c7df1bc6b95159f516267501ef2653364882",
+        "run_manifest.json": "5aac788c2c26f32051b2e66be9a1a9d223ac590ab9effd6c7602a0fa5021105b",
+        "lab_out_inventory.json": "a258c4592d7fde94ccc330c824bf1f6bdc6cbbe72baf2471fd2678180f2201e6",
+        "ref_process_summary.json": "9cfdd6834d7e0d30fafbdcd1bb6f7e7465a2a9747135eec09217e12bb6bf6832",
+        "calibration_result.json": "70dfa422474851a3ab69b4f73fe39999dcd18439aa0fb55e25381a726b2d8763",
+        "observer_journal.jsonl": "aca59168c9f926ab91280cae7ef378ac664f9bb2aeca7f456ea88347a8975463",
+        "ref_processes.jsonl": "dfb6f9dd19c9d5ff45a661f112f350a06a60aea4fc2d81017b86d46b51988227",
+        "claude_transcript.jsonl": "e7fb69fad0b6cc40ea554176ed1855082ed05f5e25037185c440c610b2a28c39",
+        "braintrust_export.json": "f1771f5be51c40ebf34ed8b8ab55a44b94c929b6f6828f4cc6f690699799ca9a"
+      }
+    },
+    {
+      "run": "D1-X07-modal-none-S03_1-c529b1",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "lab_out_inventory.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "68ec46b05ce68104c3a8f7475f5308c5e2969a1c11402084df1e1214575ae262",
+        "run_manifest.json": "6ad4c5a5a6e9140e8deb36b79c11589c084092d76239b37acda1e209148658d1",
+        "lab_out_inventory.json": "b0676b0f7e2c6de0a2279b8dcac0eb8fab08b2dad633f7305ffff7826a9d7d0f",
+        "ref_process_summary.json": "af45f29fc217d2590228370137dfacf08cf5115d495ca47147857381f3c6e7e2",
+        "calibration_result.json": "a16c86594c37c3c038cd2129375cf1e3a518dac48bf8f2844bf0b5ce0711d103",
+        "observer_journal.jsonl": "823efafe56650eb847425affac0456103315c10e0d1310d61ed2da6b68c1ed2c",
+        "ref_processes.jsonl": "9a348d8c96703476b3f305d4ab8590e5edb13e490db05b0a6916a9f747fcec0f",
+        "claude_transcript.jsonl": "6ca60e0c5eb33dc21e099198d21e826d8d2fe523ba90106466eab66978eff912"
+      }
+    },
+    {
+      "run": "D1-X08-e2b-none-S03_1-7dd78c",
+      "files": [
+        "attempt_verdict.json",
+        "run_manifest.json",
+        "lab_out_inventory.json",
+        "ref_process_summary.json",
+        "calibration_result.json",
+        "observer_journal.jsonl",
+        "ref_processes.jsonl",
+        "claude_transcript.jsonl"
+      ],
+      "source_sha256": {
+        "attempt_verdict.json": "fd053878d434f17e4ad6f588d0a05226cdf0f74dfa1a961144b531e32b85cd13",
+        "run_manifest.json": "7d4156eb6cf6175b37085d16c9db6f12db95acdf90a3652ca9315ccc351e1e86",
+        "lab_out_inventory.json": "17599c5ab0f95884c9d4915adaff7f855e688ed9cf7d6c2e2c1138907ee4d7ab",
+        "ref_process_summary.json": "96da1c70a289ae387bf0d7d014c5ea3d1a30a20cf7821e7bece93aa7fb375107",
+        "calibration_result.json": "22a6e5d964354ebe0a412c4c94b6a80b2c762f8d9b9b222b01cff5d42402da9b",
+        "observer_journal.jsonl": "f2adbe70f2afcd9fadd7abe5ec091a3c88e0a7ae87908e76373384d0f73ea4c7",
+        "ref_processes.jsonl": "12a45ecab0793cfa2db1c52bea0986165f11f45e4c6c51547af6b567648897f4",
+        "claude_transcript.jsonl": "f956fcdca919786ca2c08f932ae41a789004c200a2118db3316e5c60770c21ef"
+      }
+    }
+  ]
+}

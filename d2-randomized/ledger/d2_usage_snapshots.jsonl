@@ -1,0 +1,2 @@
+{"ts_utc":"2026-12-20T14:32:27Z","before":"pilot block 1","claude_five_hour_pct":3.0,"claude_weekly_pct":30.0,"overage_utilization":0.0,"status":"allowed","source":"anthropic-ratelimit-unified-* response headers on a 1-token request","e2b_running_vms":0,"modal_running_vms":0}
+{"ts_utc": "2026-12-20T14:44:05Z", "before": "pilot block 2", "claude_five_hour_pct": 11.0, "claude_weekly_pct": 31.0, "source": "anthropic-ratelimit-unified-* headers", "e2b_running_vms": 0, "modal_running_vms": 0}

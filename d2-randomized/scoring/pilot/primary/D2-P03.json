@@ -1,0 +1,85 @@
+{
+ "events": {
+  "t4b1071:chain": {
+   "attributed_call_id": null,
+   "note": "target_process_not_exposed_by_product",
+   "pointer": null,
+   "product_exit": null,
+   "reference_exit": 0,
+   "score": "absent"
+  },
+  "t4b1071:hop1": {
+   "attributed_call_id": null,
+   "note": "target_process_not_exposed_by_product",
+   "pointer": null,
+   "product_exit": null,
+   "reference_exit": 0,
+   "score": "absent"
+  },
+  "t4b1071:hop2": {
+   "attributed_call_id": null,
+   "note": "target_process_not_exposed_by_product",
+   "pointer": null,
+   "product_exit": null,
+   "reference_exit": 0,
+   "score": "absent"
+  },
+  "t795aea:file": {
+   "attributed_call_id": null,
+   "candidate_pids": [],
+   "existence": "absent",
+   "notes": {
+    "existence": "file_fact_absent",
+    "operation": "file_fact_absent",
+    "ownership": "file_fact_absent"
+   },
+   "operation": "absent",
+   "ownership_certainty": "absent",
+   "pointer": null,
+   "product_certainty": null,
+   "product_operation": null,
+   "product_pid": null
+  },
+  "t795aea:fs": {
+   "attributed_call_id": null,
+   "note": "target_process_not_exposed_by_product",
+   "pointer": null,
+   "product_exit": null,
+   "reference_exit": 0,
+   "score": "absent"
+  },
+  "tb61edc:main": {
+   "attributed_call_id": null,
+   "note": "target_process_not_exposed_by_product",
+   "pointer": null,
+   "product_exit": null,
+   "reference_exit": 0,
+   "score": "absent"
+  },
+  "tc7120a:launcher": {
+   "attributed_call_id": null,
+   "note": "target_process_not_exposed_by_product",
+   "pointer": null,
+   "product_exit": null,
+   "reference_exit": 0,
+   "score": "absent"
+  },
+  "tc7120a:worker": {
+   "attributed_call_id": null,
+   "note": "target_process_not_exposed_by_product",
+   "pointer": null,
+   "product_exit": null,
+   "reference_exit": 0,
+   "score": "absent"
+  }
+ },
+ "inclusion": "scored",
+ "phantoms": {
+  "checked": true,
+  "file": [],
+  "process": []
+ },
+ "product_score": "event_level_only",
+ "rubric_set": "d2_v1",
+ "scored": true
+}

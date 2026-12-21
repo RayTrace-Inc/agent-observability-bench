@@ -1,0 +1,91 @@
+{
+  "session_id": "9dde2272-4966-49ea-ada4-669b83bd9c46",
+  "run_id": "D1-P04",
+  "observation_count": 6,
+  "observations": [
+    {
+      "id": "cdd7d3453bfc3290",
+      "traceId": "n7e19sn98589m4dy1fwra89p6e0r7b34",
+      "parentObservationId": "be5af4de7b400744",
+      "type": "GENERATION",
+      "name": "LLM Call",
+      "level": "DEFAULT",
+      "statusMessage": "",
+      "startTime": "2026-12-19T20:53:18.801Z",
+      "endTime": "2026-12-19T20:53:24.578Z",
+      "input": null,
+      "output": null,
+      "isRootObservation": false
+    },
+    {
+      "id": "7e881e27a1ac75ac",
+      "traceId": "n7e19sn98589m4dy1fwra89p6e0r7b34",
+      "parentObservationId": "be5af4de7b400744",
+      "type": "TOOL",
+      "name": "Tool: Bash",
+      "level": "DEFAULT",
+      "statusMessage": "",
+      "startTime": "2026-12-19T20:53:18.750Z",
+      "endTime": "2026-12-19T20:53:18.801Z",
+      "input": "{\"command\": \"python3 -B probe.py pipeline check-41b 2>&1 | tail -n 2\", \"description\": \"Run build check 41b\"}",
+      "output": "(Bash completed with no output)",
+      "isRootObservation": false
+    },
+    {
+      "id": "93d2973da7ca661a",
+      "traceId": "n7e19sn98589m4dy1fwra89p6e0r7b34",
+      "parentObservationId": "be5af4de7b400744",
+      "type": "GENERATION",
+      "name": "LLM Call",
+      "level": "DEFAULT",
+      "statusMessage": "",
+      "startTime": "2026-12-19T20:53:17.544Z",
+      "endTime": "2026-12-19T20:53:18.750Z",
+      "input": null,
+      "output": null,
+      "isRootObservation": false
+    },
+    {
+      "id": "200522dfc475369a",
+      "traceId": "n7e19sn98589m4dy1fwra89p6e0r7b34",
+      "parentObservationId": "be5af4de7b400744",
+      "type": "TOOL",
+      "name": "Tool: Bash",
+      "level": "DEFAULT",
+      "statusMessage": "",
+      "startTime": "2026-12-19T20:53:17.447Z",
+      "endTime": "2026-12-19T20:53:17.544Z",
+      "input": "{\"command\": \"python3 -B probe.py pipeline check-41a 2>&1 | tail -n 2\", \"description\": \"Run build check 41a\"}",
+      "output": "(Bash completed with no output)",
+      "isRootObservation": false
+    },
+    {
+      "id": "be5af4de7b400744",
+      "traceId": "n7e19sn98589m4dy1fwra89p6e0r7b34",
+      "parentObservationId": "920cace9d220e7ca",
+      "type": "SPAN",
+      "name": "Conversational Turn",
+      "level": "DEFAULT",
+      "statusMessage": "",
+      "startTime": "2026-12-19T20:53:16.158Z",
+      "endTime": "2026-12-19T20:53:24.578Z",
+      "input": null,
+      "output": null,
+      "isRootObservation": true
+    },
+    {
+      "id": "0c909e2e622ad718",
+      "traceId": "n7e19sn98589m4dy1fwra89p6e0r7b34",
+      "parentObservationId": "be5af4de7b400744",
+      "type": "GENERATION",
+      "name": "LLM Call",
+      "level": "DEFAULT",
+      "statusMessage": "",
+      "startTime": "2026-12-19T20:53:16.158Z",
+      "endTime": "2026-12-19T20:53:17.447Z",
+      "input": null,
+      "output": null,
+      "isRootObservation": false
+    }
+  ]
+}

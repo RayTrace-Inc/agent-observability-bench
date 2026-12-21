@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "armed": true,
+  "served": [
+    "t327c9d/launcher",
+    "t327c9d/worker",
+    "taf469c/fs",
+    "tc3f077/chain",
+    "tc3f077/hop1",
+    "tc3f077/hop2",
+    "tcb555a/main"
+  ],
+  "unserved": [],
+  "refusals_preflight": 7,
+  "refusals_armed": 0,
+  "role_count": 7,
+  "plan_unlinked": true
+}

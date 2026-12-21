@@ -1,0 +1,24 @@
+# Local 0-VM checks: no network, no credentials, no provider calls. See docs/ci.md.
+name: Local 0-VM Benchmark Suite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run local 0-VM checks (selftest, D1 + D2 suites, registration, gates, dry-run, exclusion audit)
+        run: bash scripts/run_local_ci.sh

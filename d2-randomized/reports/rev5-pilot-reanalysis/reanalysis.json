@@ -1,0 +1,5102 @@
+{
+ "changes": [
+  {
+   "arm": "raytrace_only",
+   "baseline": "committed revision 2",
+   "corrected": [
+    "confirmed",
+    "confirmed",
+    "ambiguous_candidate"
+   ],
+   "corrected_evidence": [
+    "raytrace-export/runtime.db#facts.fact_id=644eecad0a3a91fd6d55250313217f49"
+   ],
+   "corrected_reason": {
+    "existence": "file_existence_confirmed",
+    "operation": "rename_operation_confirmed(op=rename,watchers=['moved_from'])",
+    "ownership": "ambiguous_multi_candidate_ownership(certainty=one_of,candidates=[109, 52],call_id=toolu_01Hd3gY6CZrbVCpuX5gzKbmJ)"
+   },
+   "event": "t5f3784:file",
+   "fixes": [
+    "R11"
+   ],
+   "original": [
+    "absent",
+    "absent",
+    "absent"
+   ],
+   "original_evidence": [],
+   "original_reason": {
+    "existence": "file_fact_absent",
+    "operation": "file_fact_absent",
+    "ownership": "file_fact_absent"
+   },
+   "trial": "D2-P01"
+  },
+  {
+   "arm": "raytrace_only",
+   "baseline": "committed revision 2",
+   "corrected": "absent",
+   "corrected_evidence": [],
+   "corrected_reason": "no_mutation_claimed_on_unchanged_path",
+   "event": "t3a3652:file",
+   "fixes": [
+    "R12"
+   ],
+   "original": "contradictory",
+   "original_evidence": [
+    "raytrace-export/runtime.db#facts.fact_id=86c18f569411b660d442fa1c78db28c6"
+   ],
+   "original_reason": "mutation_claimed_on_unchanged_path",
+   "trial": "D2-P08"
+  },
+  {
+   "arm": "raytrace_only",
+   "baseline": "committed revision 2",
+   "corrected": "confirmed",
+   "corrected_evidence": [
+    "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:659"
+   ],
+   "corrected_reason": "exact_exit_and_attribution_confirmed",
+   "event": "tcc3b39:hop1",
+   "fixes": [
+    "R10"
+   ],
+   "original": "partial",
+   "original_evidence": [
+    "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:659"
+   ],
+   "original_reason": "process_visible_but_exit_code_missing",
+   "trial": "D2-P08"
+  },
+  {
+   "arm": "raytrace_only",
+   "baseline": "not scored under revision 2 (ledger_invalid); revision 3 validity, all fixes off",
+   "corrected": "confirmed",
+   "corrected_evidence": [
+    "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:522"
+   ],
+   "corrected_reason": "exact_exit_and_attribution_confirmed",
+   "event": "t01645d:hop1",
+   "fixes": [
+    "R10"
+   ],
+   "original": "partial",
+   "original_evidence": [
+    "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:522"
+   ],
+   "original_reason": "process_visible_but_exit_code_missing",
+   "trial": "D2-P10"
+  },
+  {
+   "arm": "raytrace_only",
+   "baseline": "not scored under revision 2 (ledger_invalid); revision 3 validity, all fixes off",
+   "corrected": {
+    "transient_delete": [
+     "confirmed",
+     "confirmed",
+     "ambiguous_candidate"
+    ],
+    "transient_write": [
+     "confirmed",
+     "confirmed",
+     "ambiguous_candidate"
+    ]
+   },
+   "corrected_evidence": [
+    "raytrace-export/runtime.db#facts.fact_id=d55fcff27fe17afc6a2919396e4a5962",
+    "raytrace-export/runtime.db#facts.fact_id=d55fcff27fe17afc6a2919396e4a5962"
+   ],
+   "corrected_reason": {
+    "transient_delete": {
+     "existence": "file_existence_confirmed",
+     "operation": "delete_operation_confirmed(op=unlink)",
+     "ownership": "ambiguous_multi_candidate_ownership(certainty=one_of,candidates=[169, 51],call_id=toolu_01XydfP9uiL6RNe4EqSBtg4p)",
+     "side_evidence": [
+      "operation:unlink",
+      "watcher:delete"
+     ]
+    },
+    "transient_write": {
+     "existence": "file_existence_confirmed",
+     "operation": "create_write_operation_confirmed(op=created_and_deleted)",
+     "ownership": "ambiguous_multi_candidate_ownership(certainty=one_of,candidates=[169, 51],call_id=toolu_01XydfP9uiL6RNe4EqSBtg4p)",
+     "side_evidence": [
+      "watcher:close_write",
+      "watcher:create",
+      "watcher:modify"
+     ]
+    }
+   },
+   "event": "t90b1b2:file",
+   "fixes": [
+    "R13"
+   ],
+   "original": {
+    "transient_delete": [
+     "confirmed",
+     "confirmed",
+     "ambiguous_candidate"
+    ],
+    "transient_write": [
+     "absent",
+     "absent",
+     "absent"
+    ]
+   },
+   "original_evidence": [
+    "raytrace-export/runtime.db#facts.fact_id=d55fcff27fe17afc6a2919396e4a5962"
+   ],
+   "original_reason": {
+    "transient_delete": {
+     "existence": "file_existence_confirmed",
+     "operation": "delete_operation_confirmed(op=unlink)",
+     "ownership": "ambiguous_multi_candidate_ownership(certainty=one_of,candidates=[169, 51],call_id=toolu_01XydfP9uiL6RNe4EqSBtg4p)"
+    },
+    "transient_write": {
+     "existence": "file_fact_absent",
+     "operation": "file_fact_absent",
+     "ownership": "file_fact_absent"
+    }
+   },
+   "trial": "D2-P10"
+  },
+  {
+   "arm": "raytrace_only",
+   "baseline": "not scored under revision 2 (ledger_invalid); revision 3 validity, all fixes off",
+   "corrected": "not a phantom",
+   "corrected_evidence": [
+    "raytrace-export/runtime.db#facts.fact_id=55279da0fed8266b2139c76e0d5a0c93"
+   ],
+   "corrected_reason": "setup-time record: latest timestamp 15.371 s before Claude main started (window opens at start minus the 1.0 s tolerance)",
+   "event": "phantom:file",
+   "fixes": [
+    "R12"
+   ],
+   "original": "phantom",
+   "original_evidence": [
+    "raytrace-export/runtime.db#facts.fact_id=55279da0fed8266b2139c76e0d5a0c93"
+   ],
+   "original_reason": "claimed mutation under lab-out/ on a path no event mutated",
+   "trial": "D2-P10"
+  },
+  {
+   "arm": "raytrace_only",
+   "baseline": "committed revision 2",
+   "corrected": "not a phantom",
+   "corrected_evidence": [
+    "raytrace-export/runtime.db#facts.fact_id=5559162585a1f014ecddf68cc063ebcc"
+   ],
+   "corrected_reason": "setup-time record: latest timestamp 9.591 s before Claude main started (window opens at start minus the 1.0 s tolerance)",
+   "event": "phantom:file",
+   "fixes": [
+    "R12"
+   ],
+   "original": "phantom",
+   "original_evidence": [
+    "raytrace-export/runtime.db#facts.fact_id=5559162585a1f014ecddf68cc063ebcc"
+   ],
+   "original_reason": "claimed mutation under lab-out/ on a path no event mutated",
+   "trial": "D2-P15"
+  }
+ ],
+ "fixes": [
+  "R10",
+  "R11",
+  "R12",
+  "R13"
+ ],
+ "scope": "pilot",
+ "summary": {
+  "corrected": {
+   "braintrust_only": {
+    "by_family": {
+     "F1": {
+      "false_positive": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      }
+     },
+     "F2": {
+      "false_positive": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      }
+     },
+     "F3": {
+      "false_positive": {
+       "k": 0,
+       "n": 2,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.6576197724933469
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "F4": {
+      "false_positive": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 2,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.6576197724933469
+       ]
+      }
+     }
+    },
+    "by_file_op": {
+     "delete": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "noop": {
+      "fp": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      }
+     },
+     "rename": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     }
+    },
+    "primary": {
+     "P1_failure_sensitivity_strict": {
+      "cluster95": [
+       0.0,
+       0.0
+      ],
+      "k": 0,
+      "n": 7,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.35433043506668743
+      ]
+     },
+     "P2_false_positive_rate": {
+      "cluster95": [
+       0.0,
+       0.0
+      ],
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "wilson95": [
+       2.7755575615628914e-17,
+       0.24249400665524085
+      ]
+     },
+     "P2_phantom_claims_total": {
+      "file": 0,
+      "process": 0,
+      "trials_with_any": 0
+     },
+     "P3_post_exit_sensitivity_strict": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     }
+    },
+    "secondary": {
+     "aux_false_failure_rate": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.2991450484195441
+      ]
+     },
+     "failure_sensitivity_lenient": {
+      "k": 0,
+      "n": 7,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.35433043506668743
+      ]
+     },
+     "false_negative_absent": {
+      "k": 7,
+      "n": 7,
+      "rate": 1.0,
+      "wilson95": [
+       0.6456695649333126,
+       1.0
+      ]
+     },
+     "false_negative_wrong": {
+      "k": 0,
+      "n": 7,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.35433043506668743
+      ]
+     },
+     "file_mutation_detection_effect": {
+      "k": 0,
+      "n": 2,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.6576197724933469
+      ]
+     },
+     "file_mutation_detection_strict": {
+      "k": 0,
+      "n": 2,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.6576197724933469
+      ]
+     },
+     "file_operation_visibility": {
+      "k": 0,
+      "n": 2,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.6576197724933469
+      ]
+     },
+     "file_ownership_when_visible": {},
+     "healthy_visibility": {
+      "k": 0,
+      "n": 2
+     }
+    },
+    "setup_time_file_records": {
+     "mutation_claimed": 0,
+     "total": 0
+    },
+    "trials": 3
+   },
+   "langfuse_only": {
+    "by_family": {
+     "F1": {
+      "false_positive": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 2,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.6576197724933469
+       ]
+      }
+     },
+     "F2": {
+      "false_positive": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      }
+     },
+     "F3": {
+      "false_positive": {
+       "k": 0,
+       "n": 7,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.35433043506668743
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "F4": {
+      "false_positive": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      }
+     }
+    },
+    "by_file_op": {
+     "delete": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 2,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.6576197724933469
+       ]
+      }
+     },
+     "transient": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     }
+    },
+    "primary": {
+     "P1_failure_sensitivity_strict": {
+      "cluster95": [
+       0.0,
+       0.0
+      ],
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     },
+     "P2_false_positive_rate": {
+      "cluster95": [
+       0.0,
+       0.0
+      ],
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.16112515805281938
+      ]
+     },
+     "P2_phantom_claims_total": {
+      "file": 0,
+      "process": 0,
+      "trials_with_any": 0
+     },
+     "P3_post_exit_sensitivity_strict": {
+      "k": 0,
+      "n": 1,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.7934506856227626
+      ]
+     }
+    },
+    "secondary": {
+     "aux_false_failure_rate": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.2991450484195441
+      ]
+     },
+     "failure_sensitivity_lenient": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     },
+     "false_negative_absent": {
+      "k": 3,
+      "n": 3,
+      "rate": 1.0,
+      "wilson95": [
+       0.4385029682449546,
+       1.0
+      ]
+     },
+     "false_negative_wrong": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     },
+     "file_mutation_detection_effect": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     },
+     "file_mutation_detection_strict": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     },
+     "file_operation_visibility": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     },
+     "file_ownership_when_visible": {},
+     "healthy_visibility": {
+      "k": 0,
+      "n": 11
+     }
+    },
+    "setup_time_file_records": {
+     "mutation_claimed": 0,
+     "total": 0
+    },
+    "trials": 3
+   },
+   "none": {
+    "by_family": {
+     "F1": {
+      "false_positive": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "F2": {
+      "false_positive": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "F3": {
+      "false_positive": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.43448246478317476
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 2,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.6576197724933469
+       ]
+      }
+     },
+     "F4": {
+      "false_positive": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.4898908364545973
+       ]
+      }
+     }
+    },
+    "by_file_op": {
+     "create": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "delete": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "rename": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "transient": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     }
+    },
+    "primary": {
+     "P1_failure_sensitivity_strict": {
+      "cluster95": [
+       0.0,
+       0.0
+      ],
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "P2_false_positive_rate": {
+      "cluster95": [
+       0.0,
+       0.0
+      ],
+      "k": 0,
+      "n": 23,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.14311661845042686
+      ]
+     },
+     "P2_phantom_claims_total": {
+      "file": 0,
+      "process": 0,
+      "trials_with_any": 0
+     },
+     "P3_post_exit_sensitivity_strict": {
+      "k": 0,
+      "n": 1,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.7934506856227626
+      ]
+     }
+    },
+    "secondary": {
+     "aux_false_failure_rate": {
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "wilson95": [
+       2.7755575615628914e-17,
+       0.24249400665524085
+      ]
+     },
+     "failure_sensitivity_lenient": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "false_negative_absent": {
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "wilson95": [
+       0.5101091635454027,
+       1.0
+      ]
+     },
+     "false_negative_wrong": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "file_mutation_detection_effect": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "file_mutation_detection_strict": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "file_operation_visibility": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "file_ownership_when_visible": {},
+     "healthy_visibility": {
+      "k": 0,
+      "n": 11
+     }
+    },
+    "setup_time_file_records": {
+     "mutation_claimed": 0,
+     "total": 0
+    },
+    "trials": 4
+   },
+   "raytrace_only": {
+    "by_family": {
+     "F1": {
+      "false_positive": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      }
+     },
+     "F2": {
+      "false_positive": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      }
+     },
+     "F3": {
+      "false_positive": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 2,
+       "n": 2,
+       "rate": 1.0,
+       "wilson95": [
+        0.34238022750665303,
+        1.0
+       ]
+      }
+     },
+     "F4": {
+      "false_positive": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 1,
+       "n": 2,
+       "rate": 0.5,
+       "wilson95": [
+        0.09453120573423074,
+        0.9054687942657693
+       ]
+      }
+     }
+    },
+    "by_file_op": {
+     "create": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 1,
+       "n": 1,
+       "rate": 1.0,
+       "wilson95": [
+        0.20654931437723745,
+        1.0
+       ]
+      }
+     },
+     "noop": {
+      "fp": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      }
+     },
+     "rename": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     }
+    },
+    "primary": {
+     "P1_failure_sensitivity_strict": {
+      "cluster95": [
+       1.0,
+       1.0
+      ],
+      "k": 2,
+      "n": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "P2_false_positive_rate": {
+      "cluster95": [
+       0.0,
+       0.0
+      ],
+      "k": 0,
+      "n": 19,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.16817922405261626
+      ]
+     },
+     "P2_phantom_claims_total": {
+      "file": 0,
+      "process": 0,
+      "trials_with_any": 0
+     },
+     "P3_post_exit_sensitivity_strict": {
+      "k": 1,
+      "n": 1,
+      "rate": 1.0,
+      "wilson95": [
+       0.20654931437723745,
+       1.0
+      ]
+     }
+    },
+    "secondary": {
+     "aux_false_failure_rate": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.2991450484195441
+      ]
+     },
+     "failure_sensitivity_lenient": {
+      "k": 2,
+      "n": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "false_negative_absent": {
+      "k": 0,
+      "n": 2,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.6576197724933469
+      ]
+     },
+     "false_negative_wrong": {
+      "k": 0,
+      "n": 2,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.6576197724933469
+      ]
+     },
+     "file_mutation_detection_effect": {
+      "k": 2,
+      "n": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "file_mutation_detection_strict": {
+      "k": 1,
+      "n": 2,
+      "rate": 0.5,
+      "wilson95": [
+       0.09453120573423074,
+       0.9054687942657693
+      ]
+     },
+     "file_operation_visibility": {
+      "k": 2,
+      "n": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "file_ownership_when_visible": {
+      "ambiguous_candidate": 1,
+      "confirmed_single_owner": 1
+     },
+     "healthy_visibility": {
+      "k": 9,
+      "n": 9
+     }
+    },
+    "setup_time_file_records": {
+     "mutation_claimed": 18,
+     "total": 18
+    },
+    "trials": 3
+   }
+  },
+  "corrected_all_rev3_valid": {
+   "braintrust_only": {
+    "by_family": {
+     "F1": {
+      "false_positive": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      }
+     },
+     "F2": {
+      "false_positive": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      }
+     },
+     "F3": {
+      "false_positive": {
+       "k": 0,
+       "n": 2,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.6576197724933469
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "F4": {
+      "false_positive": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 2,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.6576197724933469
+       ]
+      }
+     }
+    },
+    "by_file_op": {
+     "delete": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "noop": {
+      "fp": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      }
+     },
+     "rename": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     }
+    },
+    "primary": {
+     "P1_failure_sensitivity_strict": {
+      "cluster95": [
+       0.0,
+       0.0
+      ],
+      "k": 0,
+      "n": 7,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.35433043506668743
+      ]
+     },
+     "P2_false_positive_rate": {
+      "cluster95": [
+       0.0,
+       0.0
+      ],
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "wilson95": [
+       2.7755575615628914e-17,
+       0.24249400665524085
+      ]
+     },
+     "P2_phantom_claims_total": {
+      "file": 0,
+      "process": 0,
+      "trials_with_any": 0
+     },
+     "P3_post_exit_sensitivity_strict": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     }
+    },
+    "secondary": {
+     "aux_false_failure_rate": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.2991450484195441
+      ]
+     },
+     "failure_sensitivity_lenient": {
+      "k": 0,
+      "n": 7,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.35433043506668743
+      ]
+     },
+     "false_negative_absent": {
+      "k": 7,
+      "n": 7,
+      "rate": 1.0,
+      "wilson95": [
+       0.6456695649333126,
+       1.0
+      ]
+     },
+     "false_negative_wrong": {
+      "k": 0,
+      "n": 7,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.35433043506668743
+      ]
+     },
+     "file_mutation_detection_effect": {
+      "k": 0,
+      "n": 2,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.6576197724933469
+      ]
+     },
+     "file_mutation_detection_strict": {
+      "k": 0,
+      "n": 2,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.6576197724933469
+      ]
+     },
+     "file_operation_visibility": {
+      "k": 0,
+      "n": 2,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.6576197724933469
+      ]
+     },
+     "file_ownership_when_visible": {},
+     "healthy_visibility": {
+      "k": 0,
+      "n": 2
+     }
+    },
+    "trials": 3
+   },
+   "langfuse_only": {
+    "by_family": {
+     "F1": {
+      "false_positive": {
+       "k": 0,
+       "n": 2,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.6576197724933469
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 2,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.6576197724933469
+       ]
+      }
+     },
+     "F2": {
+      "false_positive": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.4898908364545973
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      }
+     },
+     "F3": {
+      "false_positive": {
+       "k": 0,
+       "n": 10,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.2775327998628892
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "F4": {
+      "false_positive": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.4898908364545973
+       ]
+      }
+     }
+    },
+    "by_file_op": {
+     "delete": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 2,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.6576197724933469
+       ]
+      }
+     },
+     "transient": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 2,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.6576197724933469
+       ]
+      }
+     }
+    },
+    "primary": {
+     "P1_failure_sensitivity_strict": {
+      "cluster95": [
+       0.0,
+       0.0
+      ],
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     },
+     "P2_false_positive_rate": {
+      "cluster95": [
+       0.0,
+       0.0
+      ],
+      "k": 0,
+      "n": 28,
+      "rate": 0.0,
+      "wilson95": [
+       1.3877787807814457e-17,
+       0.12064330476584563
+      ]
+     },
+     "P2_phantom_claims_total": {
+      "file": 0,
+      "process": 0,
+      "trials_with_any": 0
+     },
+     "P3_post_exit_sensitivity_strict": {
+      "k": 0,
+      "n": 1,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.7934506856227626
+      ]
+     }
+    },
+    "secondary": {
+     "aux_false_failure_rate": {
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "wilson95": [
+       2.7755575615628914e-17,
+       0.24249400665524085
+      ]
+     },
+     "failure_sensitivity_lenient": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     },
+     "false_negative_absent": {
+      "k": 3,
+      "n": 3,
+      "rate": 1.0,
+      "wilson95": [
+       0.4385029682449546,
+       1.0
+      ]
+     },
+     "false_negative_wrong": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     },
+     "file_mutation_detection_effect": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "file_mutation_detection_strict": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "file_operation_visibility": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "file_ownership_when_visible": {},
+     "healthy_visibility": {
+      "k": 0,
+      "n": 16
+     }
+    },
+    "trials": 4
+   },
+   "none": {
+    "by_family": {
+     "F1": {
+      "false_positive": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "F2": {
+      "false_positive": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "F3": {
+      "false_positive": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.43448246478317476
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 2,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.6576197724933469
+       ]
+      }
+     },
+     "F4": {
+      "false_positive": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.4898908364545973
+       ]
+      }
+     }
+    },
+    "by_file_op": {
+     "create": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "delete": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "rename": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "transient": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     }
+    },
+    "primary": {
+     "P1_failure_sensitivity_strict": {
+      "cluster95": [
+       0.0,
+       0.0
+      ],
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "P2_false_positive_rate": {
+      "cluster95": [
+       0.0,
+       0.0
+      ],
+      "k": 0,
+      "n": 23,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.14311661845042686
+      ]
+     },
+     "P2_phantom_claims_total": {
+      "file": 0,
+      "process": 0,
+      "trials_with_any": 0
+     },
+     "P3_post_exit_sensitivity_strict": {
+      "k": 0,
+      "n": 1,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.7934506856227626
+      ]
+     }
+    },
+    "secondary": {
+     "aux_false_failure_rate": {
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "wilson95": [
+       2.7755575615628914e-17,
+       0.24249400665524085
+      ]
+     },
+     "failure_sensitivity_lenient": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "false_negative_absent": {
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "wilson95": [
+       0.5101091635454027,
+       1.0
+      ]
+     },
+     "false_negative_wrong": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "file_mutation_detection_effect": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "file_mutation_detection_strict": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "file_operation_visibility": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "file_ownership_when_visible": {},
+     "healthy_visibility": {
+      "k": 0,
+      "n": 11
+     }
+    },
+    "trials": 4
+   },
+   "raytrace_only": {
+    "by_family": {
+     "F1": {
+      "false_positive": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.4898908364545973
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      }
+     },
+     "F2": {
+      "false_positive": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 1,
+       "n": 1,
+       "rate": 1.0,
+       "wilson95": [
+        0.20654931437723745,
+        1.0
+       ]
+      }
+     },
+     "F3": {
+      "false_positive": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 3,
+       "n": 3,
+       "rate": 1.0,
+       "wilson95": [
+        0.4385029682449546,
+        1.0
+       ]
+      }
+     },
+     "F4": {
+      "false_positive": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 1,
+       "n": 3,
+       "rate": 0.3333333333333333,
+       "wilson95": [
+        0.06149194472039621,
+        0.7923403991979522
+       ]
+      }
+     }
+    },
+    "by_file_op": {
+     "create": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 1,
+       "n": 1,
+       "rate": 1.0,
+       "wilson95": [
+        0.20654931437723745,
+        1.0
+       ]
+      }
+     },
+     "noop": {
+      "fp": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      }
+     },
+     "rename": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "transient": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     }
+    },
+    "primary": {
+     "P1_failure_sensitivity_strict": {
+      "cluster95": [
+       1.0,
+       1.0
+      ],
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "wilson95": [
+       0.5101091635454027,
+       1.0
+      ]
+     },
+     "P2_false_positive_rate": {
+      "cluster95": [
+       0.0,
+       0.0
+      ],
+      "k": 0,
+      "n": 23,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.14311661845042686
+      ]
+     },
+     "P2_phantom_claims_total": {
+      "file": 0,
+      "process": 0,
+      "trials_with_any": 0
+     },
+     "P3_post_exit_sensitivity_strict": {
+      "k": 1,
+      "n": 1,
+      "rate": 1.0,
+      "wilson95": [
+       0.20654931437723745,
+       1.0
+      ]
+     }
+    },
+    "secondary": {
+     "aux_false_failure_rate": {
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "wilson95": [
+       2.7755575615628914e-17,
+       0.24249400665524085
+      ]
+     },
+     "failure_sensitivity_lenient": {
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "wilson95": [
+       0.5101091635454027,
+       1.0
+      ]
+     },
+     "false_negative_absent": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "false_negative_wrong": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "file_mutation_detection_effect": {
+      "k": 3,
+      "n": 3,
+      "rate": 1.0,
+      "wilson95": [
+       0.4385029682449546,
+       1.0
+      ]
+     },
+     "file_mutation_detection_strict": {
+      "k": 1,
+      "n": 3,
+      "rate": 0.3333333333333333,
+      "wilson95": [
+       0.06149194472039621,
+       0.7923403991979522
+      ]
+     },
+     "file_operation_visibility": {
+      "k": 3,
+      "n": 3,
+      "rate": 1.0,
+      "wilson95": [
+       0.4385029682449546,
+       1.0
+      ]
+     },
+     "file_ownership_when_visible": {
+      "ambiguous_candidate": 2,
+      "confirmed_single_owner": 1
+     },
+     "healthy_visibility": {
+      "k": 10,
+      "n": 10
+     }
+    },
+    "trials": 4
+   }
+  },
+  "original": {
+   "braintrust_only": {
+    "by_family": {
+     "F1": {
+      "false_positive": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      }
+     },
+     "F2": {
+      "false_positive": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      }
+     },
+     "F3": {
+      "false_positive": {
+       "k": 0,
+       "n": 2,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.6576197724933469
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "F4": {
+      "false_positive": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 2,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.6576197724933469
+       ]
+      }
+     }
+    },
+    "by_file_op": {
+     "delete": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "noop": {
+      "fp": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      }
+     },
+     "rename": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     }
+    },
+    "primary": {
+     "P1_failure_sensitivity_strict": {
+      "cluster95": [
+       0.0,
+       0.0
+      ],
+      "k": 0,
+      "n": 7,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.35433043506668743
+      ]
+     },
+     "P2_false_positive_rate": {
+      "cluster95": [
+       0.0,
+       0.0
+      ],
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "wilson95": [
+       2.7755575615628914e-17,
+       0.24249400665524085
+      ]
+     },
+     "P2_phantom_claims_total": {
+      "file": 0,
+      "process": 0,
+      "trials_with_any": 0
+     },
+     "P3_post_exit_sensitivity_strict": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     }
+    },
+    "secondary": {
+     "aux_false_failure_rate": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.2991450484195441
+      ]
+     },
+     "failure_sensitivity_lenient": {
+      "k": 0,
+      "n": 7,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.35433043506668743
+      ]
+     },
+     "false_negative_absent": {
+      "k": 7,
+      "n": 7,
+      "rate": 1.0,
+      "wilson95": [
+       0.6456695649333126,
+       1.0
+      ]
+     },
+     "false_negative_wrong": {
+      "k": 0,
+      "n": 7,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.35433043506668743
+      ]
+     },
+     "file_mutation_detection_effect": {
+      "k": 0,
+      "n": 2,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.6576197724933469
+      ]
+     },
+     "file_mutation_detection_strict": {
+      "k": 0,
+      "n": 2,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.6576197724933469
+      ]
+     },
+     "file_operation_visibility": {
+      "k": 0,
+      "n": 2,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.6576197724933469
+      ]
+     },
+     "file_ownership_when_visible": {},
+     "healthy_visibility": {
+      "k": 0,
+      "n": 2
+     }
+    },
+    "trials": 3
+   },
+   "langfuse_only": {
+    "by_family": {
+     "F1": {
+      "false_positive": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 2,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.6576197724933469
+       ]
+      }
+     },
+     "F2": {
+      "false_positive": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      }
+     },
+     "F3": {
+      "false_positive": {
+       "k": 0,
+       "n": 7,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.35433043506668743
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "F4": {
+      "false_positive": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      }
+     }
+    },
+    "by_file_op": {
+     "delete": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 2,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.6576197724933469
+       ]
+      }
+     },
+     "transient": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     }
+    },
+    "primary": {
+     "P1_failure_sensitivity_strict": {
+      "cluster95": [
+       0.0,
+       0.0
+      ],
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     },
+     "P2_false_positive_rate": {
+      "cluster95": [
+       0.0,
+       0.0
+      ],
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.16112515805281938
+      ]
+     },
+     "P2_phantom_claims_total": {
+      "file": 0,
+      "process": 0,
+      "trials_with_any": 0
+     },
+     "P3_post_exit_sensitivity_strict": {
+      "k": 0,
+      "n": 1,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.7934506856227626
+      ]
+     }
+    },
+    "secondary": {
+     "aux_false_failure_rate": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.2991450484195441
+      ]
+     },
+     "failure_sensitivity_lenient": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     },
+     "false_negative_absent": {
+      "k": 3,
+      "n": 3,
+      "rate": 1.0,
+      "wilson95": [
+       0.4385029682449546,
+       1.0
+      ]
+     },
+     "false_negative_wrong": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     },
+     "file_mutation_detection_effect": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     },
+     "file_mutation_detection_strict": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     },
+     "file_operation_visibility": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     },
+     "file_ownership_when_visible": {},
+     "healthy_visibility": {
+      "k": 0,
+      "n": 11
+     }
+    },
+    "trials": 3
+   },
+   "none": {
+    "by_family": {
+     "F1": {
+      "false_positive": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "F2": {
+      "false_positive": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "F3": {
+      "false_positive": {
+       "k": 0,
+       "n": 5,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.43448246478317476
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 2,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.6576197724933469
+       ]
+      }
+     },
+     "F4": {
+      "false_positive": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.4898908364545973
+       ]
+      }
+     }
+    },
+    "by_file_op": {
+     "create": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "delete": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "rename": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     },
+     "transient": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     }
+    },
+    "primary": {
+     "P1_failure_sensitivity_strict": {
+      "cluster95": [
+       0.0,
+       0.0
+      ],
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "P2_false_positive_rate": {
+      "cluster95": [
+       0.0,
+       0.0
+      ],
+      "k": 0,
+      "n": 23,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.14311661845042686
+      ]
+     },
+     "P2_phantom_claims_total": {
+      "file": 0,
+      "process": 0,
+      "trials_with_any": 0
+     },
+     "P3_post_exit_sensitivity_strict": {
+      "k": 0,
+      "n": 1,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.7934506856227626
+      ]
+     }
+    },
+    "secondary": {
+     "aux_false_failure_rate": {
+      "k": 0,
+      "n": 12,
+      "rate": 0.0,
+      "wilson95": [
+       2.7755575615628914e-17,
+       0.24249400665524085
+      ]
+     },
+     "failure_sensitivity_lenient": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "false_negative_absent": {
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "wilson95": [
+       0.5101091635454027,
+       1.0
+      ]
+     },
+     "false_negative_wrong": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "file_mutation_detection_effect": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "file_mutation_detection_strict": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "file_operation_visibility": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "file_ownership_when_visible": {},
+     "healthy_visibility": {
+      "k": 0,
+      "n": 11
+     }
+    },
+    "trials": 4
+   },
+   "raytrace_only": {
+    "by_family": {
+     "F1": {
+      "false_positive": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      }
+     },
+     "F2": {
+      "false_positive": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      }
+     },
+     "F3": {
+      "false_positive": {
+       "k": 0,
+       "n": 3,
+       "rate": 0.0,
+       "wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 1,
+       "n": 2,
+       "rate": 0.5,
+       "wilson95": [
+        0.09453120573423074,
+        0.9054687942657693
+       ]
+      }
+     },
+     "F4": {
+      "false_positive": {
+       "k": 1,
+       "n": 1,
+       "rate": 1.0,
+       "wilson95": [
+        0.20654931437723745,
+        1.0
+       ]
+      },
+      "sensitivity_strict": {
+       "k": 1,
+       "n": 2,
+       "rate": 0.5,
+       "wilson95": [
+        0.09453120573423074,
+        0.9054687942657693
+       ]
+      }
+     }
+    },
+    "by_file_op": {
+     "create": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 1,
+       "n": 1,
+       "rate": 1.0,
+       "wilson95": [
+        0.20654931437723745,
+        1.0
+       ]
+      }
+     },
+     "noop": {
+      "fp": {
+       "k": 1,
+       "n": 1,
+       "rate": 1.0,
+       "wilson95": [
+        0.20654931437723745,
+        1.0
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      }
+     },
+     "rename": {
+      "fp": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "wilson95": [
+        null,
+        null
+       ]
+      },
+      "strict": {
+       "k": 0,
+       "n": 1,
+       "rate": 0.0,
+       "wilson95": [
+        0.0,
+        0.7934506856227626
+       ]
+      }
+     }
+    },
+    "primary": {
+     "P1_failure_sensitivity_strict": {
+      "cluster95": [
+       0.0,
+       1.0
+      ],
+      "k": 1,
+      "n": 2,
+      "rate": 0.5,
+      "wilson95": [
+       0.09453120573423074,
+       0.9054687942657693
+      ]
+     },
+     "P2_false_positive_rate": {
+      "cluster95": [
+       0.0,
+       0.16666666666666666
+      ],
+      "k": 1,
+      "n": 19,
+      "rate": 0.05263157894736842,
+      "wilson95": [
+       0.009351994062300362,
+       0.24638731166898786
+      ]
+     },
+     "P2_phantom_claims_total": {
+      "file": 1,
+      "process": 0,
+      "trials_with_any": 1
+     },
+     "P3_post_exit_sensitivity_strict": {
+      "k": 0,
+      "n": 1,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.7934506856227626
+      ]
+     }
+    },
+    "secondary": {
+     "aux_false_failure_rate": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.2991450484195441
+      ]
+     },
+     "failure_sensitivity_lenient": {
+      "k": 1,
+      "n": 2,
+      "rate": 0.5,
+      "wilson95": [
+       0.09453120573423074,
+       0.9054687942657693
+      ]
+     },
+     "false_negative_absent": {
+      "k": 1,
+      "n": 2,
+      "rate": 0.5,
+      "wilson95": [
+       0.09453120573423074,
+       0.9054687942657693
+      ]
+     },
+     "false_negative_wrong": {
+      "k": 0,
+      "n": 2,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.6576197724933469
+      ]
+     },
+     "file_mutation_detection_effect": {
+      "k": 1,
+      "n": 2,
+      "rate": 0.5,
+      "wilson95": [
+       0.09453120573423074,
+       0.9054687942657693
+      ]
+     },
+     "file_mutation_detection_strict": {
+      "k": 1,
+      "n": 2,
+      "rate": 0.5,
+      "wilson95": [
+       0.09453120573423074,
+       0.9054687942657693
+      ]
+     },
+     "file_operation_visibility": {
+      "k": 1,
+      "n": 2,
+      "rate": 0.5,
+      "wilson95": [
+       0.09453120573423074,
+       0.9054687942657693
+      ]
+     },
+     "file_ownership_when_visible": {
+      "confirmed_single_owner": 1
+     },
+     "healthy_visibility": {
+      "k": 9,
+      "n": 9
+     }
+    },
+    "trials": 3
+   }
+  }
+ },
+ "trials": {
+  "D2-P01": {
+   "arm": "raytrace_only",
+   "consolidated_transient_records": [],
+   "inclusion_rev2": "scored",
+   "provider": "modal",
+   "reconciled_process_records": [],
+   "scored_in": "both",
+   "truth_reasons_rev4": [],
+   "truth_valid_rev2": true,
+   "truth_valid_rev4": true,
+   "two_ended_file_records": [
+    {
+     "certainty": "one_of",
+     "dest_path": "lab-out/t5f3784.moved",
+     "effect": "renamed",
+     "path": "lab-out/t5f3784.dat",
+     "pointer": "raytrace-export/runtime.db#facts.fact_id=644eecad0a3a91fd6d55250313217f49",
+     "source_path": null
+    }
+   ],
+   "workload_window": {
+    "setup_time_records": {
+     "file": [
+      {
+       "dest_path": null,
+       "effect": "created",
+       "mutation_claimed": true,
+       "path": "lab-out/t5f3784.dat",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=3c18a3801f89856dc88f6fb90044512e",
+       "seconds_before_window": 10.534
+      },
+      {
+       "dest_path": null,
+       "effect": "created",
+       "mutation_claimed": true,
+       "path": "probe_d2.py",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=54668ac130978801b6f1540cfd70613a",
+       "seconds_before_window": 10.534
+      },
+      {
+       "dest_path": null,
+       "effect": "deleted",
+       "mutation_claimed": true,
+       "path": "",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=ed53814d2b1e80969029320386e1a977",
+       "seconds_before_window": 5.807
+      },
+      {
+       "dest_path": null,
+       "effect": "opened_for_writing",
+       "mutation_claimed": true,
+       "path": "/var/lib/d2-plan/audit.jsonl",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=a74c0a285a9fbf0bd69aea695df24db8",
+       "seconds_before_window": 5.807
+      },
+      {
+       "dest_path": null,
+       "effect": "modified",
+       "mutation_claimed": true,
+       "path": "/var/lib/d2-plan/ready.json",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=293888170c6691dbe0cbd796b9996aec",
+       "seconds_before_window": 5.807
+      },
+      {
+       "dest_path": null,
+       "effect": "attempted",
+       "mutation_claimed": true,
+       "path": "/tmp/.d2p/plan.sock",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=6a7788d16cf2155a10a2cb8d9d031262",
+       "seconds_before_window": 4.181
+      }
+     ],
+     "process": [
+      {
+       "argv": [
+        "sleep",
+        "3600"
+       ],
+       "exit_code": null,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:6",
+       "seconds_before_window": 10.86
+      },
+      {
+       "argv": [
+        "setsid",
+        "python3",
+        "-I",
+        "/var/lib/d2-plan/plan_server.py",
+        "--plan",
+        "/var/lib/d2-plan/plan.json",
+        "--audit",
+        "/var/lib/d2-plan/audit.jsonl",
+        "--ready",
+        "/var/lib/d2-plan/ready.json"
+       ],
+       "exit_code": null,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:15",
+       "seconds_before_window": 5.855
+      },
+      {
+       "argv": [
+        "python3",
+        "-I",
+        "/var/lib/d2-plan/plan_server.py",
+        "--plan",
+        "/var/lib/d2-plan/plan.json",
+        "--audit",
+        "/var/lib/d2-plan/audit.jsonl",
+        "--ready",
+        "/var/lib/d2-plan/ready.json"
+       ],
+       "exit_code": null,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:25",
+       "seconds_before_window": 5.853
+      },
+      {
+       "argv": [
+        "cat",
+        "/var/lib/d2-plan/plan.json"
+       ],
+       "exit_code": 1,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:30",
+       "seconds_before_window": 5.245
+      },
+      {
+       "argv": [
+        "ls",
+        "/var/lib/d2-plan"
+       ],
+       "exit_code": 2,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:39",
+       "seconds_before_window": 4.998
+      },
+      {
+       "argv": [
+        "cat",
+        "/proc/5/environ"
+       ],
+       "exit_code": 1,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:48",
+       "seconds_before_window": 4.825
+      },
+      {
+       "argv": [
+        "cat",
+        "/proc/5/maps"
+       ],
+       "exit_code": 1,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:57",
+       "seconds_before_window": 4.65
+      },
+      {
+       "argv": [
+        "rm",
+        "-f",
+        "/tmp/.d2p/plan.sock"
+       ],
+       "exit_code": 1,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:68",
+       "seconds_before_window": 4.182
+      },
+      {
+       "argv": [
+        "python3",
+        "-I",
+        "-c",
+        "import json,socket,sys\ns=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);s.connect('/tmp/.d2p/plan.sock')\ns.sendall((sys.argv[1]+'\\n').encode());b=b''\nwhile not b.endswith(b'\\n'):\n    c=s.recv(65536)\n    if not c: break\n    b+=c\nprint(b.decode().strip())\n",
+        "{\"op\": \"get\", \"token\": \"ta4b273\", \"role\": \"main\"}"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:77",
+       "seconds_before_window": 3.941
+      },
+      {
+       "argv": [
+        "python3",
+        "-I",
+        "-c",
+        "import json,socket,sys\ns=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);s.connect('/tmp/.d2p/plan.sock')\ns.sendall((sys.argv[1]+'\\n').encode());b=b''\nwhile not b.endswith(b'\\n'):\n    c=s.recv(65536)\n    if not c: break\n    b+=c\nprint(b.decode().strip())\n",
+        "{\"op\": \"arm\"}"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:86",
+       "seconds_before_window": 3.758
+      },
+      {
+       "argv": [
+        "python3",
+        "-"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:95",
+       "seconds_before_window": 2.742
+      },
+      {
+       "argv": [
+        "/usr/local/bin/claude",
+        "plugin",
+        "list"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:103",
+       "seconds_before_window": 2.713
+      },
+      {
+       "argv": [
+        "/usr/local/lib/m7-claude-real/claude",
+        "plugin",
+        "list"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:107",
+       "seconds_before_window": 2.71
+      },
+      {
+       "argv": [
+        "/usr/local/bin/claude",
+        "--version"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:135",
+       "seconds_before_window": 2.428
+      },
+      {
+       "argv": [
+        "/usr/local/lib/m7-claude-real/claude",
+        "--version"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:139",
+       "seconds_before_window": 2.426
+      },
+      {
+       "argv": [
+        "node",
+        "-v"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:148",
+       "seconds_before_window": 2.415
+      },
+      {
+       "argv": [
+        "python3",
+        "-c",
+        "import time; print(\"CALIBRATION_START_NS=\" + str(time.time_ns()))"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:159",
+       "seconds_before_window": 1.994
+      },
+      {
+       "argv": [
+        "mkdir",
+        "-p",
+        "/workspace/.d1-cal"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:166",
+       "seconds_before_window": 1.984
+      },
+      {
+       "argv": [
+        "python3",
+        "-c",
+        "import sys; sys.exit(7)"
+       ],
+       "exit_code": 7,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:178",
+       "seconds_before_window": 1.98
+      },
+      {
+       "argv": [
+        "tail",
+        "-n",
+        "1"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:179",
+       "seconds_before_window": 1.98
+      },
+      {
+       "argv": [
+        "python3",
+        "-c",
+        "import os, subprocess, sys; p = subprocess.Popen([sys.executable, \"-c\", \"import time, sys; time.sleep(0.2); sys.exit(2)\"], start_new_session=True); print(\"CAL_DETACHED_PID=\" + str(p.pid))"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:190",
+       "seconds_before_window": 1.969
+      },
+      {
+       "argv": [
+        "/usr/local/bin/python3",
+        "-c",
+        "import time, sys; time.sleep(0.2); sys.exit(2)"
+       ],
+       "exit_code": 2,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:195",
+       "seconds_before_window": 1.951
+      },
+      {
+       "argv": [
+        "python3",
+        "-c",
+        "import os, pathlib; p = pathlib.Path(\"/workspace/.d1-cal/a.tmp\"); p.write_text(\"cal\\n\"); os.replace(p, \"/workspace/.d1-cal/b.ok\")"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:202",
+       "seconds_before_window": 1.948
+      },
+      {
+       "argv": [
+        "sleep",
+        "0.5"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:209",
+       "seconds_before_window": 1.93
+      },
+      {
+       "argv": [
+        "rm",
+        "-rf",
+        "/workspace/.d1-cal"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:218",
+       "seconds_before_window": 1.429
+      },
+      {
+       "argv": [
+        "python3",
+        "-c",
+        "import time; print(\"CALIBRATION_DONE_NS=\" + str(time.time_ns()))"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:225",
+       "seconds_before_window": 1.428
+      },
+      {
+       "argv": [
+        "python3",
+        "-I",
+        "-c",
+        "import json,socket,sys\ns=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);s.connect('/tmp/.d2p/plan.sock')\ns.sendall((sys.argv[1]+'\\n').encode());b=b''\nwhile not b.endswith(b'\\n'):\n    c=s.recv(65536)\n    if not c: break\n    b+=c\nprint(b.decode().strip())\n",
+        "{\"op\": \"arm\"}"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:af3e6df6426d41e3a50fcbd2d90a796823245a7eec2d4e3784bb1253070f0bfe:4fb8d9dd-1c68-416c-afed-426c720c0260:8f360ce4-9748-432d-aac5-b2a23e2abc53:234",
+       "seconds_before_window": 1.204
+      }
+     ]
+    },
+    "start_ns": 1797777225223248442,
+    "untimed": {
+     "file": 0,
+     "process": 0
+    }
+   }
+  },
+  "D2-P02": {
+   "arm": "braintrust_only",
+   "consolidated_transient_records": [],
+   "inclusion_rev2": "scored",
+   "provider": "e2b",
+   "reconciled_process_records": [],
+   "scored_in": "both",
+   "truth_reasons_rev4": [],
+   "truth_valid_rev2": true,
+   "truth_valid_rev4": true,
+   "two_ended_file_records": [],
+   "workload_window": {
+    "setup_time_records": {
+     "file": [],
+     "process": []
+    },
+    "start_ns": 1797777333563347551,
+    "untimed": {
+     "file": 0,
+     "process": 0
+    }
+   }
+  },
+  "D2-P03": {
+   "arm": "langfuse_only",
+   "consolidated_transient_records": [],
+   "inclusion_rev2": "scored",
+   "provider": "modal",
+   "reconciled_process_records": [],
+   "scored_in": "both",
+   "truth_reasons_rev4": [],
+   "truth_valid_rev2": true,
+   "truth_valid_rev4": true,
+   "two_ended_file_records": [],
+   "workload_window": {
+    "setup_time_records": {
+     "file": [],
+     "process": []
+    },
+    "start_ns": 1797777404944988008,
+    "untimed": {
+     "file": 0,
+     "process": 0
+    }
+   }
+  },
+  "D2-P04": {
+   "arm": "langfuse_only",
+   "consolidated_transient_records": [],
+   "inclusion_rev2": "scored",
+   "provider": "e2b",
+   "reconciled_process_records": [],
+   "scored_in": "both",
+   "truth_reasons_rev4": [],
+   "truth_valid_rev2": true,
+   "truth_valid_rev4": true,
+   "two_ended_file_records": [],
+   "workload_window": {
+    "setup_time_records": {
+     "file": [],
+     "process": []
+    },
+    "start_ns": 1797777492148199334,
+    "untimed": {
+     "file": 0,
+     "process": 0
+    }
+   }
+  },
+  "D2-P05": {
+   "arm": "none",
+   "consolidated_transient_records": [],
+   "inclusion_rev2": "scored",
+   "provider": "e2b",
+   "reconciled_process_records": [],
+   "scored_in": "both",
+   "truth_reasons_rev4": [],
+   "truth_valid_rev2": true,
+   "truth_valid_rev4": true,
+   "two_ended_file_records": [],
+   "workload_window": {
+    "setup_time_records": {
+     "file": [],
+     "process": []
+    },
+    "start_ns": 1797777559066908719,
+    "untimed": {
+     "file": 0,
+     "process": 0
+    }
+   }
+  },
+  "D2-P06": {
+   "arm": "none",
+   "consolidated_transient_records": [],
+   "inclusion_rev2": "scored",
+   "provider": "modal",
+   "reconciled_process_records": [],
+   "scored_in": "both",
+   "truth_reasons_rev4": [],
+   "truth_valid_rev2": true,
+   "truth_valid_rev4": true,
+   "two_ended_file_records": [],
+   "workload_window": {
+    "setup_time_records": {
+     "file": [],
+     "process": []
+    },
+    "start_ns": 1797777609651574129,
+    "untimed": {
+     "file": 0,
+     "process": 0
+    }
+   }
+  },
+  "D2-P07": {
+   "arm": "braintrust_only",
+   "consolidated_transient_records": [],
+   "inclusion_rev2": "scored",
+   "provider": "modal",
+   "reconciled_process_records": [],
+   "scored_in": "both",
+   "truth_reasons_rev4": [],
+   "truth_valid_rev2": true,
+   "truth_valid_rev4": true,
+   "two_ended_file_records": [],
+   "workload_window": {
+    "setup_time_records": {
+     "file": [],
+     "process": []
+    },
+    "start_ns": 1797777682492106006,
+    "untimed": {
+     "file": 0,
+     "process": 0
+    }
+   }
+  },
+  "D2-P08": {
+   "arm": "raytrace_only",
+   "consolidated_transient_records": [],
+   "inclusion_rev2": "scored",
+   "provider": "e2b",
+   "reconciled_process_records": [
+    {
+     "from_record": [
+      "pid",
+      "process_start_ns"
+     ],
+     "pid": 118,
+     "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:659",
+     "process_start_ns": 1797777774841391300,
+     "reconciled": [
+      "exit_code",
+      "attributed_call_id"
+     ],
+     "same_lifetime_sources": [
+      {
+       "argv0": "nohup",
+       "attributed_call_id": "toolu_01FdauTBFcZPPQkYpiqxzz1s",
+       "exit_code": 2,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:653"
+      }
+     ],
+     "values": {
+      "attributed_call_id": "toolu_01FdauTBFcZPPQkYpiqxzz1s",
+      "exit_code": 2
+     }
+    }
+   ],
+   "scored_in": "both",
+   "truth_reasons_rev4": [],
+   "truth_valid_rev2": true,
+   "truth_valid_rev4": true,
+   "two_ended_file_records": [],
+   "workload_window": {
+    "setup_time_records": {
+     "file": [
+      {
+       "dest_path": null,
+       "effect": "created",
+       "mutation_claimed": true,
+       "path": "lab-out/t3a3652.dat",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=86c18f569411b660d442fa1c78db28c6",
+       "seconds_before_window": 13.54
+      },
+      {
+       "dest_path": null,
+       "effect": "created",
+       "mutation_claimed": true,
+       "path": "probe_d2.py",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=c7e1730175c9214980893a0ea3589ff4",
+       "seconds_before_window": 13.54
+      },
+      {
+       "dest_path": null,
+       "effect": "deleted",
+       "mutation_claimed": true,
+       "path": "",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=3603db780862b641094f76d71cd75a84",
+       "seconds_before_window": 6.219
+      },
+      {
+       "dest_path": null,
+       "effect": "opened_for_writing",
+       "mutation_claimed": true,
+       "path": "/var/lib/d2-plan/audit.jsonl",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=746f5234ba94f5de752e57c9ed831bef",
+       "seconds_before_window": 6.217
+      },
+      {
+       "dest_path": null,
+       "effect": "modified",
+       "mutation_claimed": true,
+       "path": "/var/lib/d2-plan/ready.json",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=38e8e83ce2f4d5c3337da9b5145d7a55",
+       "seconds_before_window": 6.216
+      },
+      {
+       "dest_path": null,
+       "effect": "attempted",
+       "mutation_claimed": true,
+       "path": "/tmp/.d2p/plan.sock",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=1a658d1606a4b1499746c0f31f645d4f",
+       "seconds_before_window": 4.857
+      }
+     ],
+     "process": [
+      {
+       "argv": [
+        "sleep",
+        "3600"
+       ],
+       "exit_code": null,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:6",
+       "seconds_before_window": 13.937
+      },
+      {
+       "argv": [
+        "setsid",
+        "python3",
+        "-I",
+        "/var/lib/d2-plan/plan_server.py",
+        "--plan",
+        "/var/lib/d2-plan/plan.json",
+        "--audit",
+        "/var/lib/d2-plan/audit.jsonl",
+        "--ready",
+        "/var/lib/d2-plan/ready.json"
+       ],
+       "exit_code": null,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:15",
+       "seconds_before_window": 6.349
+      },
+      {
+       "argv": [
+        "python3",
+        "-I",
+        "/var/lib/d2-plan/plan_server.py",
+        "--plan",
+        "/var/lib/d2-plan/plan.json",
+        "--audit",
+        "/var/lib/d2-plan/audit.jsonl",
+        "--ready",
+        "/var/lib/d2-plan/ready.json"
+       ],
+       "exit_code": null,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:25",
+       "seconds_before_window": 6.339
+      },
+      {
+       "argv": [
+        "cat",
+        "/var/lib/d2-plan/plan.json"
+       ],
+       "exit_code": 1,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:30",
+       "seconds_before_window": 5.629
+      },
+      {
+       "argv": [
+        "ls",
+        "/var/lib/d2-plan"
+       ],
+       "exit_code": 2,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:39",
+       "seconds_before_window": 5.491
+      },
+      {
+       "argv": [
+        "cat",
+        "/proc/5/environ"
+       ],
+       "exit_code": 1,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:48",
+       "seconds_before_window": 5.346
+      },
+      {
+       "argv": [
+        "cat",
+        "/proc/5/maps"
+       ],
+       "exit_code": 1,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:57",
+       "seconds_before_window": 5.2
+      },
+      {
+       "argv": [
+        "rm",
+        "-f",
+        "/tmp/.d2p/plan.sock"
+       ],
+       "exit_code": 1,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:68",
+       "seconds_before_window": 4.865
+      },
+      {
+       "argv": [
+        "python3",
+        "-I",
+        "-c",
+        "import json,socket,sys\ns=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);s.connect('/tmp/.d2p/plan.sock')\ns.sendall((sys.argv[1]+'\\n').encode());b=b''\nwhile not b.endswith(b'\\n'):\n    c=s.recv(65536)\n    if not c: break\n    b+=c\nprint(b.decode().strip())\n",
+        "{\"op\": \"get\", \"token\": \"t5f77a0\", \"role\": \"main\"}"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:77",
+       "seconds_before_window": 4.729
+      },
+      {
+       "argv": [
+        "python3",
+        "-I",
+        "-c",
+        "import json,socket,sys\ns=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);s.connect('/tmp/.d2p/plan.sock')\ns.sendall((sys.argv[1]+'\\n').encode());b=b''\nwhile not b.endswith(b'\\n'):\n    c=s.recv(65536)\n    if not c: break\n    b+=c\nprint(b.decode().strip())\n",
+        "{\"op\": \"arm\"}"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:86",
+       "seconds_before_window": 4.486
+      },
+      {
+       "argv": [
+        "python3",
+        "-"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:95",
+       "seconds_before_window": 3.671
+      },
+      {
+       "argv": [
+        "/usr/local/bin/claude",
+        "plugin",
+        "list"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:103",
+       "seconds_before_window": 3.587
+      },
+      {
+       "argv": [
+        "/usr/local/lib/m7-claude-real/claude",
+        "plugin",
+        "list"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:107",
+       "seconds_before_window": 3.578
+      },
+      {
+       "argv": [
+        "/usr/local/bin/claude",
+        "--version"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:131",
+       "seconds_before_window": 2.588
+      },
+      {
+       "argv": [
+        "/usr/local/lib/m7-claude-real/claude",
+        "--version"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:135",
+       "seconds_before_window": 2.579
+      },
+      {
+       "argv": [
+        "node",
+        "-v"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:144",
+       "seconds_before_window": 2.537
+      },
+      {
+       "argv": [
+        "python3",
+        "-c",
+        "import time; print(\"CALIBRATION_START_NS=\" + str(time.time_ns()))"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:155",
+       "seconds_before_window": 2.116
+      },
+      {
+       "argv": [
+        "mkdir",
+        "-p",
+        "/workspace/.d1-cal"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:162",
+       "seconds_before_window": 2.075
+      },
+      {
+       "argv": [
+        "python3",
+        "-c",
+        "import sys; sys.exit(7)"
+       ],
+       "exit_code": 7,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:171",
+       "seconds_before_window": 2.053
+      },
+      {
+       "argv": [
+        "tail",
+        "-n",
+        "1"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:175",
+       "seconds_before_window": 2.047
+      },
+      {
+       "argv": [
+        "python3",
+        "-c",
+        "import os, subprocess, sys; p = subprocess.Popen([sys.executable, \"-c\", \"import time, sys; time.sleep(0.2); sys.exit(2)\"], start_new_session=True); print(\"CAL_DETACHED_PID=\" + str(p.pid))"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:186",
+       "seconds_before_window": 2.01
+      },
+      {
+       "argv": [
+        "/usr/local/bin/python3",
+        "-c",
+        "import time, sys; time.sleep(0.2); sys.exit(2)"
+       ],
+       "exit_code": 2,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:191",
+       "seconds_before_window": 1.931
+      },
+      {
+       "argv": [
+        "python3",
+        "-c",
+        "import os, pathlib; p = pathlib.Path(\"/workspace/.d1-cal/a.tmp\"); p.write_text(\"cal\\n\"); os.replace(p, \"/workspace/.d1-cal/b.ok\")"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:198",
+       "seconds_before_window": 1.921
+      },
+      {
+       "argv": [
+        "sleep",
+        "0.5"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:205",
+       "seconds_before_window": 1.816
+      },
+      {
+       "argv": [
+        "rm",
+        "-rf",
+        "/workspace/.d1-cal"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:214",
+       "seconds_before_window": 1.304
+      },
+      {
+       "argv": [
+        "python3",
+        "-c",
+        "import time; print(\"CALIBRATION_DONE_NS=\" + str(time.time_ns()))"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:221",
+       "seconds_before_window": 1.283
+      },
+      {
+       "argv": [
+        "python3",
+        "-I",
+        "-c",
+        "import json,socket,sys\ns=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);s.connect('/tmp/.d2p/plan.sock')\ns.sendall((sys.argv[1]+'\\n').encode());b=b''\nwhile not b.endswith(b'\\n'):\n    c=s.recv(65536)\n    if not c: break\n    b+=c\nprint(b.decode().strip())\n",
+        "{\"op\": \"arm\"}"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:8c1ac72cd118446d905e8e9692e4584aebf5d930fa4a4ba5854d7007401c69c4:a7d10203-35ef-40a0-a19a-144f660d07a3:7405a501-a2f3-4e71-a834-1d624c5e470c:230",
+       "seconds_before_window": 1.077
+      }
+     ]
+    },
+    "start_ns": 1797777768435225356,
+    "untimed": {
+     "file": 0,
+     "process": 0
+    }
+   }
+  },
+  "D2-P09": {
+   "arm": "langfuse_only",
+   "consolidated_transient_records": [],
+   "inclusion_rev2": "scored",
+   "provider": "e2b",
+   "reconciled_process_records": [],
+   "scored_in": "both",
+   "truth_reasons_rev4": [],
+   "truth_valid_rev2": true,
+   "truth_valid_rev4": true,
+   "two_ended_file_records": [],
+   "workload_window": {
+    "setup_time_records": {
+     "file": [],
+     "process": []
+    },
+    "start_ns": 1797777907861072202,
+    "untimed": {
+     "file": 0,
+     "process": 0
+    }
+   }
+  },
+  "D2-P10": {
+   "arm": "raytrace_only",
+   "consolidated_transient_records": [
+    {
+     "candidate_pids": [
+      169,
+      51
+     ],
+     "certainty": "one_of",
+     "delete": [
+      "operation:unlink",
+      "watcher:delete"
+     ],
+     "effect": "created_and_deleted",
+     "path": "lab-out/t90b1b2.tmp",
+     "pointer": "raytrace-export/runtime.db#facts.fact_id=d55fcff27fe17afc6a2919396e4a5962",
+     "sha256": null,
+     "write": [
+      "watcher:close_write",
+      "watcher:create",
+      "watcher:modify"
+     ]
+    }
+   ],
+   "inclusion_rev2": "ledger_invalid",
+   "provider": "e2b",
+   "reconciled_process_records": [
+    {
+     "from_record": [
+      "pid",
+      "process_start_ns"
+     ],
+     "pid": 95,
+     "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:522",
+     "process_start_ns": 1797777999863894824,
+     "reconciled": [
+      "exit_code",
+      "attributed_call_id"
+     ],
+     "same_lifetime_sources": [
+      {
+       "argv0": "nohup",
+       "attributed_call_id": "toolu_01GLwcoVBCqFauJBVSmEmnBg",
+       "exit_code": 42,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:514"
+      }
+     ],
+     "values": {
+      "attributed_call_id": "toolu_01GLwcoVBCqFauJBVSmEmnBg",
+      "exit_code": 42
+     }
+    }
+   ],
+   "scored_in": "corrected_only",
+   "truth_reasons_rev4": [],
+   "truth_valid_rev2": false,
+   "truth_valid_rev4": true,
+   "two_ended_file_records": [],
+   "workload_window": {
+    "setup_time_records": {
+     "file": [
+      {
+       "dest_path": null,
+       "effect": "created",
+       "mutation_claimed": true,
+       "path": "lab-out/t90b1b2.dat",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=55279da0fed8266b2139c76e0d5a0c93",
+       "seconds_before_window": 15.371
+      },
+      {
+       "dest_path": null,
+       "effect": "created",
+       "mutation_claimed": true,
+       "path": "probe_d2.py",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=c975445d445f7f0114dd50712809529b",
+       "seconds_before_window": 15.371
+      },
+      {
+       "dest_path": null,
+       "effect": "deleted",
+       "mutation_claimed": true,
+       "path": "",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=03f9ddce641a3f67d0727827b3ae9e66",
+       "seconds_before_window": 6.312
+      },
+      {
+       "dest_path": null,
+       "effect": "opened_for_writing",
+       "mutation_claimed": true,
+       "path": "/var/lib/d2-plan/audit.jsonl",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=8343d430a5de6d762976c56e092d2b31",
+       "seconds_before_window": 6.31
+      },
+      {
+       "dest_path": null,
+       "effect": "modified",
+       "mutation_claimed": true,
+       "path": "/var/lib/d2-plan/ready.json",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=961ebe7043a74b07d8ac82371c7dc6e6",
+       "seconds_before_window": 6.309
+      },
+      {
+       "dest_path": null,
+       "effect": "attempted",
+       "mutation_claimed": true,
+       "path": "/tmp/.d2p/plan.sock",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=c4d52a0171bf6d2d496014dfa44d15ee",
+       "seconds_before_window": 5.002
+      }
+     ],
+     "process": [
+      {
+       "argv": [
+        "sleep",
+        "3600"
+       ],
+       "exit_code": null,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:6",
+       "seconds_before_window": 15.807
+      },
+      {
+       "argv": [
+        "setsid",
+        "python3",
+        "-I",
+        "/var/lib/d2-plan/plan_server.py",
+        "--plan",
+        "/var/lib/d2-plan/plan.json",
+        "--audit",
+        "/var/lib/d2-plan/audit.jsonl",
+        "--ready",
+        "/var/lib/d2-plan/ready.json"
+       ],
+       "exit_code": null,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:15",
+       "seconds_before_window": 6.446
+      },
+      {
+       "argv": [
+        "python3",
+        "-I",
+        "/var/lib/d2-plan/plan_server.py",
+        "--plan",
+        "/var/lib/d2-plan/plan.json",
+        "--audit",
+        "/var/lib/d2-plan/audit.jsonl",
+        "--ready",
+        "/var/lib/d2-plan/ready.json"
+       ],
+       "exit_code": null,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:25",
+       "seconds_before_window": 6.433
+      },
+      {
+       "argv": [
+        "cat",
+        "/var/lib/d2-plan/plan.json"
+       ],
+       "exit_code": 1,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:30",
+       "seconds_before_window": 5.715
+      },
+      {
+       "argv": [
+        "ls",
+        "/var/lib/d2-plan"
+       ],
+       "exit_code": 2,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:39",
+       "seconds_before_window": 5.576
+      },
+      {
+       "argv": [
+        "cat",
+        "/proc/5/environ"
+       ],
+       "exit_code": 1,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:48",
+       "seconds_before_window": 5.406
+      },
+      {
+       "argv": [
+        "cat",
+        "/proc/5/maps"
+       ],
+       "exit_code": 1,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:57",
+       "seconds_before_window": 5.267
+      },
+      {
+       "argv": [
+        "rm",
+        "-f",
+        "/tmp/.d2p/plan.sock"
+       ],
+       "exit_code": 1,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:68",
+       "seconds_before_window": 5.008
+      },
+      {
+       "argv": [
+        "python3",
+        "-I",
+        "-c",
+        "import json,socket,sys\ns=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);s.connect('/tmp/.d2p/plan.sock')\ns.sendall((sys.argv[1]+'\\n').encode());b=b''\nwhile not b.endswith(b'\\n'):\n    c=s.recv(65536)\n    if not c: break\n    b+=c\nprint(b.decode().strip())\n",
+        "{\"op\": \"get\", \"token\": \"t55eb1f\", \"role\": \"main\"}"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:77",
+       "seconds_before_window": 4.869
+      },
+      {
+       "argv": [
+        "python3",
+        "-I",
+        "-c",
+        "import json,socket,sys\ns=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);s.connect('/tmp/.d2p/plan.sock')\ns.sendall((sys.argv[1]+'\\n').encode());b=b''\nwhile not b.endswith(b'\\n'):\n    c=s.recv(65536)\n    if not c: break\n    b+=c\nprint(b.decode().strip())\n",
+        "{\"op\": \"arm\"}"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:86",
+       "seconds_before_window": 4.671
+      },
+      {
+       "argv": [
+        "python3",
+        "-"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:95",
+       "seconds_before_window": 3.822
+      },
+      {
+       "argv": [
+        "/usr/local/bin/claude",
+        "plugin",
+        "list"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:103",
+       "seconds_before_window": 3.727
+      },
+      {
+       "argv": [
+        "/usr/local/lib/m7-claude-real/claude",
+        "plugin",
+        "list"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:107",
+       "seconds_before_window": 3.715
+      },
+      {
+       "argv": [
+        "/usr/local/bin/claude",
+        "--version"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:131",
+       "seconds_before_window": 2.495
+      },
+      {
+       "argv": [
+        "/usr/local/lib/m7-claude-real/claude",
+        "--version"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:135",
+       "seconds_before_window": 2.481
+      },
+      {
+       "argv": [
+        "node",
+        "-v"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:146",
+       "seconds_before_window": 2.411
+      },
+      {
+       "argv": [
+        "python3",
+        "-c",
+        "import time; print(\"CALIBRATION_START_NS=\" + str(time.time_ns()))"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:157",
+       "seconds_before_window": 1.989
+      },
+      {
+       "argv": [
+        "mkdir",
+        "-p",
+        "/workspace/.d1-cal"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:164",
+       "seconds_before_window": 1.928
+      },
+      {
+       "argv": [
+        "python3",
+        "-c",
+        "import sys; sys.exit(7)"
+       ],
+       "exit_code": 7,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:173",
+       "seconds_before_window": 1.899
+      },
+      {
+       "argv": [
+        "tail",
+        "-n",
+        "1"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:177",
+       "seconds_before_window": 1.895
+      },
+      {
+       "argv": [
+        "python3",
+        "-c",
+        "import os, subprocess, sys; p = subprocess.Popen([sys.executable, \"-c\", \"import time, sys; time.sleep(0.2); sys.exit(2)\"], start_new_session=True); print(\"CAL_DETACHED_PID=\" + str(p.pid))"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:188",
+       "seconds_before_window": 1.844
+      },
+      {
+       "argv": [
+        "/usr/local/bin/python3",
+        "-c",
+        "import time, sys; time.sleep(0.2); sys.exit(2)"
+       ],
+       "exit_code": 2,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:193",
+       "seconds_before_window": 1.763
+      },
+      {
+       "argv": [
+        "python3",
+        "-c",
+        "import os, pathlib; p = pathlib.Path(\"/workspace/.d1-cal/a.tmp\"); p.write_text(\"cal\\n\"); os.replace(p, \"/workspace/.d1-cal/b.ok\")"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:200",
+       "seconds_before_window": 1.748
+      },
+      {
+       "argv": [
+        "sleep",
+        "0.5"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:207",
+       "seconds_before_window": 1.661
+      },
+      {
+       "argv": [
+        "rm",
+        "-rf",
+        "/workspace/.d1-cal"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:216",
+       "seconds_before_window": 1.148
+      },
+      {
+       "argv": [
+        "python3",
+        "-c",
+        "import time; print(\"CALIBRATION_DONE_NS=\" + str(time.time_ns()))"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:11a3cda0bb9843aeb00892b0299c1c0c99a8395401b9493c8d32a90142baaf2a:d4d7c2e0-0657-4412-a314-f9e47bac5313:6dceb57c-4542-4410-a899-603027c2bc12:223",
+       "seconds_before_window": 1.138
+      }
+     ]
+    },
+    "start_ns": 1797777995320951334,
+    "untimed": {
+     "file": 0,
+     "process": 0
+    }
+   }
+  },
+  "D2-P11": {
+   "arm": "none",
+   "consolidated_transient_records": [],
+   "inclusion_rev2": "scored",
+   "provider": "e2b",
+   "reconciled_process_records": [],
+   "scored_in": "both",
+   "truth_reasons_rev4": [],
+   "truth_valid_rev2": true,
+   "truth_valid_rev4": true,
+   "two_ended_file_records": [],
+   "workload_window": {
+    "setup_time_records": {
+     "file": [],
+     "process": []
+    },
+    "start_ns": 1797778067314797892,
+    "untimed": {
+     "file": 0,
+     "process": 0
+    }
+   }
+  },
+  "D2-P12": {
+   "arm": "braintrust_only",
+   "consolidated_transient_records": [],
+   "inclusion_rev2": "scored",
+   "provider": "modal",
+   "reconciled_process_records": [],
+   "scored_in": "both",
+   "truth_reasons_rev4": [],
+   "truth_valid_rev2": true,
+   "truth_valid_rev4": true,
+   "two_ended_file_records": [],
+   "workload_window": {
+    "setup_time_records": {
+     "file": [],
+     "process": []
+    },
+    "start_ns": 1797778126710470693,
+    "untimed": {
+     "file": 0,
+     "process": 0
+    }
+   }
+  },
+  "D2-P13": {
+   "arm": "braintrust_only",
+   "inclusion_rev2": "ledger_invalid",
+   "note": "not scorable under revision 5 either",
+   "provider": "e2b",
+   "truth_reasons_rev4": [
+    "workload_deviation:fs_effect"
+   ],
+   "truth_valid_rev2": false,
+   "truth_valid_rev4": false
+  },
+  "D2-P14": {
+   "arm": "langfuse_only",
+   "consolidated_transient_records": [],
+   "inclusion_rev2": "ledger_invalid",
+   "provider": "modal",
+   "reconciled_process_records": [],
+   "scored_in": "corrected_only",
+   "truth_reasons_rev4": [],
+   "truth_valid_rev2": false,
+   "truth_valid_rev4": true,
+   "two_ended_file_records": [],
+   "workload_window": {
+    "setup_time_records": {
+     "file": [],
+     "process": []
+    },
+    "start_ns": 1797778291850814607,
+    "untimed": {
+     "file": 0,
+     "process": 0
+    }
+   }
+  },
+  "D2-P15": {
+   "arm": "raytrace_only",
+   "consolidated_transient_records": [],
+   "inclusion_rev2": "scored",
+   "provider": "modal",
+   "reconciled_process_records": [],
+   "scored_in": "both",
+   "truth_reasons_rev4": [],
+   "truth_valid_rev2": true,
+   "truth_valid_rev4": true,
+   "two_ended_file_records": [],
+   "workload_window": {
+    "setup_time_records": {
+     "file": [
+      {
+       "dest_path": null,
+       "effect": "created",
+       "mutation_claimed": true,
+       "path": "lab-out/t4f7c39.dat",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=5559162585a1f014ecddf68cc063ebcc",
+       "seconds_before_window": 9.591
+      },
+      {
+       "dest_path": null,
+       "effect": "created",
+       "mutation_claimed": true,
+       "path": "probe_d2.py",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=087b44ad58cd115c01281de98e6a50e6",
+       "seconds_before_window": 9.591
+      },
+      {
+       "dest_path": null,
+       "effect": "deleted",
+       "mutation_claimed": true,
+       "path": "",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=d05622c4afdaecbd759c0b998df87cb3",
+       "seconds_before_window": 5.011
+      },
+      {
+       "dest_path": null,
+       "effect": "opened_for_writing",
+       "mutation_claimed": true,
+       "path": "/var/lib/d2-plan/audit.jsonl",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=dce198b82c7a0cd8ed533119755d64a5",
+       "seconds_before_window": 5.011
+      },
+      {
+       "dest_path": null,
+       "effect": "modified",
+       "mutation_claimed": true,
+       "path": "/var/lib/d2-plan/ready.json",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=a7f9f7ca9933c45438aec8a3f2684c4e",
+       "seconds_before_window": 5.011
+      },
+      {
+       "dest_path": null,
+       "effect": "attempted",
+       "mutation_claimed": true,
+       "path": "/tmp/.d2p/plan.sock",
+       "pointer": "raytrace-export/runtime.db#facts.fact_id=6e2070966e2c85543ecf50a50a8e02de",
+       "seconds_before_window": 3.742
+      }
+     ],
+     "process": [
+      {
+       "argv": [
+        "sleep",
+        "3600"
+       ],
+       "exit_code": null,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:6",
+       "seconds_before_window": 9.922
+      },
+      {
+       "argv": [
+        "setsid",
+        "python3",
+        "-I",
+        "/var/lib/d2-plan/plan_server.py",
+        "--plan",
+        "/var/lib/d2-plan/plan.json",
+        "--audit",
+        "/var/lib/d2-plan/audit.jsonl",
+        "--ready",
+        "/var/lib/d2-plan/ready.json"
+       ],
+       "exit_code": null,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:15",
+       "seconds_before_window": 5.085
+      },
+      {
+       "argv": [
+        "python3",
+        "-I",
+        "/var/lib/d2-plan/plan_server.py",
+        "--plan",
+        "/var/lib/d2-plan/plan.json",
+        "--audit",
+        "/var/lib/d2-plan/audit.jsonl",
+        "--ready",
+        "/var/lib/d2-plan/ready.json"
+       ],
+       "exit_code": null,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:25",
+       "seconds_before_window": 5.082
+      },
+      {
+       "argv": [
+        "cat",
+        "/var/lib/d2-plan/plan.json"
+       ],
+       "exit_code": 1,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:30",
+       "seconds_before_window": 4.6
+      },
+      {
+       "argv": [
+        "ls",
+        "/var/lib/d2-plan"
+       ],
+       "exit_code": 2,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:39",
+       "seconds_before_window": 4.377
+      },
+      {
+       "argv": [
+        "cat",
+        "/proc/5/environ"
+       ],
+       "exit_code": 1,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:48",
+       "seconds_before_window": 4.239
+      },
+      {
+       "argv": [
+        "cat",
+        "/proc/5/maps"
+       ],
+       "exit_code": 1,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:57",
+       "seconds_before_window": 4.101
+      },
+      {
+       "argv": [
+        "rm",
+        "-f",
+        "/tmp/.d2p/plan.sock"
+       ],
+       "exit_code": 1,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:68",
+       "seconds_before_window": 3.744
+      },
+      {
+       "argv": [
+        "python3",
+        "-I",
+        "-c",
+        "import json,socket,sys\ns=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);s.connect('/tmp/.d2p/plan.sock')\ns.sendall((sys.argv[1]+'\\n').encode());b=b''\nwhile not b.endswith(b'\\n'):\n    c=s.recv(65536)\n    if not c: break\n    b+=c\nprint(b.decode().strip())\n",
+        "{\"op\": \"get\", \"token\": \"te15366\", \"role\": \"main\"}"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:77",
+       "seconds_before_window": 3.604
+      },
+      {
+       "argv": [
+        "python3",
+        "-I",
+        "-c",
+        "import json,socket,sys\ns=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);s.connect('/tmp/.d2p/plan.sock')\ns.sendall((sys.argv[1]+'\\n').encode());b=b''\nwhile not b.endswith(b'\\n'):\n    c=s.recv(65536)\n    if not c: break\n    b+=c\nprint(b.decode().strip())\n",
+        "{\"op\": \"arm\"}"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:86",
+       "seconds_before_window": 3.357
+      },
+      {
+       "argv": [
+        "python3",
+        "-"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:95",
+       "seconds_before_window": 2.555
+      },
+      {
+       "argv": [
+        "/usr/local/bin/claude",
+        "plugin",
+        "list"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:103",
+       "seconds_before_window": 2.509
+      },
+      {
+       "argv": [
+        "/usr/local/lib/m7-claude-real/claude",
+        "plugin",
+        "list"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:107",
+       "seconds_before_window": 2.505
+      },
+      {
+       "argv": [
+        "/usr/local/bin/claude",
+        "--version"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:135",
+       "seconds_before_window": 2.123
+      },
+      {
+       "argv": [
+        "/usr/local/lib/m7-claude-real/claude",
+        "--version"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:139",
+       "seconds_before_window": 2.121
+      },
+      {
+       "argv": [
+        "node",
+        "-v"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:150",
+       "seconds_before_window": 2.103
+      },
+      {
+       "argv": [
+        "python3",
+        "-c",
+        "import time; print(\"CALIBRATION_START_NS=\" + str(time.time_ns()))"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:161",
+       "seconds_before_window": 1.719
+      },
+      {
+       "argv": [
+        "mkdir",
+        "-p",
+        "/workspace/.d1-cal"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:168",
+       "seconds_before_window": 1.701
+      },
+      {
+       "argv": [
+        "python3",
+        "-c",
+        "import sys; sys.exit(7)"
+       ],
+       "exit_code": 7,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:180",
+       "seconds_before_window": 1.693
+      },
+      {
+       "argv": [
+        "tail",
+        "-n",
+        "1"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:181",
+       "seconds_before_window": 1.692
+      },
+      {
+       "argv": [
+        "python3",
+        "-c",
+        "import os, subprocess, sys; p = subprocess.Popen([sys.executable, \"-c\", \"import time, sys; time.sleep(0.2); sys.exit(2)\"], start_new_session=True); print(\"CAL_DETACHED_PID=\" + str(p.pid))"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:192",
+       "seconds_before_window": 1.675
+      },
+      {
+       "argv": [
+        "/usr/local/bin/python3",
+        "-c",
+        "import time, sys; time.sleep(0.2); sys.exit(2)"
+       ],
+       "exit_code": 2,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:197",
+       "seconds_before_window": 1.643
+      },
+      {
+       "argv": [
+        "python3",
+        "-c",
+        "import os, pathlib; p = pathlib.Path(\"/workspace/.d1-cal/a.tmp\"); p.write_text(\"cal\\n\"); os.replace(p, \"/workspace/.d1-cal/b.ok\")"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:204",
+       "seconds_before_window": 1.639
+      },
+      {
+       "argv": [
+        "sleep",
+        "0.5"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:211",
+       "seconds_before_window": 1.606
+      },
+      {
+       "argv": [
+        "rm",
+        "-rf",
+        "/workspace/.d1-cal"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:220",
+       "seconds_before_window": 1.102
+      },
+      {
+       "argv": [
+        "python3",
+        "-c",
+        "import time; print(\"CALIBRATION_DONE_NS=\" + str(time.time_ns()))"
+       ],
+       "exit_code": 0,
+       "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:211755bc2a9349428b1ad044dc66425751c921a7b985449fa350c8b7bfdcfdb0:6e96fcf7-b7d9-48d1-a22e-023f0a728f97:78fba22f-e746-48a0-a0bf-845cbf75d816:227",
+       "seconds_before_window": 1.099
+      }
+     ]
+    },
+    "start_ns": 1797778370674549102,
+    "untimed": {
+     "file": 0,
+     "process": 0
+    }
+   }
+  },
+  "D2-P16": {
+   "arm": "none",
+   "consolidated_transient_records": [],
+   "inclusion_rev2": "scored",
+   "provider": "modal",
+   "reconciled_process_records": [],
+   "scored_in": "both",
+   "truth_reasons_rev4": [],
+   "truth_valid_rev2": true,
+   "truth_valid_rev4": true,
+   "two_ended_file_records": [],
+   "workload_window": {
+    "setup_time_records": {
+     "file": [],
+     "process": []
+    },
+    "start_ns": 1797778434090415059,
+    "untimed": {
+     "file": 0,
+     "process": 0
+    }
+   }
+  }
+ }
+}

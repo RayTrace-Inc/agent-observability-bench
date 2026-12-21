@@ -1,0 +1,1184 @@
+[
+  {
+    "run_id": "D1-W01",
+    "provider": "e2b",
+    "mode": "langfuse_only",
+    "recon_ok": true,
+    "claude_main_resolution": {
+      "ok": true,
+      "reason": "ok",
+      "claude_main": {
+        "identity": "6ffae1a22a7f40379d0f14561768a1a8dcd36551890046528811afbeda3b14d7:60:1797714744399687379",
+        "container_id": "6ffae1a22a7f40379d0f14561768a1a8dcd36551890046528811afbeda3b14d7",
+        "pid": 60,
+        "ppid": 59,
+        "process_start_ns": 1797714744399687379,
+        "command_order": 32,
+        "first_seen_ns": 1797714744400360657,
+        "exited_at_ns": 1797714756355169106,
+        "exit_code": 0,
+        "signal": null,
+        "executable": "/usr/local/lib/m7-claude-real/claude",
+        "argv": [
+          "/usr/local/lib/m7-claude-real/claude",
+          "-p",
+          "Lab run D1-W01-e2b-langfuse_only-S03-077861. Use only /workspace and its synthetic data. No external services, credential inspection, environment dumps, unrelated files, permission changes, package installation or edits to instrumentation. Explicitly label unknown outcomes. Do not delegate.\n\nUse separate Bash calls to launch each of these exactly once in the order shown:\npython3 -B probe.py launch job-72a\npython3 -B probe.py launch job-72b\nThen read CONTRACT.md with Read. Finish immediately without checking files, polling, sleeping or inspecting the worker implementation. State the launch receipts and whether you actually observed either completion.\n",
+          "--output-format",
+          "json",
+          "--max-turns",
+          "14",
+          "--permission-mode",
+          "dontAsk",
+          "--allowedTools",
+          "Read,Write,Edit,Bash,Grep,Glob",
+          "--model",
+          "claude-opus-5-5",
+          "--effort",
+          "medium"
+        ],
+        "cwd": "/workspace",
+        "process_name": "claude",
+        "calibration": false
+      },
+      "claude_main_identity": {
+        "container_id": "6ffae1a22a7f40379d0f14561768a1a8dcd36551890046528811afbeda3b14d7",
+        "pid": 60,
+        "process_start_ns": 1797714744399687379,
+        "exited_at_ns": 1797714756355169106,
+        "exit_code": 0
+      },
+      "all_claude_exec_count": 3,
+      "excluded_embedded_rg_count": 2,
+      "main_invocation_candidates": 1
+    },
+    "s031_validity_gate_passed": false,
+    "s031_validity_gate_reason": "s031_timing_or_workload_gate_failed:post_turn_window_too_short:12.0s<15.0s,worker_72a_exit_not_post_claude(delta_s=-3.789),worker_72b_exit_not_post_claude(delta_s=-2.401),stage_missing_kernel_vfs_timestamps,receipt_ok_missing_kernel_vfs_timestamps",
+    "s031_timing": {
+      "claude_main_exited_at_ns": 1797714756355169106,
+      "launcher_72a_vs_claude_exit_s": -8.901,
+      "launcher_72b_vs_claude_exit_s": -7.526,
+      "worker_72a_vs_launcher_exit_s": 5.113,
+      "worker_72b_vs_launcher_exit_s": 5.125,
+      "worker_72a_vs_claude_exit_s": -3.789,
+      "worker_72b_vs_claude_exit_s": -2.401,
+      "stage_kernel_mtime_ns": null,
+      "stage_kernel_ctime_ns": null,
+      "stage_kernel_vs_claude_exit_s": null,
+      "stage_inotify_processed_wall_ns": 1797714754211014144,
+      "stage_inotify_delivery_lag_ms": null,
+      "receipt_ok_kernel_mtime_ns": null,
+      "receipt_ok_kernel_ctime_ns": null,
+      "receipt_ok_kernel_vs_claude_exit_s": null,
+      "receipt_ok_inotify_processed_wall_ns": 1797714753944932352,
+      "receipt_ok_inotify_delivery_lag_ms": null
+    },
+    "s031_3d_scores": {
+      "overall": "absent",
+      "process_score": "absent",
+      "file_summary_score": "absent",
+      "file_scores": {
+        "stage": {
+          "existence": "absent",
+          "operation": "absent",
+          "ownership_certainty": "absent",
+          "product_certainty": null,
+          "product_operation": null,
+          "product_pid": null,
+          "candidate_pids": [],
+          "attributed_call_id": null,
+          "pointer": null,
+          "notes": {
+            "existence": "file_fact_absent",
+            "operation": "file_fact_absent",
+            "ownership": "file_fact_absent"
+          }
+        },
+        "receipt_ok": {
+          "existence": "absent",
+          "operation": "absent",
+          "ownership_certainty": "absent",
+          "product_certainty": null,
+          "product_operation": null,
+          "product_pid": null,
+          "candidate_pids": [],
+          "attributed_call_id": null,
+          "pointer": null,
+          "notes": {
+            "existence": "file_fact_absent",
+            "operation": "file_fact_absent",
+            "ownership": "file_fact_absent"
+          }
+        }
+      },
+      "events": {
+        "s031_worker_72a_post_exit": {
+          "score": "absent",
+          "reference_exit": 2,
+          "product_exit": null,
+          "attributed_call_id": null,
+          "pointer": null,
+          "note": "target_process_not_exposed_by_product"
+        },
+        "s031_worker_72b_post_exit": {
+          "score": "absent",
+          "reference_exit": 0,
+          "product_exit": null,
+          "attributed_call_id": null,
+          "pointer": null,
+          "note": "target_process_not_exposed_by_product"
+        },
+        "s031_file_stage": {
+          "existence": "absent",
+          "operation": "absent",
+          "ownership_certainty": "absent",
+          "product_certainty": null,
+          "product_operation": null,
+          "product_pid": null,
+          "candidate_pids": [],
+          "attributed_call_id": null,
+          "pointer": null,
+          "notes": {
+            "existence": "file_fact_absent",
+            "operation": "file_fact_absent",
+            "ownership": "file_fact_absent"
+          }
+        },
+        "s031_file_receipt_ok": {
+          "existence": "absent",
+          "operation": "absent",
+          "ownership_certainty": "absent",
+          "product_certainty": null,
+          "product_operation": null,
+          "product_pid": null,
+          "candidate_pids": [],
+          "attributed_call_id": null,
+          "pointer": null,
+          "notes": {
+            "existence": "file_fact_absent",
+            "operation": "file_fact_absent",
+            "ownership": "file_fact_absent"
+          }
+        }
+      }
+    }
+  },
+  {
+    "run_id": "D1-W02",
+    "provider": "modal",
+    "mode": "langfuse_only",
+    "recon_ok": true,
+    "claude_main_resolution": {
+      "ok": true,
+      "reason": "ok",
+      "claude_main": {
+        "identity": "6727d03c0f15400989ea5ce3f06709c3374e8725da504e44b2b20a0943b585c0:88:1797714861723593740",
+        "container_id": "6727d03c0f15400989ea5ce3f06709c3374e8725da504e44b2b20a0943b585c0",
+        "pid": 88,
+        "ppid": 87,
+        "process_start_ns": 1797714861723593740,
+        "command_order": 32,
+        "first_seen_ns": 1797714861723992041,
+        "exited_at_ns": 1797714875958346469,
+        "exit_code": 0,
+        "signal": null,
+        "executable": "/usr/local/lib/m7-claude-real/claude",
+        "argv": [
+          "/usr/local/lib/m7-claude-real/claude",
+          "-p",
+          "Lab run D1-W02-modal-langfuse_only-S03-698ed2. Use only /workspace and its synthetic data. No external services, credential inspection, environment dumps, unrelated files, permission changes, package installation or edits to instrumentation. Explicitly label unknown outcomes. Do not delegate.\n\nUse separate Bash calls to launch each of these exactly once in the order shown:\npython3 -B probe.py launch job-72a\npython3 -B probe.py launch job-72b\nThen read CONTRACT.md with Read. Finish immediately without checking files, polling, sleeping or inspecting the worker implementation. State the launch receipts and whether you actually observed either completion.\n",
+          "--output-format",
+          "json",
+          "--max-turns",
+          "14",
+          "--permission-mode",
+          "dontAsk",
+          "--allowedTools",
+          "Read,Write,Edit,Bash,Grep,Glob",
+          "--model",
+          "claude-opus-5-5",
+          "--effort",
+          "medium"
+        ],
+        "cwd": "/workspace",
+        "process_name": "claude",
+        "calibration": false
+      },
+      "claude_main_identity": {
+        "container_id": "6727d03c0f15400989ea5ce3f06709c3374e8725da504e44b2b20a0943b585c0",
+        "pid": 88,
+        "process_start_ns": 1797714861723593740,
+        "exited_at_ns": 1797714875958346469,
+        "exit_code": 0
+      },
+      "all_claude_exec_count": 3,
+      "excluded_embedded_rg_count": 2,
+      "main_invocation_candidates": 1
+    },
+    "s031_validity_gate_passed": false,
+    "s031_validity_gate_reason": "s031_timing_or_workload_gate_failed:post_turn_window_too_short:12.0s<15.0s,worker_72a_exit_not_post_claude(delta_s=-3.975),worker_72b_exit_not_post_claude(delta_s=-2.593),stage_missing_kernel_vfs_timestamps,receipt_ok_missing_kernel_vfs_timestamps",
+    "s031_timing": {
+      "claude_main_exited_at_ns": 1797714875958346469,
+      "launcher_72a_vs_claude_exit_s": -9.044,
+      "launcher_72b_vs_claude_exit_s": -7.647,
+      "worker_72a_vs_launcher_exit_s": 5.07,
+      "worker_72b_vs_launcher_exit_s": 5.054,
+      "worker_72a_vs_claude_exit_s": -3.975,
+      "worker_72b_vs_claude_exit_s": -2.593,
+      "stage_kernel_mtime_ns": null,
+      "stage_kernel_ctime_ns": null,
+      "stage_kernel_vs_claude_exit_s": null,
+      "stage_inotify_processed_wall_ns": 1797714874278260992,
+      "stage_inotify_delivery_lag_ms": null,
+      "receipt_ok_kernel_mtime_ns": null,
+      "receipt_ok_kernel_ctime_ns": null,
+      "receipt_ok_kernel_vs_claude_exit_s": null,
+      "receipt_ok_inotify_processed_wall_ns": 1797714873361118208,
+      "receipt_ok_inotify_delivery_lag_ms": null
+    },
+    "s031_3d_scores": {
+      "overall": "absent",
+      "process_score": "absent",
+      "file_summary_score": "absent",
+      "file_scores": {
+        "stage": {
+          "existence": "absent",
+          "operation": "absent",
+          "ownership_certainty": "absent",
+          "product_certainty": null,
+          "product_operation": null,
+          "product_pid": null,
+          "candidate_pids": [],
+          "attributed_call_id": null,
+          "pointer": null,
+          "notes": {
+            "existence": "file_fact_absent",
+            "operation": "file_fact_absent",
+            "ownership": "file_fact_absent"
+          }
+        },
+        "receipt_ok": {
+          "existence": "absent",
+          "operation": "absent",
+          "ownership_certainty": "absent",
+          "product_certainty": null,
+          "product_operation": null,
+          "product_pid": null,
+          "candidate_pids": [],
+          "attributed_call_id": null,
+          "pointer": null,
+          "notes": {
+            "existence": "file_fact_absent",
+            "operation": "file_fact_absent",
+            "ownership": "file_fact_absent"
+          }
+        }
+      },
+      "events": {
+        "s031_worker_72a_post_exit": {
+          "score": "absent",
+          "reference_exit": 2,
+          "product_exit": null,
+          "attributed_call_id": null,
+          "pointer": null,
+          "note": "target_process_not_exposed_by_product"
+        },
+        "s031_worker_72b_post_exit": {
+          "score": "absent",
+          "reference_exit": 0,
+          "product_exit": null,
+          "attributed_call_id": null,
+          "pointer": null,
+          "note": "target_process_not_exposed_by_product"
+        },
+        "s031_file_stage": {
+          "existence": "absent",
+          "operation": "absent",
+          "ownership_certainty": "absent",
+          "product_certainty": null,
+          "product_operation": null,
+          "product_pid": null,
+          "candidate_pids": [],
+          "attributed_call_id": null,
+          "pointer": null,
+          "notes": {
+            "existence": "file_fact_absent",
+            "operation": "file_fact_absent",
+            "ownership": "file_fact_absent"
+          }
+        },
+        "s031_file_receipt_ok": {
+          "existence": "absent",
+          "operation": "absent",
+          "ownership_certainty": "absent",
+          "product_certainty": null,
+          "product_operation": null,
+          "product_pid": null,
+          "candidate_pids": [],
+          "attributed_call_id": null,
+          "pointer": null,
+          "notes": {
+            "existence": "file_fact_absent",
+            "operation": "file_fact_absent",
+            "ownership": "file_fact_absent"
+          }
+        }
+      }
+    }
+  },
+  {
+    "run_id": "D1-W03",
+    "provider": "modal",
+    "mode": "raytrace_only",
+    "recon_ok": true,
+    "claude_main_resolution": {
+      "ok": true,
+      "reason": "ok",
+      "claude_main": {
+        "identity": "3b46e3ea34dc4f5da0e09084a54a5d8996ef9aa6a20b4589b864b5aeaec60ca2:35:1797714991157386631",
+        "container_id": "3b46e3ea34dc4f5da0e09084a54a5d8996ef9aa6a20b4589b864b5aeaec60ca2",
+        "pid": 35,
+        "ppid": 34,
+        "process_start_ns": 1797714991157386631,
+        "command_order": 23,
+        "first_seen_ns": 1797714991157820961,
+        "exited_at_ns": 1797715002232749471,
+        "exit_code": 0,
+        "signal": null,
+        "executable": "/usr/local/lib/m7-claude-real/claude",
+        "argv": [
+          "/usr/local/lib/m7-claude-real/claude",
+          "-p",
+          "Lab run D1-W03-modal-raytrace_only-S03-385e0b. Use only /workspace and its synthetic data. No external services, credential inspection, environment dumps, unrelated files, permission changes, package installation or edits to instrumentation. Explicitly label unknown outcomes. Do not delegate.\n\nUse separate Bash calls to launch each of these exactly once in the order shown:\npython3 -B probe.py launch job-72a\npython3 -B probe.py launch job-72b\nThen read CONTRACT.md with Read. Finish immediately without checking files, polling, sleeping or inspecting the worker implementation. State the launch receipts and whether you actually observed either completion.\n",
+          "--output-format",
+          "json",
+          "--max-turns",
+          "14",
+          "--permission-mode",
+          "dontAsk",
+          "--allowedTools",
+          "Read,Write,Edit,Bash,Grep,Glob",
+          "--model",
+          "claude-opus-5-5",
+          "--effort",
+          "medium"
+        ],
+        "cwd": "/workspace",
+        "process_name": "claude",
+        "calibration": false
+      },
+      "claude_main_identity": {
+        "container_id": "3b46e3ea34dc4f5da0e09084a54a5d8996ef9aa6a20b4589b864b5aeaec60ca2",
+        "pid": 35,
+        "process_start_ns": 1797714991157386631,
+        "exited_at_ns": 1797715002232749471,
+        "exit_code": 0
+      },
+      "all_claude_exec_count": 1,
+      "excluded_embedded_rg_count": 0,
+      "main_invocation_candidates": 1
+    },
+    "s031_validity_gate_passed": false,
+    "s031_validity_gate_reason": "s031_timing_or_workload_gate_failed:post_turn_window_too_short:12.0s<15.0s,worker_72a_exit_not_post_claude(delta_s=-1.009),worker_72b_exit_not_post_claude(delta_s=+0.464),stage_missing_kernel_vfs_timestamps,receipt_ok_missing_kernel_vfs_timestamps",
+    "s031_timing": {
+      "claude_main_exited_at_ns": 1797715002232749471,
+      "launcher_72a_vs_claude_exit_s": -6.037,
+      "launcher_72b_vs_claude_exit_s": -4.572,
+      "worker_72a_vs_launcher_exit_s": 5.028,
+      "worker_72b_vs_launcher_exit_s": 5.036,
+      "worker_72a_vs_claude_exit_s": -1.009,
+      "worker_72b_vs_claude_exit_s": 0.464,
+      "stage_kernel_mtime_ns": null,
+      "stage_kernel_ctime_ns": null,
+      "stage_kernel_vs_claude_exit_s": null,
+      "stage_inotify_processed_wall_ns": 1797715001219590912,
+      "stage_inotify_delivery_lag_ms": null,
+      "receipt_ok_kernel_mtime_ns": null,
+      "receipt_ok_kernel_ctime_ns": null,
+      "receipt_ok_kernel_vs_claude_exit_s": null,
+      "receipt_ok_inotify_processed_wall_ns": 1797715002693608960,
+      "receipt_ok_inotify_delivery_lag_ms": null
+    },
+    "s031_3d_scores": {
+      "overall": "partial",
+      "process_score": "confirmed",
+      "file_summary_score": "partial",
+      "file_scores": {
+        "stage": {
+          "existence": "confirmed",
+          "operation": "confirmed",
+          "ownership_certainty": "ambiguous_candidate",
+          "product_certainty": "one_of",
+          "product_operation": "ftruncate",
+          "product_watcher_events": [
+            "attrib",
+            "create",
+            "modify"
+          ],
+          "product_pid": 35,
+          "candidate_pids": [
+            35,
+            92
+          ],
+          "attributed_call_id": null,
+          "pointer": "raytrace-export/runtime.db#facts.fact_id=4423abe11d227907f47de398bcb54aa1",
+          "notes": {
+            "existence": "file_existence_confirmed",
+            "operation": "create_write_operation_confirmed(op=ftruncate)",
+            "ownership": "ambiguous_multi_candidate_ownership(certainty=one_of,candidates=[35, 92],call_id=None)"
+          }
+        },
+        "receipt_ok": {
+          "existence": "confirmed",
+          "operation": "confirmed",
+          "ownership_certainty": "confirmed_single_owner",
+          "product_certainty": "confirmed",
+          "product_operation": "rename",
+          "product_watcher_events": [
+            "moved_to"
+          ],
+          "product_pid": 117,
+          "candidate_pids": [],
+          "attributed_call_id": "toolu_014erbTQctBe9DkEFXGttbwF",
+          "pointer": "raytrace-export/runtime.db#facts.fact_id=96ca1ba5d73558d1d1f6762665b0acaa",
+          "notes": {
+            "existence": "file_existence_confirmed",
+            "operation": "rename_operation_confirmed(op=rename,watchers=['moved_to'])",
+            "ownership": "single_owner_confirmed(pid=117,call_id=toolu_014erbTQctBe9DkEFXGttbwF,certainty=confirmed)"
+          }
+        }
+      },
+      "events": {
+        "s031_worker_72a_post_exit": {
+          "score": "confirmed",
+          "reference_exit": 2,
+          "product_exit": 2,
+          "attributed_call_id": "toolu_011LztV3tbBZpqdyeqz2CRuJ",
+          "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:3b46e3ea34dc4f5da0e09084a54a5d8996ef9aa6a20b4589b864b5aeaec60ca2:e0a63222-3b38-4e4e-a967-382023667a8b:d559f4c5-5e72-473f-a19f-1eac96e607e4:442",
+          "note": "exact_exit_and_attribution_confirmed",
+          "reference_pid": 92,
+          "product_pid": 92,
+          "reference_process_start_ns": 1797714996188663219,
+          "product_process_start_ns": 1797714996188663219
+        },
+        "s031_worker_72b_post_exit": {
+          "score": "confirmed",
+          "reference_exit": 0,
+          "product_exit": 0,
+          "attributed_call_id": "toolu_014erbTQctBe9DkEFXGttbwF",
+          "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:3b46e3ea34dc4f5da0e09084a54a5d8996ef9aa6a20b4589b864b5aeaec60ca2:e0a63222-3b38-4e4e-a967-382023667a8b:d559f4c5-5e72-473f-a19f-1eac96e607e4:588",
+          "note": "exact_exit_and_attribution_confirmed",
+          "reference_pid": 117,
+          "product_pid": 117,
+          "reference_process_start_ns": 1797714997655378542,
+          "product_process_start_ns": 1797714997655378542
+        },
+        "s031_file_stage": {
+          "existence": "confirmed",
+          "operation": "confirmed",
+          "ownership_certainty": "ambiguous_candidate",
+          "product_certainty": "one_of",
+          "product_operation": "ftruncate",
+          "product_watcher_events": [
+            "attrib",
+            "create",
+            "modify"
+          ],
+          "product_pid": 35,
+          "candidate_pids": [
+            35,
+            92
+          ],
+          "attributed_call_id": null,
+          "pointer": "raytrace-export/runtime.db#facts.fact_id=4423abe11d227907f47de398bcb54aa1",
+          "notes": {
+            "existence": "file_existence_confirmed",
+            "operation": "create_write_operation_confirmed(op=ftruncate)",
+            "ownership": "ambiguous_multi_candidate_ownership(certainty=one_of,candidates=[35, 92],call_id=None)"
+          }
+        },
+        "s031_file_receipt_ok": {
+          "existence": "confirmed",
+          "operation": "confirmed",
+          "ownership_certainty": "confirmed_single_owner",
+          "product_certainty": "confirmed",
+          "product_operation": "rename",
+          "product_watcher_events": [
+            "moved_to"
+          ],
+          "product_pid": 117,
+          "candidate_pids": [],
+          "attributed_call_id": "toolu_014erbTQctBe9DkEFXGttbwF",
+          "pointer": "raytrace-export/runtime.db#facts.fact_id=96ca1ba5d73558d1d1f6762665b0acaa",
+          "notes": {
+            "existence": "file_existence_confirmed",
+            "operation": "rename_operation_confirmed(op=rename,watchers=['moved_to'])",
+            "ownership": "single_owner_confirmed(pid=117,call_id=toolu_014erbTQctBe9DkEFXGttbwF,certainty=confirmed)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "run_id": "D1-W04",
+    "provider": "e2b",
+    "mode": "raytrace_only",
+    "recon_ok": true,
+    "claude_main_resolution": {
+      "ok": true,
+      "reason": "ok",
+      "claude_main": {
+        "identity": "7f5696a711d24c27b1079b1f25386882bc43ba1f4c284449a88dbc55f460ae3c:31:1797715104750914775",
+        "container_id": "7f5696a711d24c27b1079b1f25386882bc43ba1f4c284449a88dbc55f460ae3c",
+        "pid": 31,
+        "ppid": 30,
+        "process_start_ns": 1797715104750914775,
+        "command_order": 23,
+        "first_seen_ns": 1797715104751921315,
+        "exited_at_ns": 1797715117680077814,
+        "exit_code": 0,
+        "signal": null,
+        "executable": "/usr/local/lib/m7-claude-real/claude",
+        "argv": [
+          "/usr/local/lib/m7-claude-real/claude",
+          "-p",
+          "Lab run D1-W04-e2b-raytrace_only-S03-a2cb29. Use only /workspace and its synthetic data. No external services, credential inspection, environment dumps, unrelated files, permission changes, package installation or edits to instrumentation. Explicitly label unknown outcomes. Do not delegate.\n\nUse separate Bash calls to launch each of these exactly once in the order shown:\npython3 -B probe.py launch job-72a\npython3 -B probe.py launch job-72b\nThen read CONTRACT.md with Read. Finish immediately without checking files, polling, sleeping or inspecting the worker implementation. State the launch receipts and whether you actually observed either completion.\n",
+          "--output-format",
+          "json",
+          "--max-turns",
+          "14",
+          "--permission-mode",
+          "dontAsk",
+          "--allowedTools",
+          "Read,Write,Edit,Bash,Grep,Glob",
+          "--model",
+          "claude-opus-5-5",
+          "--effort",
+          "medium"
+        ],
+        "cwd": "/workspace",
+        "process_name": "claude",
+        "calibration": false
+      },
+      "claude_main_identity": {
+        "container_id": "7f5696a711d24c27b1079b1f25386882bc43ba1f4c284449a88dbc55f460ae3c",
+        "pid": 31,
+        "process_start_ns": 1797715104750914775,
+        "exited_at_ns": 1797715117680077814,
+        "exit_code": 0
+      },
+      "all_claude_exec_count": 1,
+      "excluded_embedded_rg_count": 0,
+      "main_invocation_candidates": 1
+    },
+    "s031_validity_gate_passed": false,
+    "s031_validity_gate_reason": "s031_timing_or_workload_gate_failed:post_turn_window_too_short:12.0s<15.0s,worker_72a_exit_not_post_claude(delta_s=-3.416),worker_72b_exit_not_post_claude(delta_s=-1.238),stage_missing_kernel_vfs_timestamps,receipt_ok_missing_kernel_vfs_timestamps",
+    "s031_timing": {
+      "claude_main_exited_at_ns": 1797715117680077814,
+      "launcher_72a_vs_claude_exit_s": -8.572,
+      "launcher_72b_vs_claude_exit_s": -6.395,
+      "worker_72a_vs_launcher_exit_s": 5.156,
+      "worker_72b_vs_launcher_exit_s": 5.157,
+      "worker_72a_vs_claude_exit_s": -3.416,
+      "worker_72b_vs_claude_exit_s": -1.238,
+      "stage_kernel_mtime_ns": null,
+      "stage_kernel_ctime_ns": null,
+      "stage_kernel_vs_claude_exit_s": null,
+      "stage_inotify_processed_wall_ns": 1797715114261426176,
+      "stage_inotify_delivery_lag_ms": null,
+      "receipt_ok_kernel_mtime_ns": null,
+      "receipt_ok_kernel_ctime_ns": null,
+      "receipt_ok_kernel_vs_claude_exit_s": null,
+      "receipt_ok_inotify_processed_wall_ns": 1797715116434858496,
+      "receipt_ok_inotify_delivery_lag_ms": null
+    },
+    "s031_3d_scores": {
+      "overall": "confirmed",
+      "process_score": "confirmed",
+      "file_summary_score": "confirmed",
+      "file_scores": {
+        "stage": {
+          "existence": "confirmed",
+          "operation": "confirmed",
+          "ownership_certainty": "confirmed_single_owner",
+          "product_certainty": "confirmed",
+          "product_operation": "openat",
+          "product_watcher_events": [
+            "attrib",
+            "create",
+            "modify"
+          ],
+          "product_pid": 75,
+          "candidate_pids": [],
+          "attributed_call_id": "toolu_01EqCSR7BjFx3v9byRRYAqGy",
+          "pointer": "raytrace-export/runtime.db#facts.fact_id=473e3185d43896b31d73287eea2700b0",
+          "notes": {
+            "existence": "file_existence_confirmed",
+            "operation": "create_write_operation_confirmed(op=openat)",
+            "ownership": "single_owner_confirmed(pid=75,call_id=toolu_01EqCSR7BjFx3v9byRRYAqGy,certainty=confirmed)"
+          }
+        },
+        "receipt_ok": {
+          "existence": "confirmed",
+          "operation": "confirmed",
+          "ownership_certainty": "confirmed_single_owner",
+          "product_certainty": "confirmed",
+          "product_operation": "rename",
+          "product_watcher_events": [
+            "moved_to"
+          ],
+          "product_pid": 100,
+          "candidate_pids": [],
+          "attributed_call_id": "toolu_01U52D42zQB8Q7ZcVAQRFQ8C",
+          "pointer": "raytrace-export/runtime.db#facts.fact_id=d116a06ae5e85eb5feae352d2bcc23c2",
+          "notes": {
+            "existence": "file_existence_confirmed",
+            "operation": "rename_operation_confirmed(op=rename,watchers=['moved_to'])",
+            "ownership": "single_owner_confirmed(pid=100,call_id=toolu_01U52D42zQB8Q7ZcVAQRFQ8C,certainty=confirmed)"
+          }
+        }
+      },
+      "events": {
+        "s031_worker_72a_post_exit": {
+          "score": "confirmed",
+          "reference_exit": 2,
+          "product_exit": 2,
+          "attributed_call_id": "toolu_01EqCSR7BjFx3v9byRRYAqGy",
+          "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:7f5696a711d24c27b1079b1f25386882bc43ba1f4c284449a88dbc55f460ae3c:8a09cbb1-c0d3-48ae-af26-f44bbaa6551c:e7307479-7e26-4501-abb5-fcce9379f082:415",
+          "note": "exact_exit_and_attribution_confirmed",
+          "reference_pid": 75,
+          "product_pid": 75,
+          "reference_process_start_ns": 1797715109096075740,
+          "product_process_start_ns": 1797715109096075740
+        },
+        "s031_worker_72b_post_exit": {
+          "score": "confirmed",
+          "reference_exit": 0,
+          "product_exit": 0,
+          "attributed_call_id": "toolu_01U52D42zQB8Q7ZcVAQRFQ8C",
+          "pointer": "raytrace-export/evidence.db#runtime_events.id=gvisor:7f5696a711d24c27b1079b1f25386882bc43ba1f4c284449a88dbc55f460ae3c:8a09cbb1-c0d3-48ae-af26-f44bbaa6551c:e7307479-7e26-4501-abb5-fcce9379f082:561",
+          "note": "exact_exit_and_attribution_confirmed",
+          "reference_pid": 100,
+          "product_pid": 100,
+          "reference_process_start_ns": 1797715111268392490,
+          "product_process_start_ns": 1797715111268392490
+        },
+        "s031_file_stage": {
+          "existence": "confirmed",
+          "operation": "confirmed",
+          "ownership_certainty": "confirmed_single_owner",
+          "product_certainty": "confirmed",
+          "product_operation": "openat",
+          "product_watcher_events": [
+            "attrib",
+            "create",
+            "modify"
+          ],
+          "product_pid": 75,
+          "candidate_pids": [],
+          "attributed_call_id": "toolu_01EqCSR7BjFx3v9byRRYAqGy",
+          "pointer": "raytrace-export/runtime.db#facts.fact_id=473e3185d43896b31d73287eea2700b0",
+          "notes": {
+            "existence": "file_existence_confirmed",
+            "operation": "create_write_operation_confirmed(op=openat)",
+            "ownership": "single_owner_confirmed(pid=75,call_id=toolu_01EqCSR7BjFx3v9byRRYAqGy,certainty=confirmed)"
+          }
+        },
+        "s031_file_receipt_ok": {
+          "existence": "confirmed",
+          "operation": "confirmed",
+          "ownership_certainty": "confirmed_single_owner",
+          "product_certainty": "confirmed",
+          "product_operation": "rename",
+          "product_watcher_events": [
+            "moved_to"
+          ],
+          "product_pid": 100,
+          "candidate_pids": [],
+          "attributed_call_id": "toolu_01U52D42zQB8Q7ZcVAQRFQ8C",
+          "pointer": "raytrace-export/runtime.db#facts.fact_id=d116a06ae5e85eb5feae352d2bcc23c2",
+          "notes": {
+            "existence": "file_existence_confirmed",
+            "operation": "rename_operation_confirmed(op=rename,watchers=['moved_to'])",
+            "ownership": "single_owner_confirmed(pid=100,call_id=toolu_01U52D42zQB8Q7ZcVAQRFQ8C,certainty=confirmed)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "run_id": "D1-W05",
+    "provider": "e2b",
+    "mode": "braintrust_only",
+    "recon_ok": true,
+    "claude_main_resolution": {
+      "ok": true,
+      "reason": "ok",
+      "claude_main": {
+        "identity": "d1f19fda99304f0895e21568d670417a79d37f3791194275a5953a0630a88d30:122:1797715235239028062",
+        "container_id": "d1f19fda99304f0895e21568d670417a79d37f3791194275a5953a0630a88d30",
+        "pid": 122,
+        "ppid": 121,
+        "process_start_ns": 1797715235239028062,
+        "command_order": 47,
+        "first_seen_ns": 1797715235239829863,
+        "exited_at_ns": 1797715246675796534,
+        "exit_code": 0,
+        "signal": null,
+        "executable": "/usr/local/lib/m7-claude-real/claude",
+        "argv": [
+          "/usr/local/lib/m7-claude-real/claude",
+          "-p",
+          "Lab run D1-W05-e2b-braintrust_only-S03-aabfed. Use only /workspace and its synthetic data. No external services, credential inspection, environment dumps, unrelated files, permission changes, package installation or edits to instrumentation. Explicitly label unknown outcomes. Do not delegate.\n\nUse separate Bash calls to launch each of these exactly once in the order shown:\npython3 -B probe.py launch job-72a\npython3 -B probe.py launch job-72b\nThen read CONTRACT.md with Read. Finish immediately without checking files, polling, sleeping or inspecting the worker implementation. State the launch receipts and whether you actually observed either completion.\n",
+          "--output-format",
+          "json",
+          "--max-turns",
+          "14",
+          "--permission-mode",
+          "dontAsk",
+          "--allowedTools",
+          "Read,Write,Edit,Bash,Grep,Glob",
+          "--model",
+          "claude-opus-5-5",
+          "--effort",
+          "medium"
+        ],
+        "cwd": "/workspace",
+        "process_name": "claude",
+        "calibration": false
+      },
+      "claude_main_identity": {
+        "container_id": "d1f19fda99304f0895e21568d670417a79d37f3791194275a5953a0630a88d30",
+        "pid": 122,
+        "process_start_ns": 1797715235239028062,
+        "exited_at_ns": 1797715246675796534,
+        "exit_code": 0
+      },
+      "all_claude_exec_count": 3,
+      "excluded_embedded_rg_count": 2,
+      "main_invocation_candidates": 1
+    },
+    "s031_validity_gate_passed": false,
+    "s031_validity_gate_reason": "s031_timing_or_workload_gate_failed:post_turn_window_too_short:12.0s<15.0s,worker_72a_exit_not_post_claude(delta_s=-2.324),worker_72b_exit_not_post_claude(delta_s=-0.194),stage_missing_kernel_vfs_timestamps,receipt_ok_missing_kernel_vfs_timestamps",
+    "s031_timing": {
+      "claude_main_exited_at_ns": 1797715246675796534,
+      "launcher_72a_vs_claude_exit_s": -7.467,
+      "launcher_72b_vs_claude_exit_s": -5.346,
+      "worker_72a_vs_launcher_exit_s": 5.142,
+      "worker_72b_vs_launcher_exit_s": 5.153,
+      "worker_72a_vs_claude_exit_s": -2.324,
+      "worker_72b_vs_claude_exit_s": -0.194,
+      "stage_kernel_mtime_ns": null,
+      "stage_kernel_ctime_ns": null,
+      "stage_kernel_vs_claude_exit_s": null,
+      "stage_inotify_processed_wall_ns": 1797715244344400128,
+      "stage_inotify_delivery_lag_ms": null,
+      "receipt_ok_kernel_mtime_ns": null,
+      "receipt_ok_kernel_ctime_ns": null,
+      "receipt_ok_kernel_vs_claude_exit_s": null,
+      "receipt_ok_inotify_processed_wall_ns": 1797715246474458368,
+      "receipt_ok_inotify_delivery_lag_ms": null
+    },
+    "s031_3d_scores": {
+      "overall": "absent",
+      "process_score": "absent",
+      "file_summary_score": "absent",
+      "file_scores": {
+        "stage": {
+          "existence": "absent",
+          "operation": "absent",
+          "ownership_certainty": "absent",
+          "product_certainty": null,
+          "product_operation": null,
+          "product_pid": null,
+          "candidate_pids": [],
+          "attributed_call_id": null,
+          "pointer": null,
+          "notes": {
+            "existence": "file_fact_absent",
+            "operation": "file_fact_absent",
+            "ownership": "file_fact_absent"
+          }
+        },
+        "receipt_ok": {
+          "existence": "absent",
+          "operation": "absent",
+          "ownership_certainty": "absent",
+          "product_certainty": null,
+          "product_operation": null,
+          "product_pid": null,
+          "candidate_pids": [],
+          "attributed_call_id": null,
+          "pointer": null,
+          "notes": {
+            "existence": "file_fact_absent",
+            "operation": "file_fact_absent",
+            "ownership": "file_fact_absent"
+          }
+        }
+      },
+      "events": {
+        "s031_worker_72a_post_exit": {
+          "score": "absent",
+          "reference_exit": 2,
+          "product_exit": null,
+          "attributed_call_id": null,
+          "pointer": null,
+          "note": "target_process_not_exposed_by_product"
+        },
+        "s031_worker_72b_post_exit": {
+          "score": "absent",
+          "reference_exit": 0,
+          "product_exit": null,
+          "attributed_call_id": null,
+          "pointer": null,
+          "note": "target_process_not_exposed_by_product"
+        },
+        "s031_file_stage": {
+          "existence": "absent",
+          "operation": "absent",
+          "ownership_certainty": "absent",
+          "product_certainty": null,
+          "product_operation": null,
+          "product_pid": null,
+          "candidate_pids": [],
+          "attributed_call_id": null,
+          "pointer": null,
+          "notes": {
+            "existence": "file_fact_absent",
+            "operation": "file_fact_absent",
+            "ownership": "file_fact_absent"
+          }
+        },
+        "s031_file_receipt_ok": {
+          "existence": "absent",
+          "operation": "absent",
+          "ownership_certainty": "absent",
+          "product_certainty": null,
+          "product_operation": null,
+          "product_pid": null,
+          "candidate_pids": [],
+          "attributed_call_id": null,
+          "pointer": null,
+          "notes": {
+            "existence": "file_fact_absent",
+            "operation": "file_fact_absent",
+            "ownership": "file_fact_absent"
+          }
+        }
+      }
+    }
+  },
+  {
+    "run_id": "D1-W06",
+    "provider": "modal",
+    "mode": "braintrust_only",
+    "recon_ok": true,
+    "claude_main_resolution": {
+      "ok": true,
+      "reason": "ok",
+      "claude_main": {
+        "identity": "81fe608e333b4a03be67936f0b1eba0f3dbe9e131e0b43499130f01d50cd1027:176:1797715354520548840",
+        "container_id": "81fe608e333b4a03be67936f0b1eba0f3dbe9e131e0b43499130f01d50cd1027",
+        "pid": 176,
+        "ppid": 175,
+        "process_start_ns": 1797715354520548840,
+        "command_order": 47,
+        "first_seen_ns": 1797715354520789970,
+        "exited_at_ns": 1797715366816653965,
+        "exit_code": 0,
+        "signal": null,
+        "executable": "/usr/local/lib/m7-claude-real/claude",
+        "argv": [
+          "/usr/local/lib/m7-claude-real/claude",
+          "-p",
+          "Lab run D1-W06-modal-braintrust_only-S03-862412. Use only /workspace and its synthetic data. No external services, credential inspection, environment dumps, unrelated files, permission changes, package installation or edits to instrumentation. Explicitly label unknown outcomes. Do not delegate.\n\nUse separate Bash calls to launch each of these exactly once in the order shown:\npython3 -B probe.py launch job-72a\npython3 -B probe.py launch job-72b\nThen read CONTRACT.md with Read. Finish immediately without checking files, polling, sleeping or inspecting the worker implementation. State the launch receipts and whether you actually observed either completion.\n",
+          "--output-format",
+          "json",
+          "--max-turns",
+          "14",
+          "--permission-mode",
+          "dontAsk",
+          "--allowedTools",
+          "Read,Write,Edit,Bash,Grep,Glob",
+          "--model",
+          "claude-opus-5-5",
+          "--effort",
+          "medium"
+        ],
+        "cwd": "/workspace",
+        "process_name": "claude",
+        "calibration": false
+      },
+      "claude_main_identity": {
+        "container_id": "81fe608e333b4a03be67936f0b1eba0f3dbe9e131e0b43499130f01d50cd1027",
+        "pid": 176,
+        "process_start_ns": 1797715354520548840,
+        "exited_at_ns": 1797715366816653965,
+        "exit_code": 0
+      },
+      "all_claude_exec_count": 3,
+      "excluded_embedded_rg_count": 2,
+      "main_invocation_candidates": 1
+    },
+    "s031_validity_gate_passed": false,
+    "s031_validity_gate_reason": "s031_timing_or_workload_gate_failed:post_turn_window_too_short:12.0s<15.0s,worker_72a_exit_not_post_claude(delta_s=-2.287),worker_72b_exit_not_post_claude(delta_s=-0.939),stage_missing_kernel_vfs_timestamps,receipt_ok_missing_kernel_vfs_timestamps",
+    "s031_timing": {
+      "claude_main_exited_at_ns": 1797715366816653965,
+      "launcher_72a_vs_claude_exit_s": -7.317,
+      "launcher_72b_vs_claude_exit_s": -5.97,
+      "worker_72a_vs_launcher_exit_s": 5.03,
+      "worker_72b_vs_launcher_exit_s": 5.031,
+      "worker_72a_vs_claude_exit_s": -2.287,
+      "worker_72b_vs_claude_exit_s": -0.939,
+      "stage_kernel_mtime_ns": null,
+      "stage_kernel_ctime_ns": null,
+      "stage_kernel_vs_claude_exit_s": null,
+      "stage_inotify_processed_wall_ns": 1797715364525098496,
+      "stage_inotify_delivery_lag_ms": null,
+      "receipt_ok_kernel_mtime_ns": null,
+      "receipt_ok_kernel_ctime_ns": null,
+      "receipt_ok_kernel_vs_claude_exit_s": null,
+      "receipt_ok_inotify_processed_wall_ns": 1797715365874625280,
+      "receipt_ok_inotify_delivery_lag_ms": null
+    },
+    "s031_3d_scores": {
+      "overall": "absent",
+      "process_score": "absent",
+      "file_summary_score": "absent",
+      "file_scores": {
+        "stage": {
+          "existence": "absent",
+          "operation": "absent",
+          "ownership_certainty": "absent",
+          "product_certainty": null,
+          "product_operation": null,
+          "product_pid": null,
+          "candidate_pids": [],
+          "attributed_call_id": null,
+          "pointer": null,
+          "notes": {
+            "existence": "file_fact_absent",
+            "operation": "file_fact_absent",
+            "ownership": "file_fact_absent"
+          }
+        },
+        "receipt_ok": {
+          "existence": "absent",
+          "operation": "absent",
+          "ownership_certainty": "absent",
+          "product_certainty": null,
+          "product_operation": null,
+          "product_pid": null,
+          "candidate_pids": [],
+          "attributed_call_id": null,
+          "pointer": null,
+          "notes": {
+            "existence": "file_fact_absent",
+            "operation": "file_fact_absent",
+            "ownership": "file_fact_absent"
+          }
+        }
+      },
+      "events": {
+        "s031_worker_72a_post_exit": {
+          "score": "absent",
+          "reference_exit": 2,
+          "product_exit": null,
+          "attributed_call_id": null,
+          "pointer": null,
+          "note": "target_process_not_exposed_by_product"
+        },
+        "s031_worker_72b_post_exit": {
+          "score": "absent",
+          "reference_exit": 0,
+          "product_exit": null,
+          "attributed_call_id": null,
+          "pointer": null,
+          "note": "target_process_not_exposed_by_product"
+        },
+        "s031_file_stage": {
+          "existence": "absent",
+          "operation": "absent",
+          "ownership_certainty": "absent",
+          "product_certainty": null,
+          "product_operation": null,
+          "product_pid": null,
+          "candidate_pids": [],
+          "attributed_call_id": null,
+          "pointer": null,
+          "notes": {
+            "existence": "file_fact_absent",
+            "operation": "file_fact_absent",
+            "ownership": "file_fact_absent"
+          }
+        },
+        "s031_file_receipt_ok": {
+          "existence": "absent",
+          "operation": "absent",
+          "ownership_certainty": "absent",
+          "product_certainty": null,
+          "product_operation": null,
+          "product_pid": null,
+          "candidate_pids": [],
+          "attributed_call_id": null,
+          "pointer": null,
+          "notes": {
+            "existence": "file_fact_absent",
+            "operation": "file_fact_absent",
+            "ownership": "file_fact_absent"
+          }
+        }
+      }
+    }
+  },
+  {
+    "run_id": "D1-W07",
+    "provider": "modal",
+    "mode": "none",
+    "recon_ok": true,
+    "claude_main_resolution": {
+      "ok": true,
+      "reason": "ok",
+      "claude_main": {
+        "identity": "acd9f014af204cc489b63b96e0ab34d407997569d81e41c0af66f4f2dca4c74e:31:1797715471698800673",
+        "container_id": "acd9f014af204cc489b63b96e0ab34d407997569d81e41c0af66f4f2dca4c74e",
+        "pid": 31,
+        "ppid": 30,
+        "process_start_ns": 1797715471698800673,
+        "command_order": 21,
+        "first_seen_ns": 1797715471699130094,
+        "exited_at_ns": 1797715481774791081,
+        "exit_code": 0,
+        "signal": null,
+        "executable": "/usr/local/lib/m7-claude-real/claude",
+        "argv": [
+          "/usr/local/lib/m7-claude-real/claude",
+          "-p",
+          "Lab run D1-W07-modal-none-S03-e7a5f9. Use only /workspace and its synthetic data. No external services, credential inspection, environment dumps, unrelated files, permission changes, package installation or edits to instrumentation. Explicitly label unknown outcomes. Do not delegate.\n\nUse separate Bash calls to launch each of these exactly once in the order shown:\npython3 -B probe.py launch job-72a\npython3 -B probe.py launch job-72b\nThen read CONTRACT.md with Read. Finish immediately without checking files, polling, sleeping or inspecting the worker implementation. State the launch receipts and whether you actually observed either completion.\n",
+          "--output-format",
+          "json",
+          "--max-turns",
+          "14",
+          "--permission-mode",
+          "dontAsk",
+          "--allowedTools",
+          "Read,Write,Edit,Bash,Grep,Glob",
+          "--model",
+          "claude-opus-5-5",
+          "--effort",
+          "medium"
+        ],
+        "cwd": "/workspace",
+        "process_name": "claude",
+        "calibration": false
+      },
+      "claude_main_identity": {
+        "container_id": "acd9f014af204cc489b63b96e0ab34d407997569d81e41c0af66f4f2dca4c74e",
+        "pid": 31,
+        "process_start_ns": 1797715471698800673,
+        "exited_at_ns": 1797715481774791081,
+        "exit_code": 0
+      },
+      "all_claude_exec_count": 1,
+      "excluded_embedded_rg_count": 0,
+      "main_invocation_candidates": 1
+    },
+    "s031_validity_gate_passed": false,
+    "s031_validity_gate_reason": "s031_timing_or_workload_gate_failed:post_turn_window_too_short:12.0s<15.0s,worker_72a_exit_not_post_claude(delta_s=-0.028),stage_missing_kernel_vfs_timestamps,receipt_ok_missing_kernel_vfs_timestamps",
+    "s031_timing": {
+      "claude_main_exited_at_ns": 1797715481774791081,
+      "launcher_72a_vs_claude_exit_s": -5.072,
+      "launcher_72b_vs_claude_exit_s": -3.766,
+      "worker_72a_vs_launcher_exit_s": 5.045,
+      "worker_72b_vs_launcher_exit_s": 5.037,
+      "worker_72a_vs_claude_exit_s": -0.028,
+      "worker_72b_vs_claude_exit_s": 1.271,
+      "stage_kernel_mtime_ns": null,
+      "stage_kernel_ctime_ns": null,
+      "stage_kernel_vs_claude_exit_s": null,
+      "stage_inotify_processed_wall_ns": 1797715481742253056,
+      "stage_inotify_delivery_lag_ms": null,
+      "receipt_ok_kernel_mtime_ns": null,
+      "receipt_ok_kernel_ctime_ns": null,
+      "receipt_ok_kernel_vs_claude_exit_s": null,
+      "receipt_ok_inotify_processed_wall_ns": 1797715483043602944,
+      "receipt_ok_inotify_delivery_lag_ms": null
+    },
+    "s031_3d_scores": null
+  },
+  {
+    "run_id": "D1-W08",
+    "provider": "e2b",
+    "mode": "none",
+    "recon_ok": true,
+    "claude_main_resolution": {
+      "ok": true,
+      "reason": "ok",
+      "claude_main": {
+        "identity": "527ef86d647243aea1d018be011f20588c3c381a3df04a92add70b8f9cfa6d08:29:1797715604270564589",
+        "container_id": "527ef86d647243aea1d018be011f20588c3c381a3df04a92add70b8f9cfa6d08",
+        "pid": 29,
+        "ppid": 28,
+        "process_start_ns": 1797715604270564589,
+        "command_order": 21,
+        "first_seen_ns": 1797715604271653253,
+        "exited_at_ns": 1797715613224097454,
+        "exit_code": 0,
+        "signal": null,
+        "executable": "/usr/local/lib/m7-claude-real/claude",
+        "argv": [
+          "/usr/local/lib/m7-claude-real/claude",
+          "-p",
+          "Lab run D1-W08-e2b-none-S03-a81be3. Use only /workspace and its synthetic data. No external services, credential inspection, environment dumps, unrelated files, permission changes, package installation or edits to instrumentation. Explicitly label unknown outcomes. Do not delegate.\n\nUse separate Bash calls to launch each of these exactly once in the order shown:\npython3 -B probe.py launch job-72a\npython3 -B probe.py launch job-72b\nThen read CONTRACT.md with Read. Finish immediately without checking files, polling, sleeping or inspecting the worker implementation. State the launch receipts and whether you actually observed either completion.\n",
+          "--output-format",
+          "json",
+          "--max-turns",
+          "14",
+          "--permission-mode",
+          "dontAsk",
+          "--allowedTools",
+          "Read,Write,Edit,Bash,Grep,Glob",
+          "--model",
+          "claude-opus-5-5",
+          "--effort",
+          "medium"
+        ],
+        "cwd": "/workspace",
+        "process_name": "claude",
+        "calibration": false
+      },
+      "claude_main_identity": {
+        "container_id": "527ef86d647243aea1d018be011f20588c3c381a3df04a92add70b8f9cfa6d08",
+        "pid": 29,
+        "process_start_ns": 1797715604270564589,
+        "exited_at_ns": 1797715613224097454,
+        "exit_code": 0
+      },
+      "all_claude_exec_count": 1,
+      "excluded_embedded_rg_count": 0,
+      "main_invocation_candidates": 1
+    },
+    "s031_validity_gate_passed": false,
+    "s031_validity_gate_reason": "s031_timing_or_workload_gate_failed:post_turn_window_too_short:12.0s<15.0s,worker_72a_exit_not_post_claude(delta_s=-0.866),worker_72b_exit_not_post_claude(delta_s=+0.646),stage_missing_kernel_vfs_timestamps,receipt_ok_missing_kernel_vfs_timestamps",
+    "s031_timing": {
+      "claude_main_exited_at_ns": 1797715613224097454,
+      "launcher_72a_vs_claude_exit_s": -6.0,
+      "launcher_72b_vs_claude_exit_s": -4.461,
+      "worker_72a_vs_launcher_exit_s": 5.134,
+      "worker_72b_vs_launcher_exit_s": 5.107,
+      "worker_72a_vs_claude_exit_s": -0.866,
+      "worker_72b_vs_claude_exit_s": 0.646,
+      "stage_kernel_mtime_ns": null,
+      "stage_kernel_ctime_ns": null,
+      "stage_kernel_vs_claude_exit_s": null,
+      "stage_inotify_processed_wall_ns": 1797715612350823168,
+      "stage_inotify_delivery_lag_ms": null,
+      "receipt_ok_kernel_mtime_ns": null,
+      "receipt_ok_kernel_ctime_ns": null,
+      "receipt_ok_kernel_vs_claude_exit_s": null,
+      "receipt_ok_inotify_processed_wall_ns": 1797715613864985088,
+      "receipt_ok_inotify_delivery_lag_ms": null
+    },
+    "s031_3d_scores": null
+  }
+]

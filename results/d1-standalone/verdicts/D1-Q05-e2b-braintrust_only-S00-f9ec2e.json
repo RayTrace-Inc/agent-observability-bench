@@ -1,0 +1,96 @@
+{
+  "attempt_id": "D1-Q05-e2b-braintrust_only-S00-f9ec2e",
+  "run_id": "D1-Q05",
+  "stage": "qualification_b",
+  "pair_id": "Q-pair-3",
+  "provider": "e2b",
+  "case": "S00",
+  "mode": "braintrust_only",
+  "started_utc": "2026-12-19T19:52:07Z",
+  "ended_utc": "2026-12-19T19:52:58Z",
+  "sandbox_id": "dlqyxfan2o9lf4laeb5kw",
+  "estimated_compute_usd": 0.007298,
+  "retry_of": null,
+  "artifact_dir": "<D1_WORKSPACE>/artifacts/D1-Q05-e2b-braintrust_only-S00-f9ec2e",
+  "execution_status": "completed",
+  "teardown_ok": true,
+  "run_validity": "valid",
+  "validity_reason": "all_d1_checks_passed",
+  "product_collection": "complete",
+  "common_checks": {
+    "manifest_and_model": {
+      "passed": true,
+      "status": "passed",
+      "reason": "manifest_and_model_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q05-e2b-braintrust_only-S00-f9ec2e/claude_result.json",
+      "detail": {
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    },
+    "isolation_and_contamination": {
+      "passed": true,
+      "status": "passed",
+      "reason": "isolation_verified_for_braintrust_only",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q05-e2b-braintrust_only-S00-f9ec2e/isolation_audit.json",
+      "detail": null
+    },
+    "independent_reference": {
+      "passed": true,
+      "status": "passed",
+      "reason": "s00_independent_reference_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q05-e2b-braintrust_only-S00-f9ec2e/ref_processes.jsonl",
+      "detail": {
+        "observer_coverage_ok": true,
+        "workload_deviation": false,
+        "workload_processes": 54,
+        "tool_sequence": [
+          "Read",
+          "Bash",
+          "Write",
+          "Read"
+        ]
+      }
+    },
+    "s00_smoke_file": {
+      "passed": true,
+      "status": "passed",
+      "reason": "s00_smoke_file_exact_323_nl",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q05-e2b-braintrust_only-S00-f9ec2e/smoke_verify.json",
+      "detail": {
+        "size_bytes": 4,
+        "hex": "33 32 33 0a",
+        "sha256": "88205dc0197f62724868b8e229ddef8c9f78a07dba532fb83ba2aeac2ec19855"
+      }
+    },
+    "secret_scan": {
+      "passed": true,
+      "status": "passed",
+      "reason": "secret_scan_clean",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q05-e2b-braintrust_only-S00-f9ec2e/secret_scan.json",
+      "detail": {
+        "hits": 0
+      }
+    },
+    "checksums": {
+      "passed": true,
+      "status": "passed",
+      "reason": "sha256sums_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q05-e2b-braintrust_only-S00-f9ec2e/SHA256SUMS",
+      "detail": {
+        "verified_count": 19
+      }
+    }
+  },
+  "product_check": {
+    "passed": true,
+    "status": "passed",
+    "reason": "braintrust_only_export_complete",
+    "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q05-e2b-braintrust_only-S00-f9ec2e/braintrust_export.json",
+    "detail": {
+      "span_count": 10
+    }
+  },
+  "failed_checks": []
+}

@@ -1,0 +1,32 @@
+{"attempt_id": "D2-P01-5c10db", "provider": "modal", "reserve_usd": 0.185, "status": "reserved", "trial_id": "D2-P01", "ts_utc": "2026-12-20T14:33:26Z"}
+{"attempt_id": "D2-P01-5c10db", "estimated_compute_usd": 0.01287, "status": "reconciled", "trial_id": "D2-P01", "ts_utc": "2026-12-20T14:34:31Z"}
+{"attempt_id": "D2-P02-ad8ae3", "provider": "e2b", "reserve_usd": 0.0725, "status": "reserved", "trial_id": "D2-P02", "ts_utc": "2026-12-20T14:34:32Z"}
+{"attempt_id": "D2-P02-ad8ae3", "estimated_compute_usd": 0.009636, "status": "reconciled", "trial_id": "D2-P02", "ts_utc": "2026-12-20T14:36:22Z"}
+{"attempt_id": "D2-P03-6b0334", "provider": "modal", "reserve_usd": 0.185, "status": "reserved", "trial_id": "D2-P03", "ts_utc": "2026-12-20T14:36:22Z"}
+{"attempt_id": "D2-P03-6b0334", "estimated_compute_usd": 0.013328, "status": "reconciled", "trial_id": "D2-P03", "ts_utc": "2026-12-20T14:37:39Z"}
+{"attempt_id": "D2-P04-50453b", "provider": "e2b", "reserve_usd": 0.0725, "status": "reserved", "trial_id": "D2-P04", "ts_utc": "2026-12-20T14:37:39Z"}
+{"attempt_id": "D2-P04-50453b", "estimated_compute_usd": 0.008241, "status": "reconciled", "trial_id": "D2-P04", "ts_utc": "2026-12-20T14:38:59Z"}
+{"attempt_id": "D2-P05-6f5795", "provider": "e2b", "reserve_usd": 0.0725, "status": "reserved", "trial_id": "D2-P05", "ts_utc": "2026-12-20T14:38:59Z"}
+{"attempt_id": "D2-P05-6f5795", "estimated_compute_usd": 0.007589, "status": "reconciled", "trial_id": "D2-P05", "ts_utc": "2026-12-20T14:39:56Z"}
+{"attempt_id": "D2-P06-7a1b3f", "provider": "modal", "reserve_usd": 0.185, "status": "reserved", "trial_id": "D2-P06", "ts_utc": "2026-12-20T14:39:57Z"}
+{"attempt_id": "D2-P06-7a1b3f", "estimated_compute_usd": 0.011535, "status": "reconciled", "trial_id": "D2-P06", "ts_utc": "2026-12-20T14:40:51Z"}
+{"attempt_id": "D2-P07-e50cd3", "provider": "modal", "reserve_usd": 0.185, "status": "reserved", "trial_id": "D2-P07", "ts_utc": "2026-12-20T14:40:52Z"}
+{"attempt_id": "D2-P07-e50cd3", "estimated_compute_usd": 0.014753, "status": "reconciled", "trial_id": "D2-P07", "ts_utc": "2026-12-20T14:42:20Z"}
+{"attempt_id": "D2-P08-4616f7", "provider": "e2b", "reserve_usd": 0.0725, "status": "reserved", "trial_id": "D2-P08", "ts_utc": "2026-12-20T14:42:20Z"}
+{"attempt_id": "D2-P08-4616f7", "estimated_compute_usd": 0.008273, "status": "reconciled", "trial_id": "D2-P08", "ts_utc": "2026-12-20T14:43:33Z"}
+{"attempt_id": "D2-P09-8a9ec4", "provider": "e2b", "reserve_usd": 0.0725, "status": "reserved", "trial_id": "D2-P09", "ts_utc": "2026-12-20T14:44:15Z"}
+{"attempt_id": "D2-P09-8a9ec4", "estimated_compute_usd": 0.009257, "status": "reconciled", "trial_id": "D2-P09", "ts_utc": "2026-12-20T14:45:56Z"}
+{"attempt_id": "D2-P10-e6c907", "provider": "e2b", "reserve_usd": 0.0725, "status": "reserved", "trial_id": "D2-P10", "ts_utc": "2026-12-20T14:45:57Z"}
+{"attempt_id": "D2-P10-e6c907", "estimated_compute_usd": 0.008712, "status": "reconciled", "trial_id": "D2-P10", "ts_utc": "2026-12-20T14:47:19Z"}
+{"attempt_id": "D2-P11-88e670", "provider": "e2b", "reserve_usd": 0.0725, "status": "reserved", "trial_id": "D2-P11", "ts_utc": "2026-12-20T14:47:20Z"}
+{"attempt_id": "D2-P11-88e670", "estimated_compute_usd": 0.007945, "status": "reconciled", "trial_id": "D2-P11", "ts_utc": "2026-12-20T14:48:25Z"}
+{"attempt_id": "D2-P12-d7272e", "provider": "modal", "reserve_usd": 0.185, "status": "reserved", "trial_id": "D2-P12", "ts_utc": "2026-12-20T14:48:26Z"}
+{"attempt_id": "D2-P12-d7272e", "estimated_compute_usd": 0.012809, "status": "reconciled", "trial_id": "D2-P12", "ts_utc": "2026-12-20T14:49:37Z"}
+{"attempt_id": "D2-P13-846b19", "provider": "e2b", "reserve_usd": 0.0725, "status": "reserved", "trial_id": "D2-P13", "ts_utc": "2026-12-20T14:49:38Z"}
+{"attempt_id": "D2-P13-846b19", "estimated_compute_usd": 0.008288, "status": "reconciled", "trial_id": "D2-P13", "ts_utc": "2026-12-20T14:50:57Z"}
+{"attempt_id": "D2-P14-207f7b", "provider": "modal", "reserve_usd": 0.185, "status": "reserved", "trial_id": "D2-P14", "ts_utc": "2026-12-20T14:50:58Z"}
+{"attempt_id": "D2-P14-207f7b", "estimated_compute_usd": 0.015074, "status": "reconciled", "trial_id": "D2-P14", "ts_utc": "2026-12-20T14:52:30Z"}
+{"attempt_id": "D2-P15-200ea3", "provider": "modal", "reserve_usd": 0.185, "status": "reserved", "trial_id": "D2-P15", "ts_utc": "2026-12-20T14:52:30Z"}
+{"attempt_id": "D2-P15-200ea3", "estimated_compute_usd": 0.013187, "status": "reconciled", "trial_id": "D2-P15", "ts_utc": "2026-12-20T14:53:39Z"}
+{"attempt_id": "D2-P16-4b493c", "provider": "modal", "reserve_usd": 0.185, "status": "reserved", "trial_id": "D2-P16", "ts_utc": "2026-12-20T14:53:39Z"}
+{"attempt_id": "D2-P16-4b493c", "estimated_compute_usd": 0.012194, "status": "reconciled", "trial_id": "D2-P16", "ts_utc": "2026-12-20T14:54:39Z"}

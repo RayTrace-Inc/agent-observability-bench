@@ -1,0 +1,50 @@
+{
+  "source": "private D2 workspace artifacts/ (sealed, not published)",
+  "attempts": [
+    {
+      "attempt": "D2-P01-5c10db",
+      "rows_kept": {
+        "agent_tool_calls": 4,
+        "agent_payloads": 8,
+        "runtime_events": 245,
+        "runtime_processes": 105,
+        "runtime_attributions": 12,
+        "facts": 7
+      },
+      "source_sha256": {
+        "evidence.db": "01308de70f6ab614a3458787d629b8819b6343b457dca0bb617ff2b33fd77458",
+        "runtime.db": "cb185e2983039d70da6148dc201c4c9974dac98dc323b27bf43005032c0ced08"
+      }
+    },
+    {
+      "attempt": "D2-P08-4616f7",
+      "rows_kept": {
+        "agent_tool_calls": 4,
+        "agent_payloads": 8,
+        "runtime_events": 231,
+        "runtime_processes": 98,
+        "runtime_attributions": 10,
+        "facts": 6
+      },
+      "source_sha256": {
+        "evidence.db": "4585dbd1d10328ab7c517df1c8ac1f60916fd85f3e211a80d3c61ecf656e293d",
+        "runtime.db": "fdbf8fa7837a0eb42c3828bb7b4f542683d276bd71f1122f0eb59be4be41a954"
+      }
+    },
+    {
+      "attempt": "D2-P10-e6c907",
+      "rows_kept": {
+        "agent_tool_calls": 4,
+        "agent_payloads": 8,
+        "runtime_events": 233,
+        "runtime_processes": 99,
+        "runtime_attributions": 11,
+        "facts": 7
+      },
+      "source_sha256": {
+        "evidence.db": "c61df929420b10ce8443b8e100f32983680df80f6e83cebd8870109c83d9441c",
+        "runtime.db": "f70ed9bfaa8db9eb1beb7186e4511483ca1c51655d4df12b019a515866de9028"
+      }
+    }
+  ]
+}

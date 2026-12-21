@@ -1,0 +1,9 @@
+{"kind": "observer_started", "pid": 1554, "ts_mono": 39.444051696, "ts_wall": 1797713483.3622866, "watch_roots": ["/workspace"]}
+{"cookie": 0, "events": ["CREATE"], "kind": "fs_event", "path": "/workspace/.d1-cal/a.tmp", "ts_mono": 39.967130185, "ts_wall": 1797713483.8853657}
+{"cookie": 2383, "events": ["MOVED_FROM"], "kind": "fs_event", "path": "/workspace/.d1-cal/a.tmp", "ts_mono": 39.968937434, "ts_wall": 1797713483.887174}
+{"cookie": 2383, "events": ["MOVED_TO"], "kind": "fs_event", "path": "/workspace/.d1-cal/b.ok", "sha256": "45bb4680bbf92240221053a0c4bf93251a51b2d30ccd58b1f1fea3b2145d9ee1", "ts_mono": 39.968947308, "ts_wall": 1797713483.887184}
+{"cookie": 0, "events": ["DELETE"], "kind": "fs_event", "path": "/workspace/.d1-cal/b.ok", "ts_mono": 40.49533092, "ts_wall": 1797713484.4135664}
+{"cookie": 0, "events": ["CLOSE_WRITE"], "kind": "fs_event", "path": "/workspace/.d1-cal/b.ok", "sha256": null, "ts_mono": 40.495357587, "ts_wall": 1797713484.413594}
+{"cookie": 0, "events": ["DELETE", "ISDIR"], "kind": "fs_event", "path": "/workspace/.d1-cal", "ts_mono": 40.497909947, "ts_wall": 1797713484.4161458}
+{"cookie": 0, "events": [], "kind": "fs_event", "path": "/workspace/.d1-cal", "ts_mono": 40.497925432, "ts_wall": 1797713484.416162}
+{"kind": "observer_stopped", "overflows": 0, "ts_mono": 55.661552857, "ts_wall": 1797713499.5797887}

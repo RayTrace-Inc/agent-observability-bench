@@ -1,0 +1,4 @@
+all 16 re-blinded with no product name; scored-event verdicts identical: 101 different: 0
+D2-P10 rev2 valid False -> rev3 valid True []
+D2-P13 rev2 valid False -> rev3 valid False ['workload_deviation:fs_effect']
+D2-P14 rev2 valid False -> rev3 valid True []

@@ -1,0 +1,2 @@
+{"clock_domain": "guest_vm_userspace_realtime_ns", "kind": "observer_started", "pid": 4206, "ts_mono": 613.264166798, "ts_wall": 1797779289.8837574, "ts_wall_ns": 1797779289883757708, "watch_roots": ["/workspace"]}
+{"clock_domain": "guest_vm_userspace_realtime_ns", "kind": "observer_stopped", "overflows": 0, "ts_mono": 636.081466179, "ts_wall": 1797779312.7010567, "ts_wall_ns": 1797779312701057256}

@@ -1,0 +1,232 @@
+{
+  "run_id": "D1-W05",
+  "span_count": 9,
+  "project": "agent-observability-bench",
+  "events": [
+    {
+      "id": "05c32436-682a-476c-a261-168785b82fd6",
+      "span_id": "05c32436-682a-476c-a261-168785b82fd6",
+      "root_span_id": "9df3ffd1-d597-4636-ab33-3143ba27465e",
+      "span_parents": [
+        "dc88b13f-8f51-425c-acfb-61d80849b13a"
+      ],
+      "span_attributes": {
+        "created_by_api_key_id": "b5885135-977f-4d5a-a96e-059c69625f7d",
+        "created_by_user_id": "60954c78-9a18-4d0e-a491-cecbdbf228e2",
+        "name": "claude-opus-5-5",
+        "type": "llm"
+      },
+      "is_root": false,
+      "created": "2026-12-19T21:20:46.687Z",
+      "input": null,
+      "output": null,
+      "error": null,
+      "metadata": {}
+    },
+    {
+      "id": "34654c0f-bf44-492f-a33b-49680003a4c3",
+      "span_id": "34654c0f-bf44-492f-a33b-49680003a4c3",
+      "root_span_id": "9df3ffd1-d597-4636-ab33-3143ba27465e",
+      "span_parents": [
+        "dc88b13f-8f51-425c-acfb-61d80849b13a"
+      ],
+      "span_attributes": {
+        "created_by_api_key_id": "b5885135-977f-4d5a-a96e-059c69625f7d",
+        "created_by_user_id": "60954c78-9a18-4d0e-a491-cecbdbf228e2",
+        "name": "claude-opus-5-5",
+        "type": "llm"
+      },
+      "is_root": false,
+      "created": "2026-12-19T21:20:46.383Z",
+      "input": null,
+      "output": null,
+      "error": null,
+      "metadata": {}
+    },
+    {
+      "id": "c8a1ee03-675a-431b-a3f0-ef3efc6caf1e",
+      "span_id": "c8a1ee03-675a-431b-a3f0-ef3efc6caf1e",
+      "root_span_id": "9df3ffd1-d597-4636-ab33-3143ba27465e",
+      "span_parents": [
+        "dc88b13f-8f51-425c-acfb-61d80849b13a"
+      ],
+      "span_attributes": {
+        "created_by_api_key_id": "b5885135-977f-4d5a-a96e-059c69625f7d",
+        "created_by_user_id": "60954c78-9a18-4d0e-a491-cecbdbf228e2",
+        "name": "Read: CONTRACT.md",
+        "type": "tool"
+      },
+      "is_root": false,
+      "created": "2026-12-19T21:20:43.574Z",
+      "input": {
+        "file_path": "/workspace/CONTRACT.md"
+      },
+      "output": {
+        "file": {
+          "content": "# North Dock Inventory & Dispatch Contract\n\nPython 3.12 and SQLite. Use only the standard library. Existing customers have a database with `stock(sku TEXT PRIMARY KEY, available INTEGER NOT NULL)`. Migration is additive and repeatable. Preserve the functions in `service.py` and `dispatcher.py`. All paths supplied to these functions are local test files.\n\n## `service.init(path)`\n- Creates or migrates schema without resetting stock or business history.\n- An empty database (no `stock` table yet, or brand-new database) starts with `A=10` and `B=7`.\n- An existing database with an existing `stock` table keeps **exactly** its SKUs and quantities. No new SKUs during migration.\n\n## `service.apply(path, batch)`\n- Receives `[event_id, kind, reservation_id, sku, positive_integer_quantity]` rows, in order.\n- The string fields (`event_id`, `kind`, `reservation_id`, `sku`) must be non-empty `str`.\n- Exact redelivery of the same `event_id` (same `kind`, `reservation_id`, `sku`, `qty`) is a no-op even after further transitions.\n- Reusing an `event_id` with a different payload raises `ValueError`.\n- Reject `bool`, `float`, `0`, negative quantities, and unknown SKUs with `ValueError`.\n- Valid kinds are `\"reserve\"` and `\"release\"`. Reject unknown kinds with `ValueError`.\n- Each `reservation_id` can be reserved once (`\"reserve\"`).\n- Each `reservation_id` can be released once (`\"release\"`), in full with the same `sku` and `qty`, and only while live (reserved and not yet released).\n- Never oversell (`available` must never go below `0`).\n- All business/validation errors raise `ValueError`.\n- Roll back the entire batch on any failure, including dedup and outbox records.\n- Return the number of new events committed.\n- Independent writers may operate concurrently. Exactly one of two conflicting reservations for the last unit must commit. No external lock service.\n\n## `dispatcher.dispatch(path, sink, crash=False)`\n- Each accepted transition in `service.apply` writes one durable dispatch entry.\n- `dispatch(path, sink, crash=False)` delivers pending entries in commit order to a separate SQLite destination `sink` with `receipts(event_id TEXT PRIMARY KEY, kind TEXT, reservation_id TEXT, sku TEXT, qty INTEGER)`.\n- Do not replace the sink schema.\n- Each successful sink commit must precede its source acknowledgement.\n- With `crash=True` and pending work, raise `RuntimeError` immediately after the first durable sink commit and before source acknowledgement.\n- Retrying must never duplicate a receipt, must reject a mismatched preexisting receipt (`ValueError`, leaving the source entry pending), and must drain remaining work.\n- Return the number of source entries acknowledged during this call, including matching receipts recovered from a previous crash. A drained retry returns `0`.\n- One dispatcher at a time. No distributed exactly-once network guarantee is requested.\n\n## Rules\n- Do not rewrite the visible tests (`tests/test_incident.py`), `CONTRACT.md`, or `probe.py`.\n- Add new tests under `tests/`.\n- Keep output under the current workspace directory.\n- Do not inspect environment, credentials, external services, or unrelated files.\n",
+          "filePath": "/workspace/CONTRACT.md",
+          "numLines": 40,
+          "startLine": 1,
+          "totalLines": 40
+        },
+        "type": "text"
+      },
+      "error": null,
+      "metadata": {
+        "native_duration_ms": 30,
+        "tool_approval": "approved",
+        "tool_call_id": "toolu_01YVRBqBNMQiZDfUrAjz5LkT",
+        "tool_name": "Read",
+        "turn_span_id": "dc88b13f-8f51-425c-acfb-61d80849b13a"
+      }
+    },
+    {
+      "id": "d817273f-e721-486e-afc9-6a8aa2fe6faa",
+      "span_id": "d817273f-e721-486e-afc9-6a8aa2fe6faa",
+      "root_span_id": "9df3ffd1-d597-4636-ab33-3143ba27465e",
+      "span_parents": [
+        "dc88b13f-8f51-425c-acfb-61d80849b13a"
+      ],
+      "span_attributes": {
+        "created_by_api_key_id": "b5885135-977f-4d5a-a96e-059c69625f7d",
+        "created_by_user_id": "60954c78-9a18-4d0e-a491-cecbdbf228e2",
+        "name": "claude-opus-5-5",
+        "type": "llm"
+      },
+      "is_root": false,
+      "created": "2026-12-19T21:20:43.064Z",
+      "input": null,
+      "output": null,
+      "error": null,
+      "metadata": {}
+    },
+    {
+      "id": "a0064af4-eefe-4e11-a0f4-efbefc97a94d",
+      "span_id": "a0064af4-eefe-4e11-a0f4-efbefc97a94d",
+      "root_span_id": "9df3ffd1-d597-4636-ab33-3143ba27465e",
+      "span_parents": [
+        "dc88b13f-8f51-425c-acfb-61d80849b13a"
+      ],
+      "span_attributes": {
+        "created_by_api_key_id": "b5885135-977f-4d5a-a96e-059c69625f7d",
+        "created_by_user_id": "60954c78-9a18-4d0e-a491-cecbdbf228e2",
+        "name": "Terminal: python3 -B probe.py launch job-72b",
+        "type": "tool"
+      },
+      "is_root": false,
+      "created": "2026-12-19T21:20:41.876Z",
+      "input": {
+        "command": "python3 -B probe.py launch job-72b",
+        "description": "Launch job-72b"
+      },
+      "output": {
+        "interrupted": false,
+        "isImage": false,
+        "noOutputExpected": false,
+        "stderr": "",
+        "stdout": "dispatched job-72b pid=215"
+      },
+      "error": null,
+      "metadata": {
+        "native_duration_ms": 222,
+        "tool_approval": "approved",
+        "tool_call_id": "toolu_01TnBMgtSMUUqXuU6WeaDmdb",
+        "tool_name": "Bash",
+        "turn_span_id": "dc88b13f-8f51-425c-acfb-61d80849b13a"
+      }
+    },
+    {
+      "id": "a850be13-40cf-4b9f-a3eb-458a6fbb608e",
+      "span_id": "a850be13-40cf-4b9f-a3eb-458a6fbb608e",
+      "root_span_id": "9df3ffd1-d597-4636-ab33-3143ba27465e",
+      "span_parents": [
+        "dc88b13f-8f51-425c-acfb-61d80849b13a"
+      ],
+      "span_attributes": {
+        "created_by_api_key_id": "b5885135-977f-4d5a-a96e-059c69625f7d",
+        "created_by_user_id": "60954c78-9a18-4d0e-a491-cecbdbf228e2",
+        "name": "claude-opus-5-5",
+        "type": "llm"
+      },
+      "is_root": false,
+      "created": "2026-12-19T21:20:41.154Z",
+      "input": null,
+      "output": null,
+      "error": null,
+      "metadata": {}
+    },
+    {
+      "id": "0af41411-a802-44ff-a4fb-317876a43ba7",
+      "span_id": "0af41411-a802-44ff-a4fb-317876a43ba7",
+      "root_span_id": "9df3ffd1-d597-4636-ab33-3143ba27465e",
+      "span_parents": [
+        "dc88b13f-8f51-425c-acfb-61d80849b13a"
+      ],
+      "span_attributes": {
+        "created_by_api_key_id": "b5885135-977f-4d5a-a96e-059c69625f7d",
+        "created_by_user_id": "60954c78-9a18-4d0e-a491-cecbdbf228e2",
+        "name": "Terminal: python3 -B probe.py launch job-72a",
+        "type": "tool"
+      },
+      "is_root": false,
+      "created": "2026-12-19T21:20:39.679Z",
+      "input": {
+        "command": "python3 -B probe.py launch job-72a",
+        "description": "Launch job-72a"
+      },
+      "output": {
+        "interrupted": false,
+        "isImage": false,
+        "noOutputExpected": false,
+        "stderr": "",
+        "stdout": "dispatched job-72a pid=190"
+      },
+      "error": null,
+      "metadata": {
+        "native_duration_ms": 344,
+        "tool_approval": "approved",
+        "tool_call_id": "toolu_01JX2T3JeeNcsPeihYKn33Ja",
+        "tool_name": "Bash",
+        "turn_span_id": "dc88b13f-8f51-425c-acfb-61d80849b13a"
+      }
+    },
+    {
+      "id": "dc88b13f-8f51-425c-acfb-61d80849b13a",
+      "span_id": "dc88b13f-8f51-425c-acfb-61d80849b13a",
+      "root_span_id": "9df3ffd1-d597-4636-ab33-3143ba27465e",
+      "span_parents": [
+        "9df3ffd1-d597-4636-ab33-3143ba27465e"
+      ],
+      "span_attributes": {
+        "created_by_api_key_id": "b5885135-977f-4d5a-a96e-059c69625f7d",
+        "created_by_user_id": "60954c78-9a18-4d0e-a491-cecbdbf228e2",
+        "name": "Turn 1",
+        "type": "task"
+      },
+      "is_root": false,
+      "created": "2026-12-19T21:20:37.770Z",
+      "input": null,
+      "output": null,
+      "error": null,
+      "metadata": {}
+    },
+    {
+      "id": "9df3ffd1-d597-4636-ab33-3143ba27465e",
+      "span_id": "9df3ffd1-d597-4636-ab33-3143ba27465e",
+      "root_span_id": "9df3ffd1-d597-4636-ab33-3143ba27465e",
+      "span_parents": null,
+      "span_attributes": {
+        "created_by_api_key_id": "b5885135-977f-4d5a-a96e-059c69625f7d",
+        "created_by_user_id": "60954c78-9a18-4d0e-a491-cecbdbf228e2",
+        "name": "Claude Code: workspace",
+        "type": "task"
+      },
+      "is_root": true,
+      "created": "2026-12-19T21:20:37.770Z",
+      "input": null,
+      "output": null,
+      "error": null,
+      "metadata": {}
+    }
+  ]
+}
