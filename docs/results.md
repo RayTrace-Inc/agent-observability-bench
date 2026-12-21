@@ -5,7 +5,7 @@ Full web report with six worked side-by-side raw evidence cases: **[raytracer.si
 ## D2 Randomized, Blinded Validation (240 Trials)
 
 - **Pinned stack:** Claude Opus 5.5 (`medium`) · RayTrace `1.7.0` · gVisor `runsc 20260817.0` · Braintrust Claude Code plugin `3.2.1` · Langfuse Claude Code plugin `1.2.2`.
-- **Design:** 30 blocks of 8 trials (60 trials per standalone arm, split 30 E2B Firecracker microVMs + 30 Modal `runtime="vm"` microVMs; 16 pilot trials excluded). Executed under pre-registration revision 5 (`a6b3fa94`).
+- **Design:** 30 blocks of 8 trials (60 trials per standalone arm, split 30 E2B Firecracker microVMs + 30 Modal `runtime="vm"` microVMs; 16 pilot trials excluded). Executed under pre-registration revision 5 (`a6b3fa94`); revision 6 (`df1c0508`) subsequently removed trial identifiers from the Codex review packet after primary scoring and before independent review, with all scoring definitions unchanged.
 - **Reading counts:** Counts below are events (not runs). Randomized plans gave each arm a different count of eligible failures. P3 is a subset of P1. Ranges are 95% Wilson intervals.
 
 | Standalone arm | P1 · Failures confirmed | P2 · False positives | P3 · After Claude exited | Healthy confirmed | Files visible | Single file owner | Bash calls |
@@ -64,7 +64,8 @@ Deletes and transient create+delete files account for **24 of the 33 ambiguous c
 
 ## Independent Audit & Scope Disclosures
 
-- **Blinded review:** 48 coded trials (6 per arm and provider) were scored independently with a separate script and locked by SHA-256 before unblinding. **377/377** event verdicts agreed, **96/96** phantom counts matched, **1,911** primary event records were recomputed, **5,100/5,100** listed artifact hashes matched, and **240/240** teardowns were verified.
+- **Independent second scoring (Codex):** 48 coded trials (6 per arm and provider) were scored independently by **Codex** using a separate script over the **shared normalized Stage A claims and supplied reference truth** under the frozen criteria, then locked by SHA-256 before unblinding. **377/377** event verdicts agreed, **96/96** phantom counts matched, **1,911** primary event records were recomputed, **5,100/5,100** listed artifact hashes matched, and **240/240** teardowns were verified. This agreement measures consistency of Stage B adjudication on shared normalized evidence (product names were hidden, though record richness could suggest identity).
+- **Revision 6 packet-redaction disclosure:** The 240 main trials executed under pre-registration revision 5 (`a6b3fa94`). After primary scoring and before independent review, revision 6 (`df1c0508`) removed trial identifiers from the Codex review packet while leaving all scoring rules, extraction logic, and verdicts unchanged. This public repository preserves the frozen revision 5 pre-registration snapshot (`d2-randomized/prereg/manifest.json`).
 - **Fairness to Braintrust & Langfuse:** Braintrust exported **656 spans** and Langfuse exported **594 observations**, each recording **240/240** Bash calls. Only each vendor’s shipped Claude Code plugin (`3.2.1`, `1.2.2`) was tested — not custom instrumentation, LLM evals, prompt management, or hosted analytics.
 - **Zero false positives caveat:** Silence also scores zero on P2; no arm produced phantom claims or false failures on auxiliary controls.
 - **Infrastructure trade-off:** RayTrace requires a gVisor-backed sandbox (local Lima, RayTrace Cloud, E2B, or Modal `runtime="vm"`), while Braintrust and Langfuse install as lightweight plugins.

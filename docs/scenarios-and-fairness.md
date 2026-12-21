@@ -48,6 +48,8 @@ agent-observability-bench/
 │   ├── running-your-tool.md        # Step-by-step guide to testing another tool
 │   ├── scenarios-and-fairness.md   # This document
 │   └── ci.md                       # Local CI and exclusion audit documentation
+├── examples/
+│   └── reference_adapter/          # Executable Stage A reference adapter + sample export
 ├── harness/
 │   ├── d1_manifest.py              # D1 matrix, pair gates, approval & budget checks
 │   ├── d1_process.py               # Shared strict Python/tail parser & reference matcher
