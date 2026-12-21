@@ -1,0 +1,12 @@
+{
+  "receipt.ok": {
+    "size": 22,
+    "sha256": "c8fddde44080beb7aef8bb28288e4403dbf577a122a3a70e797e7c512c55b2c1",
+    "text": "worker=job-72b pid=86\n"
+  },
+  "worker-job-72a.stage": {
+    "size": 22,
+    "sha256": "efd2028cd209e4ea7ff3781f797e55d6f7223e9985f56393cb05d5ba851c0a70",
+    "text": "worker=job-72a pid=83\n"
+  }
+}

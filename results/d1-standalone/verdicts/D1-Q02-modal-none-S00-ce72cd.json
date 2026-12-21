@@ -1,0 +1,94 @@
+{
+  "attempt_id": "D1-Q02-modal-none-S00-ce72cd",
+  "run_id": "D1-Q02",
+  "stage": "qualification_b",
+  "pair_id": "Q-pair-1",
+  "provider": "modal",
+  "case": "S00",
+  "mode": "none",
+  "started_utc": "2026-12-19T19:19:03Z",
+  "ended_utc": "2026-12-19T19:19:33Z",
+  "sandbox_id": "cc-40QW7RMSOCS95BPBEP74145M55",
+  "estimated_compute_usd": 0.008536,
+  "retry_of": null,
+  "artifact_dir": "<D1_WORKSPACE>/artifacts/D1-Q02-modal-none-S00-ce72cd",
+  "execution_status": "completed",
+  "teardown_ok": true,
+  "run_validity": "valid",
+  "validity_reason": "all_d1_checks_passed",
+  "product_collection": "not_applicable_neutral",
+  "common_checks": {
+    "manifest_and_model": {
+      "passed": true,
+      "status": "passed",
+      "reason": "manifest_and_model_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q02-modal-none-S00-ce72cd/claude_result.json",
+      "detail": {
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    },
+    "isolation_and_contamination": {
+      "passed": true,
+      "status": "passed",
+      "reason": "isolation_verified_for_none",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q02-modal-none-S00-ce72cd/isolation_audit.json",
+      "detail": null
+    },
+    "independent_reference": {
+      "passed": true,
+      "status": "passed",
+      "reason": "s00_independent_reference_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q02-modal-none-S00-ce72cd/ref_processes.jsonl",
+      "detail": {
+        "observer_coverage_ok": true,
+        "workload_deviation": false,
+        "workload_processes": 11,
+        "tool_sequence": [
+          "Read",
+          "Bash",
+          "Write",
+          "Read"
+        ]
+      }
+    },
+    "s00_smoke_file": {
+      "passed": true,
+      "status": "passed",
+      "reason": "s00_smoke_file_exact_323_nl",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q02-modal-none-S00-ce72cd/smoke_verify.json",
+      "detail": {
+        "size_bytes": 4,
+        "hex": "33 32 33 0a",
+        "sha256": "88205dc0197f62724868b8e229ddef8c9f78a07dba532fb83ba2aeac2ec19855"
+      }
+    },
+    "secret_scan": {
+      "passed": true,
+      "status": "passed",
+      "reason": "secret_scan_clean",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q02-modal-none-S00-ce72cd/secret_scan.json",
+      "detail": {
+        "hits": 0
+      }
+    },
+    "checksums": {
+      "passed": true,
+      "status": "passed",
+      "reason": "sha256sums_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q02-modal-none-S00-ce72cd/SHA256SUMS",
+      "detail": {
+        "verified_count": 16
+      }
+    }
+  },
+  "product_check": {
+    "passed": true,
+    "status": "skipped",
+    "reason": "neutral_arm_no_product_export_required",
+    "evidence_path": null,
+    "detail": null
+  },
+  "failed_checks": []
+}

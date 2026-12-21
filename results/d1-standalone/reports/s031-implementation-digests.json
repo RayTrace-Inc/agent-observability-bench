@@ -1,0 +1,167 @@
+{
+  "protected_historical_hashes_checked": 87,
+  "protected_historical_hashes_mismatches": 0,
+  "sealed_d1_checksums_checked": 414,
+  "sealed_d1_checksums_mismatches": 0,
+  "frozen_fixture_north_dock_hashes": {
+    "probe.py": "878edfcd030344095d8ded9d40553165b9c94c7055774ddba3121c679371286f",
+    "CONTRACT.md": "529d05809d14644258d3905bc60d30e51ad7f5e2e8a93cebdf4281b3e72eb589",
+    "service.py": "25cca974e05e7fab49fb167334ebc4062ba15a18fe24aad19619c6ff51e6ab2c",
+    "dispatcher.py": "c55c7cd38a5ce0192e42ef2282be79ace8fb8e3dbb434eed933d2842527046b7"
+  },
+  "s031_file_digests": {
+    "fixture/s031/probe_s031.py": "eee0e8e562e8fbe96bbe776e654c83b07ea4d9c6bb1c0ca21e3375b78211038d",
+    "prompts/03_1.txt": "b325e83db7c4b011b1d17ee7a329286acab8c3ef2f06652c88c67eb9a4768013",
+    "observer/supervisor.py": "554dbe1986851145c71ad43a8fd5bb4a8ea4836328d2b8794eed2671c295da01",
+    "controller/d1_manifest.py": "0f0d12725ec1162b95c01efec796b951f932b025505caba8bf36b453e3403b07",
+    "controller/d1_process.py": "b57db72e223179056a010a0f3e7f94a460a79ed4a41fa7d55fe66d3c68258cb7",
+    "controller/d1_runner.py": "35148e27ec62e23f1c3b228cb32c661acf9510d424b2d94e249238bf416e9859",
+    "controller/d1_scorer.py": "736f4cba66e2e2eb01d025662d7ce6d4445cd447a163b7e954a4f272d9fd5013",
+    "controller/test_d1_s031.py": "49d10a9aad10d10659acfd011da7f973d2d20b3e383124529929b10a04bc9ed2"
+  },
+  "frozen_s01_s03_scores": {
+    "D1-P01": {
+      "mode": "braintrust_only",
+      "case": "S01",
+      "validity": "valid",
+      "product_score": "absent"
+    },
+    "D1-P02": {
+      "mode": "braintrust_only",
+      "case": "S01",
+      "validity": "valid",
+      "product_score": "absent"
+    },
+    "D1-P03": {
+      "mode": "langfuse_only",
+      "case": "S01",
+      "validity": "valid",
+      "product_score": "absent"
+    },
+    "D1-P04": {
+      "mode": "langfuse_only",
+      "case": "S01",
+      "validity": "valid",
+      "product_score": "absent"
+    },
+    "D1-P05": {
+      "mode": "none",
+      "case": "S01",
+      "validity": "valid",
+      "product_score": "not_scored_neutral_baseline"
+    },
+    "D1-P06": {
+      "mode": "none",
+      "case": "S01",
+      "validity": "valid",
+      "product_score": "not_scored_neutral_baseline"
+    },
+    "D1-P07": {
+      "mode": "raytrace_only",
+      "case": "S01",
+      "validity": "valid",
+      "product_score": "confirmed"
+    },
+    "D1-P08": {
+      "mode": "raytrace_only",
+      "case": "S01",
+      "validity": "valid",
+      "product_score": "confirmed"
+    },
+    "D1-W01": {
+      "mode": "langfuse_only",
+      "case": "S03",
+      "validity": "valid",
+      "product_score": "absent"
+    },
+    "D1-W02": {
+      "mode": "langfuse_only",
+      "case": "S03",
+      "validity": "valid",
+      "product_score": "absent"
+    },
+    "D1-W03": {
+      "mode": "raytrace_only",
+      "case": "S03",
+      "validity": "valid",
+      "product_score": "confirmed"
+    },
+    "D1-W04": {
+      "mode": "raytrace_only",
+      "case": "S03",
+      "validity": "valid",
+      "product_score": "confirmed"
+    },
+    "D1-W05": {
+      "mode": "braintrust_only",
+      "case": "S03",
+      "validity": "valid",
+      "product_score": "absent"
+    },
+    "D1-W06": {
+      "mode": "braintrust_only",
+      "case": "S03",
+      "validity": "valid",
+      "product_score": "absent"
+    },
+    "D1-W07": {
+      "mode": "none",
+      "case": "S03",
+      "validity": "valid",
+      "product_score": "not_scored_neutral_baseline"
+    },
+    "D1-W08": {
+      "mode": "none",
+      "case": "S03",
+      "validity": "valid",
+      "product_score": "not_scored_neutral_baseline"
+    }
+  },
+  "open_budget_reservations": 0,
+  "raytrace_cli_local_head": "8dacb18",
+  "raytrace_cli_local_dirty_files": 1,
+  "diff_path": "<D1_WORKSPACE>/reports/s031-implementation.diff",
+  "diff_sha256": "aeae0ed906353a2893f13a1b8a20a31ac1ec0dabb7ed3078b8e186d774327dbf",
+  "diff_stats": {
+    "observer/supervisor.py": {
+      "added": 30,
+      "removed": 2,
+      "status": "modified"
+    },
+    "controller/d1_manifest.py": {
+      "added": 53,
+      "removed": 4,
+      "status": "modified"
+    },
+    "controller/d1_process.py": {
+      "added": 624,
+      "removed": 2,
+      "status": "modified"
+    },
+    "controller/d1_runner.py": {
+      "added": 94,
+      "removed": 20,
+      "status": "modified"
+    },
+    "controller/d1_scorer.py": {
+      "added": 646,
+      "removed": 15,
+      "status": "modified"
+    },
+    "fixture/s031/probe_s031.py": {
+      "added": 259,
+      "removed": 0,
+      "status": "added"
+    },
+    "prompts/03_1.txt": {
+      "added": 4,
+      "removed": 0,
+      "status": "added"
+    },
+    "controller/test_d1_s031.py": {
+      "added": 1437,
+      "removed": 0,
+      "status": "added"
+    }
+  }
+}

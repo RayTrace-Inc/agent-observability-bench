@@ -7,17 +7,27 @@ __pycache__/
 .d1/
 .m7/
 
-# Runtime artifacts, ledgers & local approvals (never commit unredacted runs or approvals)
-artifacts/
-ledger/
-reports/
+# Runtime artifacts, ledgers & local approvals of a live D1 run (never commit unredacted runs or
+# approvals). Anchored to the repository root: results/ and d2-randomized/ hold reviewed,
+# sanitized records under the same directory names.
+/artifacts/
+/ledger/
+/reports/
 config/approvals.json
+
+# D2: raw evidence, sealed material and live approvals never leave the operator's machine.
+d2-randomized/sealed/
+d2-randomized/artifacts/
+d2-randomized/scoring/*/truth_raw/
+d2-randomized/config/approvals.json
+d2-randomized/replacements.json
 
 # Secrets & environment files
 .env
 *.env
 *.key
 secrets/
+sanitize-salt
 
 # OS / Editor
 .DS_Store

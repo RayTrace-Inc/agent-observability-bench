@@ -1,0 +1,9 @@
+{
+  "calibration_ok": true,
+  "calibration_exit_code": 0,
+  "calibration_stdout": "CALIBRATION_START_NS=1797713707805010821\nCAL_DETACHED_PID=26\nCALIBRATION_DONE_NS=1797713708465181241",
+  "calibration_started_epoch_ns": 1797713707805010821,
+  "calibration_finished_epoch_ns": 1797713708465181241,
+  "clock_domain": "guest_vm",
+  "calibration_rename_path": "/workspace/.d1-cal/b.ok"
+}

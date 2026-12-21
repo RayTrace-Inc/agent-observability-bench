@@ -1,0 +1,80 @@
+{
+  "d1_workspace": "<D1_WORKSPACE>",
+  "cloud_vms_launched": 0,
+  "manifest_runs_total": 24,
+  "manifest_by_stage": {
+    "qualification_b": 8,
+    "d1_s01": 8,
+    "d1_s03": 8
+  },
+  "worst_case_full_lease_usd": {
+    "e2b_12_vms_900s": 0.546,
+    "modal_12_vms_900s": 1.356
+  },
+  "default_fail_closed_gate_rc": 2,
+  "default_fail_closed_gate_blockers": [
+    "stage_not_approved:qualification_b",
+    "pair_not_approved:Q-pair-1",
+    "invalid_provider_budget_ceiling:e2b=None"
+  ],
+  "dry_run_q01_rc": 0,
+  "immutable_copies_verified": 10,
+  "new_d1_modules": [
+    {
+      "path": "catalog/release-catalog.json",
+      "sha256": "7ad3e7d65f16737e3bda755654193dc85dd73b4e139a605ac8eda802767891a7",
+      "lines": 42,
+      "bytes": 2613
+    },
+    {
+      "path": "config/approvals.template.json",
+      "sha256": "5474a83a51dfbba5d4fb629c0b9a07d8eac1cf3b075e9dbc7d2afa556180825a",
+      "lines": 13,
+      "bytes": 410
+    },
+    {
+      "path": "observer/ref_seccheck.py",
+      "sha256": "b240136e9e5a2a153c71932b3abfb2ea1409681ab1b2b7a9a8b3639b1167a070",
+      "lines": 525,
+      "bytes": 19672
+    },
+    {
+      "path": "controller/neutral_sandbox.py",
+      "sha256": "0f22c454a21c46183ae571480c5d4c693080591b8f2e973e13fb49e161c0f36e",
+      "lines": 491,
+      "bytes": 20371
+    },
+    {
+      "path": "controller/d1_manifest.py",
+      "sha256": "a3205b942770864485a13f4e1c034ea6e0ef63e4b939bf6c0d75082dd8fafed7",
+      "lines": 240,
+      "bytes": 10654
+    },
+    {
+      "path": "controller/d1_scorer.py",
+      "sha256": "52fa7bf9b50dedc381f5b76ae3a53980a9e3560c51a90e3330368823409e421e",
+      "lines": 436,
+      "bytes": 19384
+    },
+    {
+      "path": "controller/d1_runner.py",
+      "sha256": "30e8113f785bd08c8422a10c30c9d133f860cfe9f53fe6754277c6546995f2eb",
+      "lines": 1275,
+      "bytes": 60597
+    },
+    {
+      "path": "controller/test_d1_readiness.py",
+      "sha256": "4d24e8f0b525d87c59c4809bed54ec497d0bd9de0863638b82c152a5b9cbe31b",
+      "lines": 968,
+      "bytes": 54943
+    }
+  ],
+  "protected_hashes_total": 87,
+  "protected_hashes_drifted": 0,
+  "old_v162_gate_rc": 2,
+  "phase_c_v170_gate_rc": 0,
+  "raytrace_v170_microvm_sha256": "db9bc8ea28bc7898ea8c1787fbbf59e8dc3ac484df7fe6c5b53603b8df0dd8c7",
+  "unittest_passed": 24,
+  "unittest_failed": 0,
+  "audit_fixes_verified": 7
+}

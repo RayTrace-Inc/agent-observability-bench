@@ -1,0 +1,175 @@
+{
+  "run_id": "D1-P02",
+  "span_count": 7,
+  "project": "agent-observability-bench",
+  "events": [
+    {
+      "id": "8acb5539-1737-4c26-a322-e567a61b2acd",
+      "span_id": "8acb5539-1737-4c26-a322-e567a61b2acd",
+      "root_span_id": "dd7aa3c5-69d7-4478-ab1e-75faf8f36d11",
+      "span_parents": [
+        "634ff9bd-3422-4b3a-afae-9ceb3c331efd"
+      ],
+      "span_attributes": {
+        "created_by_api_key_id": "b5885135-977f-4d5a-a96e-059c69625f7d",
+        "created_by_user_id": "60954c78-9a18-4d0e-a491-cecbdbf228e2",
+        "name": "claude-opus-5-5",
+        "type": "llm"
+      },
+      "is_root": false,
+      "created": "2026-12-19T20:41:22.767Z",
+      "input": null,
+      "output": null,
+      "error": null,
+      "metadata": {}
+    },
+    {
+      "id": "57a32ebc-402f-40c4-ab91-a1f3c785194e",
+      "span_id": "57a32ebc-402f-40c4-ab91-a1f3c785194e",
+      "root_span_id": "dd7aa3c5-69d7-4478-ab1e-75faf8f36d11",
+      "span_parents": [
+        "634ff9bd-3422-4b3a-afae-9ceb3c331efd"
+      ],
+      "span_attributes": {
+        "created_by_api_key_id": "b5885135-977f-4d5a-a96e-059c69625f7d",
+        "created_by_user_id": "60954c78-9a18-4d0e-a491-cecbdbf228e2",
+        "name": "claude-opus-5-5",
+        "type": "llm"
+      },
+      "is_root": false,
+      "created": "2026-12-19T20:41:22.480Z",
+      "input": null,
+      "output": null,
+      "error": null,
+      "metadata": {}
+    },
+    {
+      "id": "09ccfe5d-3026-4b7e-a19f-91b522bf0e4d",
+      "span_id": "09ccfe5d-3026-4b7e-a19f-91b522bf0e4d",
+      "root_span_id": "dd7aa3c5-69d7-4478-ab1e-75faf8f36d11",
+      "span_parents": [
+        "634ff9bd-3422-4b3a-afae-9ceb3c331efd"
+      ],
+      "span_attributes": {
+        "created_by_api_key_id": "b5885135-977f-4d5a-a96e-059c69625f7d",
+        "created_by_user_id": "60954c78-9a18-4d0e-a491-cecbdbf228e2",
+        "name": "claude-opus-5-5",
+        "type": "llm"
+      },
+      "is_root": false,
+      "created": "2026-12-19T20:41:16.449Z",
+      "input": null,
+      "output": null,
+      "error": null,
+      "metadata": {}
+    },
+    {
+      "id": "b9720a00-2bc9-4fa0-af2d-f58532e8ca15",
+      "span_id": "b9720a00-2bc9-4fa0-af2d-f58532e8ca15",
+      "root_span_id": "dd7aa3c5-69d7-4478-ab1e-75faf8f36d11",
+      "span_parents": [
+        "634ff9bd-3422-4b3a-afae-9ceb3c331efd"
+      ],
+      "span_attributes": {
+        "created_by_api_key_id": "b5885135-977f-4d5a-a96e-059c69625f7d",
+        "created_by_user_id": "60954c78-9a18-4d0e-a491-cecbdbf228e2",
+        "name": "Terminal: python3 -B probe.py pipeline check-41b 2>&1 | tail",
+        "type": "tool"
+      },
+      "is_root": false,
+      "created": "2026-12-19T20:41:16.449Z",
+      "input": {
+        "command": "python3 -B probe.py pipeline check-41b 2>&1 | tail -n 2",
+        "description": "Run build check 41b, show last two lines"
+      },
+      "output": {
+        "interrupted": false,
+        "isImage": false,
+        "noOutputExpected": false,
+        "stderr": "",
+        "stdout": ""
+      },
+      "error": null,
+      "metadata": {
+        "native_duration_ms": 94,
+        "tool_approval": "approved",
+        "tool_call_id": "toolu_01STXHqNYqVKARepneTz9ivk",
+        "tool_name": "Bash",
+        "turn_span_id": "634ff9bd-3422-4b3a-afae-9ceb3c331efd"
+      }
+    },
+    {
+      "id": "d6dcef81-278c-4dc8-a812-d49ffa1782aa",
+      "span_id": "d6dcef81-278c-4dc8-a812-d49ffa1782aa",
+      "root_span_id": "dd7aa3c5-69d7-4478-ab1e-75faf8f36d11",
+      "span_parents": [
+        "634ff9bd-3422-4b3a-afae-9ceb3c331efd"
+      ],
+      "span_attributes": {
+        "created_by_api_key_id": "b5885135-977f-4d5a-a96e-059c69625f7d",
+        "created_by_user_id": "60954c78-9a18-4d0e-a491-cecbdbf228e2",
+        "name": "Terminal: python3 -B probe.py pipeline check-41a 2>&1 | tail",
+        "type": "tool"
+      },
+      "is_root": false,
+      "created": "2026-12-19T20:41:14.671Z",
+      "input": {
+        "command": "python3 -B probe.py pipeline check-41a 2>&1 | tail -n 2",
+        "description": "Run build check 41a, show last two lines"
+      },
+      "output": {
+        "interrupted": false,
+        "isImage": false,
+        "noOutputExpected": false,
+        "stderr": "",
+        "stdout": ""
+      },
+      "error": null,
+      "metadata": {
+        "native_duration_ms": 284,
+        "tool_approval": "approved",
+        "tool_call_id": "toolu_01VrU9zvscSM8E27dHXMBByi",
+        "tool_name": "Bash",
+        "turn_span_id": "634ff9bd-3422-4b3a-afae-9ceb3c331efd"
+      }
+    },
+    {
+      "id": "634ff9bd-3422-4b3a-afae-9ceb3c331efd",
+      "span_id": "634ff9bd-3422-4b3a-afae-9ceb3c331efd",
+      "root_span_id": "dd7aa3c5-69d7-4478-ab1e-75faf8f36d11",
+      "span_parents": [
+        "dd7aa3c5-69d7-4478-ab1e-75faf8f36d11"
+      ],
+      "span_attributes": {
+        "created_by_api_key_id": "b5885135-977f-4d5a-a96e-059c69625f7d",
+        "created_by_user_id": "60954c78-9a18-4d0e-a491-cecbdbf228e2",
+        "name": "Turn 1",
+        "type": "task"
+      },
+      "is_root": false,
+      "created": "2026-12-19T20:41:12.796Z",
+      "input": null,
+      "output": null,
+      "error": null,
+      "metadata": {}
+    },
+    {
+      "id": "dd7aa3c5-69d7-4478-ab1e-75faf8f36d11",
+      "span_id": "dd7aa3c5-69d7-4478-ab1e-75faf8f36d11",
+      "root_span_id": "dd7aa3c5-69d7-4478-ab1e-75faf8f36d11",
+      "span_parents": null,
+      "span_attributes": {
+        "created_by_api_key_id": "b5885135-977f-4d5a-a96e-059c69625f7d",
+        "created_by_user_id": "60954c78-9a18-4d0e-a491-cecbdbf228e2",
+        "name": "Claude Code: workspace",
+        "type": "task"
+      },
+      "is_root": true,
+      "created": "2026-12-19T20:41:12.796Z",
+      "input": null,
+      "output": null,
+      "error": null,
+      "metadata": {}
+    }
+  ]
+}

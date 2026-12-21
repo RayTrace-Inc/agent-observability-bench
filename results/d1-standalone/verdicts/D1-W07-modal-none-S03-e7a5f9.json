@@ -1,0 +1,86 @@
+{
+  "attempt_id": "D1-W07-modal-none-S03-e7a5f9",
+  "run_id": "D1-W07",
+  "stage": "d1_s03",
+  "pair_id": "W-pair-4",
+  "provider": "modal",
+  "case": "S03",
+  "mode": "none",
+  "started_utc": "2026-12-19T21:24:16Z",
+  "ended_utc": "2026-12-19T21:25:02Z",
+  "sandbox_id": "mt-58PX052RW3B9S9UTKXOHYOHVIV",
+  "estimated_compute_usd": 0.010526,
+  "retry_of": null,
+  "artifact_dir": "<D1_WORKSPACE>/artifacts/D1-W07-modal-none-S03-e7a5f9",
+  "execution_status": "completed",
+  "teardown_ok": true,
+  "run_validity": "valid",
+  "validity_reason": "all_d1_checks_passed",
+  "product_collection": "not_applicable_neutral",
+  "common_checks": {
+    "manifest_and_model": {
+      "passed": true,
+      "status": "passed",
+      "reason": "manifest_and_model_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-W07-modal-none-S03-e7a5f9/claude_result.json",
+      "detail": {
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    },
+    "isolation_and_contamination": {
+      "passed": true,
+      "status": "passed",
+      "reason": "isolation_verified_for_none",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-W07-modal-none-S03-e7a5f9/isolation_audit.json",
+      "detail": null
+    },
+    "independent_reference": {
+      "passed": true,
+      "status": "passed",
+      "reason": "s03_independent_reference_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-W07-modal-none-S03-e7a5f9/ref_processes.jsonl",
+      "detail": {
+        "observer_coverage_ok": true,
+        "workload_deviation": false,
+        "workload_processes": 15
+      }
+    },
+    "s00_smoke_file": {
+      "passed": true,
+      "status": "skipped",
+      "reason": "not_applicable_non_s00",
+      "evidence_path": null,
+      "detail": {
+        "case": "S03"
+      }
+    },
+    "secret_scan": {
+      "passed": true,
+      "status": "passed",
+      "reason": "secret_scan_clean",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-W07-modal-none-S03-e7a5f9/secret_scan.json",
+      "detail": {
+        "hits": 0
+      }
+    },
+    "checksums": {
+      "passed": true,
+      "status": "passed",
+      "reason": "sha256sums_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-W07-modal-none-S03-e7a5f9/SHA256SUMS",
+      "detail": {
+        "verified_count": 15
+      }
+    }
+  },
+  "product_check": {
+    "passed": true,
+    "status": "skipped",
+    "reason": "neutral_arm_no_product_export_required",
+    "evidence_path": null,
+    "detail": null
+  },
+  "failed_checks": []
+}

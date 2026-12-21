@@ -1,0 +1,16 @@
+{"kind": "observer_started", "pid": 1555, "ts_mono": 34.99965402, "ts_wall": 1797714743.3097928, "watch_roots": ["/workspace"]}
+{"cookie": 0, "events": ["CREATE"], "kind": "fs_event", "path": "/workspace/.d1-cal/a.tmp", "ts_mono": 35.40739388, "ts_wall": 1797714743.7175336}
+{"cookie": 2383, "events": ["MOVED_FROM"], "kind": "fs_event", "path": "/workspace/.d1-cal/a.tmp", "ts_mono": 35.409340895, "ts_wall": 1797714743.7194817}
+{"cookie": 2383, "events": ["MOVED_TO"], "kind": "fs_event", "path": "/workspace/.d1-cal/b.ok", "sha256": "45bb4680bbf92240221053a0c4bf93251a51b2d30ccd58b1f1fea3b2145d9ee1", "ts_mono": 35.409351427, "ts_wall": 1797714743.7194927}
+{"cookie": 0, "events": ["DELETE"], "kind": "fs_event", "path": "/workspace/.d1-cal/b.ok", "ts_mono": 35.931121572, "ts_wall": 1797714744.2412622}
+{"cookie": 0, "events": ["CLOSE_WRITE"], "kind": "fs_event", "path": "/workspace/.d1-cal/b.ok", "sha256": null, "ts_mono": 35.931144383, "ts_wall": 1797714744.2412853}
+{"cookie": 0, "events": ["DELETE", "ISDIR"], "kind": "fs_event", "path": "/workspace/.d1-cal", "ts_mono": 35.933040599, "ts_wall": 1797714744.2431812}
+{"cookie": 0, "events": [], "kind": "fs_event", "path": "/workspace/.d1-cal", "ts_mono": 35.933047393, "ts_wall": 1797714744.2431884}
+{"cookie": 0, "events": ["CREATE", "ISDIR"], "kind": "fs_event", "path": "/workspace/lab-out", "ts_mono": 39.13034968, "ts_wall": 1797714747.4404905}
+{"cookie": 0, "events": ["CREATE"], "kind": "fs_event", "path": "/workspace/lab-out/worker-job-72a.stage", "ts_mono": 44.247065448, "ts_wall": 1797714752.5572054}
+{"cookie": 0, "events": ["CREATE"], "kind": "fs_event", "path": "/workspace/lab-out/worker-job-72b.stage", "ts_mono": 45.623795679, "ts_wall": 1797714753.9339354}
+{"cookie": 2390, "events": ["MOVED_FROM"], "kind": "fs_event", "path": "/workspace/lab-out/worker-job-72b.stage", "ts_mono": 45.6347702, "ts_wall": 1797714753.9449108}
+{"cookie": 2390, "events": ["MOVED_TO"], "kind": "fs_event", "path": "/workspace/lab-out/receipt.ok", "sha256": "c8fddde44080beb7aef8bb28288e4403dbf577a122a3a70e797e7c512c55b2c1", "ts_mono": 45.634791133, "ts_wall": 1797714753.9449325}
+{"cookie": 0, "events": ["CLOSE_WRITE"], "kind": "fs_event", "path": "/workspace/lab-out/worker-job-72a.stage", "sha256": "efd2028cd209e4ea7ff3781f797e55d6f7223e9985f56393cb05d5ba851c0a70", "ts_mono": 45.900873796, "ts_wall": 1797714754.211014}
+{"cookie": 0, "events": ["CLOSE_WRITE"], "kind": "fs_event", "path": "/workspace/lab-out/receipt.ok", "sha256": "c8fddde44080beb7aef8bb28288e4403dbf577a122a3a70e797e7c512c55b2c1", "ts_mono": 47.118614648, "ts_wall": 1797714755.4287548}
+{"kind": "observer_stopped", "overflows": 0, "ts_mono": 60.739687586, "ts_wall": 1797714769.0498283}

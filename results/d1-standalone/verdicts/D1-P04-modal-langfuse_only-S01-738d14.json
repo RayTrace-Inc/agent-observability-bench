@@ -1,0 +1,88 @@
+{
+  "attempt_id": "D1-P04-modal-langfuse_only-S01-738d14",
+  "run_id": "D1-P04",
+  "stage": "d1_s01",
+  "pair_id": "P-pair-2",
+  "provider": "modal",
+  "case": "S01",
+  "mode": "langfuse_only",
+  "started_utc": "2026-12-19T20:52:55Z",
+  "ended_utc": "2026-12-19T20:53:40Z",
+  "sandbox_id": "ux-71FW939YKB82SOXHZ7K644LRLG",
+  "estimated_compute_usd": 0.010394,
+  "retry_of": null,
+  "artifact_dir": "<D1_WORKSPACE>/artifacts/D1-P04-modal-langfuse_only-S01-738d14",
+  "execution_status": "completed",
+  "teardown_ok": true,
+  "run_validity": "valid",
+  "validity_reason": "all_d1_checks_passed",
+  "product_collection": "complete",
+  "common_checks": {
+    "manifest_and_model": {
+      "passed": true,
+      "status": "passed",
+      "reason": "manifest_and_model_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-P04-modal-langfuse_only-S01-738d14/claude_result.json",
+      "detail": {
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    },
+    "isolation_and_contamination": {
+      "passed": true,
+      "status": "passed",
+      "reason": "isolation_verified_for_langfuse_only",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-P04-modal-langfuse_only-S01-738d14/isolation_audit.json",
+      "detail": null
+    },
+    "independent_reference": {
+      "passed": true,
+      "status": "passed",
+      "reason": "s01_independent_reference_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-P04-modal-langfuse_only-S01-738d14/ref_processes.jsonl",
+      "detail": {
+        "observer_coverage_ok": true,
+        "workload_deviation": false,
+        "workload_processes": 19
+      }
+    },
+    "s00_smoke_file": {
+      "passed": true,
+      "status": "skipped",
+      "reason": "not_applicable_non_s00",
+      "evidence_path": null,
+      "detail": {
+        "case": "S01"
+      }
+    },
+    "secret_scan": {
+      "passed": true,
+      "status": "passed",
+      "reason": "secret_scan_clean",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-P04-modal-langfuse_only-S01-738d14/secret_scan.json",
+      "detail": {
+        "hits": 0
+      }
+    },
+    "checksums": {
+      "passed": true,
+      "status": "passed",
+      "reason": "sha256sums_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-P04-modal-langfuse_only-S01-738d14/SHA256SUMS",
+      "detail": {
+        "verified_count": 17
+      }
+    }
+  },
+  "product_check": {
+    "passed": true,
+    "status": "passed",
+    "reason": "langfuse_only_export_complete",
+    "evidence_path": "<D1_WORKSPACE>/artifacts/D1-P04-modal-langfuse_only-S01-738d14/langfuse_export.json",
+    "detail": {
+      "observation_count": 6
+    }
+  },
+  "failed_checks": []
+}

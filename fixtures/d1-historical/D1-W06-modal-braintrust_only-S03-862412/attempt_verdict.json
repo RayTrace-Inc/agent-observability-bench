@@ -1,0 +1,88 @@
+{
+  "attempt_id": "D1-W06-modal-braintrust_only-S03-862412",
+  "run_id": "D1-W06",
+  "stage": "d1_s03",
+  "pair_id": "W-pair-3",
+  "provider": "modal",
+  "case": "S03",
+  "mode": "braintrust_only",
+  "started_utc": "2026-12-19T21:22:19Z",
+  "ended_utc": "2026-12-19T21:23:12Z",
+  "sandbox_id": "cr-78IU95PNXOCXX3YVDD7MD6O6T2",
+  "estimated_compute_usd": 0.011354,
+  "retry_of": null,
+  "artifact_dir": "<D1_WORKSPACE>/artifacts/D1-W06-modal-braintrust_only-S03-862412",
+  "execution_status": "completed",
+  "teardown_ok": true,
+  "run_validity": "valid",
+  "validity_reason": "all_d1_checks_passed",
+  "product_collection": "complete",
+  "common_checks": {
+    "manifest_and_model": {
+      "passed": true,
+      "status": "passed",
+      "reason": "manifest_and_model_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-W06-modal-braintrust_only-S03-862412/claude_result.json",
+      "detail": {
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    },
+    "isolation_and_contamination": {
+      "passed": true,
+      "status": "passed",
+      "reason": "isolation_verified_for_braintrust_only",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-W06-modal-braintrust_only-S03-862412/isolation_audit.json",
+      "detail": null
+    },
+    "independent_reference": {
+      "passed": true,
+      "status": "passed",
+      "reason": "s03_independent_reference_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-W06-modal-braintrust_only-S03-862412/ref_processes.jsonl",
+      "detail": {
+        "observer_coverage_ok": true,
+        "workload_deviation": false,
+        "workload_processes": 53
+      }
+    },
+    "s00_smoke_file": {
+      "passed": true,
+      "status": "skipped",
+      "reason": "not_applicable_non_s00",
+      "evidence_path": null,
+      "detail": {
+        "case": "S03"
+      }
+    },
+    "secret_scan": {
+      "passed": true,
+      "status": "passed",
+      "reason": "secret_scan_clean",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-W06-modal-braintrust_only-S03-862412/secret_scan.json",
+      "detail": {
+        "hits": 0
+      }
+    },
+    "checksums": {
+      "passed": true,
+      "status": "passed",
+      "reason": "sha256sums_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-W06-modal-braintrust_only-S03-862412/SHA256SUMS",
+      "detail": {
+        "verified_count": 18
+      }
+    }
+  },
+  "product_check": {
+    "passed": true,
+    "status": "passed",
+    "reason": "braintrust_only_export_complete",
+    "evidence_path": "<D1_WORKSPACE>/artifacts/D1-W06-modal-braintrust_only-S03-862412/braintrust_export.json",
+    "detail": {
+      "span_count": 9
+    }
+  },
+  "failed_checks": []
+}

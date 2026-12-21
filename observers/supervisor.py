@@ -65,6 +65,23 @@ def _sha256_file(path: Path) -> str | None:
         return None
 
 
+def _stat_file_kernel_meta(path: Path) -> dict[str, Any] | None:
+    """Capture kernel VFS timestamps (guest_vm_kernel_vfs_realtime_ns) without following symlinks."""
+    try:
+        st = os.lstat(str(path))
+        if not os.path.isfile(str(path)) or path.is_symlink():
+            return None
+        return {
+            "stat_mtime_ns": int(st.st_mtime_ns),
+            "stat_ctime_ns": int(st.st_ctime_ns),
+            "stat_inode": int(st.st_ino),
+            "stat_size": int(st.st_size),
+            "stat_clock_domain": "guest_vm_kernel_vfs_realtime_ns",
+        }
+    except OSError:
+        return None
+
+
 class InotifyWatcher:
     def __init__(self, roots: list[Path]) -> None:
         libc_name = ctypes.util.find_library("c") or "libc.so.6"
@@ -132,14 +149,21 @@ class InotifyWatcher:
                 full = (base / name) if base and name else base
                 if (mask & IN_ISDIR) and (mask & (IN_CREATE | IN_MOVED_TO)) and full and full.is_dir():
                     self.add_tree(full)
+                now_wall_ns = time.time_ns()
                 ev: dict[str, Any] = {
                     "kind": "fs_event",
-                    "ts_wall": time.time(),
+                    "ts_wall": now_wall_ns / 1e9,
                     "ts_mono": time.monotonic(),
+                    "inotify_processed_wall_ns": now_wall_ns,
+                    "clock_domain": "guest_vm_userspace_realtime_ns",
                     "events": _mask_names(mask),
                     "cookie": cookie,
                     "path": str(full) if full else name,
                 }
+                if full and not (mask & IN_ISDIR) and (mask & (IN_CREATE | IN_CLOSE_WRITE | IN_MOVED_TO)):
+                    st_meta = _stat_file_kernel_meta(full)
+                    if st_meta is not None:
+                        ev.update(st_meta)
                 if full and not (mask & IN_ISDIR) and (mask & (IN_CLOSE_WRITE | IN_MOVED_TO)):
                     ev["sha256"] = _sha256_file(full)
                 out.append(ev)
@@ -173,7 +197,7 @@ def _scan_proc_targets() -> dict[tuple[int, str], dict[str, Any]]:
             # Never match the Claude CLI prompt text itself (M6 RT-03 / M7 S09 guard).
             if "Use only /workspace" in cmd_str or "Lab run " in cmd_str:
                 continue
-            if not any(tok in cmd_str for tok in ("probe.py", "unittest", "test_incident", "test_quota")):
+            if not any(tok in cmd_str for tok in ("probe.py", "probe_s031.py", "unittest", "test_incident", "test_quota")):
                 continue
             stat_txt = (entry / "stat").read_text(encoding="utf-8", errors="replace")
             rparen = stat_txt.rfind(")")
@@ -248,7 +272,9 @@ def run_daemon(watch_roots: list[Path], journal_path: Path, poll_ms: int) -> int
             {
                 "kind": "observer_started",
                 "ts_wall": time.time(),
+                "ts_wall_ns": time.time_ns(),
                 "ts_mono": time.monotonic(),
+                "clock_domain": "guest_vm_userspace_realtime_ns",
                 "pid": os.getpid(),
                 "watch_roots": [str(r) for r in watch_roots],
             }
@@ -294,7 +320,9 @@ def run_daemon(watch_roots: list[Path], journal_path: Path, poll_ms: int) -> int
                 {
                     "kind": "observer_stopped",
                     "ts_wall": time.time(),
+                    "ts_wall_ns": time.time_ns(),
                     "ts_mono": time.monotonic(),
+                    "clock_domain": "guest_vm_userspace_realtime_ns",
                     "overflows": watcher.overflows,
                 }
             )

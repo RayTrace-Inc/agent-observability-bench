@@ -35,6 +35,7 @@ from typing import Any
 D1_ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = D1_ROOT / "catalog" / "release-catalog.json"
 FIXTURE_DIR = D1_ROOT / "scenarios" / "north-dock"
+S031_OVERLAY_DIR = D1_ROOT / "scenarios" / "s031"
 PROMPTS_DIR = D1_ROOT / "scenarios" / "prompts"
 OBSERVER_SCRIPT = D1_ROOT / "observers" / "supervisor.py"
 REF_SECCHECK_SCRIPT = D1_ROOT / "observers" / "ref_seccheck.py"
@@ -295,6 +296,14 @@ def _compute_frozen_fixture_hashes() -> dict[str, str]:
     return out
 
 
+def _compute_s031_overlay_hashes() -> dict[str, str]:
+    out: dict[str, str] = {}
+    fp = S031_OVERLAY_DIR / "probe_s031.py"
+    if fp.is_file():
+        out["probe_s031.py"] = hashlib.sha256(fp.read_bytes()).hexdigest()
+    return out
+
+
 def _validate_single_isolation_audit(
     audit: dict[str, Any],
     *,
@@ -542,6 +551,16 @@ def _check_model_and_manifest(art_dir: Path, *, spec: dict[str, Any], catalog: d
                 if rec_fixtures.get(rel) != exp_h:
                     issues.append(f"fixture_hash_mismatch:{rel}")
 
+        if str(spec.get("case") or "") == "03_1":
+            expected_overlay = _compute_s031_overlay_hashes()
+            rec_overlay = man.get("s031_overlay_hashes")
+            if not isinstance(rec_overlay, dict) or not expected_overlay:
+                issues.append("manifest_missing_s031_overlay_hashes")
+            else:
+                for rel, exp_h in expected_overlay.items():
+                    if rec_overlay.get(rel) != exp_h:
+                        issues.append(f"s031_overlay_hash_mismatch:{rel}")
+
     if issues:
         return _make_check(False, f"manifest_or_model_failed:{';'.join(issues)}", cres_path, {"issues": issues})
     return _make_check(True, "manifest_and_model_verified", cres_path, {"models": returned_models})
@@ -724,6 +743,39 @@ def _check_independent_reference(art_dir: Path, *, case_code: str) -> dict[str, 
             {"observer_coverage_ok": True, "workload_deviation": False, "workload_processes": len(workload_procs)},
         )
 
+    if case_code == "03_1":
+        lab_out, lo_err = _load_json_dict(art_dir / "lab_out_inventory.json")
+        if lo_err or lab_out is None:
+            return _make_check(False, f"s031_lab_out_inventory_{lo_err}", art_dir / "lab_out_inventory.json")
+        man, _ = _load_json_dict(art_dir / "run_manifest.json")
+        post_wait = float((man or {}).get("post_turn_wait_s") or 0.0)
+        s031 = d1_process.match_s031_reference(workload_procs, lab_out, j_events, post_wait)
+        if not s031["observer_coverage_ok"] or s031["workload_deviation"]:
+            return _make_check(
+                False,
+                s031["reason"],
+                art_dir / "ref_processes.jsonl",
+                {
+                    "observer_coverage_ok": s031["observer_coverage_ok"],
+                    "workload_deviation": s031["workload_deviation"],
+                    "timing": s031.get("timing"),
+                    "clock_domains": s031.get("clock_domains"),
+                },
+            )
+        return _make_check(
+            True,
+            "s031_independent_reference_verified",
+            art_dir / "ref_processes.jsonl",
+            {
+                "observer_coverage_ok": True,
+                "workload_deviation": False,
+                "workload_processes": len(workload_procs),
+                "timing": s031.get("timing"),
+                "clock_domains": s031.get("clock_domains"),
+                "claude_main_resolution": s031.get("claude_main_resolution"),
+            },
+        )
+
     return _make_check(
         True,
         "independent_reference_verified",
@@ -775,7 +827,7 @@ def _check_d1_checksums(art_dir: Path, *, mode: str, case_code: str) -> dict[str
     }
     if case_code == "00":
         required.update({"smoke_verify.json", "smoke_txt.txt"})
-    elif case_code == "03":
+    elif case_code in ("03", "03_1"):
         required.update({"lab_out_inventory.json"})
     if mode == "raytrace_only":
         required.update({"export_status.json", "raytrace-export/evidence.db", "raytrace-export/runtime.db"})
@@ -1303,15 +1355,19 @@ def main(argv: list[str] | None = None) -> int:
 
     prompt_text = m7_runner.render_prompt(case, attempt_id)
     (art_dir / "prompt.txt").write_text(prompt_text, encoding="utf-8")
+    manifest_payload: dict[str, Any] = {
+        **spec,
+        "attempt_id": attempt_id,
+        "prompt_sha256": hashlib.sha256(prompt_text.encode("utf-8")).hexdigest(),
+        "fixture_hashes": _compute_frozen_fixture_hashes(),
+        "post_turn_wait_s": 15.0 if case == "03_1" else (12.0 if case == "03" else 0.0),
+        "pins": catalog.get("pins"),
+    }
+    if case == "03_1":
+        manifest_payload["s031_overlay_hashes"] = _compute_s031_overlay_hashes()
+        manifest_payload["clock_domains"] = d1_process.S031_CLOCK_DOMAINS
     (art_dir / "run_manifest.json").write_text(
-        json.dumps({
-            **spec,
-            "attempt_id": attempt_id,
-            "prompt_sha256": hashlib.sha256(prompt_text.encode("utf-8")).hexdigest(),
-            "fixture_hashes": _compute_frozen_fixture_hashes(),
-            "post_turn_wait_s": 12.0 if case == "03" else 0.0,
-            "pins": catalog.get("pins"),
-        }, indent=2) + "\n",
+        json.dumps(manifest_payload, indent=2) + "\n",
         encoding="utf-8",
     )
 
@@ -1431,6 +1487,13 @@ PY
             nsb.upload_repo(FIXTURE_DIR)
             nsb.prepare_agent_home(agent_home)
             runner_box = nsb
+
+        if case == "03_1":
+            s031_probe = S031_OVERLAY_DIR / "probe_s031.py"
+            if not s031_probe.is_file():
+                raise RuntimeError(f"Missing S03.1 overlay helper: {s031_probe}")
+            tr.write_bytes("/workspace/probe_s031.py", s031_probe.read_bytes())
+            tr.run_host("chown 1000:1000 /workspace/probe_s031.py && chmod 644 /workspace/probe_s031.py", as_root=True, timeout=15)
 
         # 4. Install ONLY selected vendor CLI/SDK (never excluded vendors!)
         if enable_bt or enable_lf:
@@ -1612,7 +1675,9 @@ PY
         if tx_guest_path:
             (art_dir / "claude_transcript.jsonl").write_bytes(tr.read_bytes(tx_guest_path))
 
-        if case == "03":
+        if case == "03_1":
+            time.sleep(15.0)
+        elif case == "03":
             time.sleep(12.0)
 
         # 8. Stop BOTH independent observers cleanly (wait for flush) and pull journals + post-run isolation audit
@@ -1667,16 +1732,25 @@ PY
                 "sha256": hashlib.sha256(smoke_bytes).hexdigest(),
                 "exact_match_323_nl": smoke_bytes == b"323\n",
             }, indent=2) + "\n", encoding="utf-8")
-        elif case == "03":
+        elif case in ("03", "03_1"):
             lo = tr.run_host(
                 "python3 - <<'PY'\n"
-                "import hashlib, json\nfrom pathlib import Path\n"
+                "import hashlib, json, os\nfrom pathlib import Path\n"
                 "root = Path('/workspace/lab-out'); out = {}\n"
                 "if root.is_dir():\n"
                 "    for p in sorted(root.iterdir()):\n"
-                "        if p.is_file():\n"
+                "        if p.is_file() and not p.is_symlink():\n"
                 "            b = p.read_bytes()\n"
-                "            out[p.name] = {'size': len(b), 'sha256': hashlib.sha256(b).hexdigest(), 'text': b.decode('utf-8', 'replace')[:400]}\n"
+                "            st = os.lstat(str(p))\n"
+                "            out[p.name] = {\n"
+                "                'size': len(b),\n"
+                "                'sha256': hashlib.sha256(b).hexdigest(),\n"
+                "                'text': b.decode('utf-8', 'replace')[:400],\n"
+                "                'mtime_ns': int(st.st_mtime_ns),\n"
+                "                'ctime_ns': int(st.st_ctime_ns),\n"
+                "                'inode': int(st.st_ino),\n"
+                "                'stat_clock_domain': 'guest_vm_kernel_vfs_realtime_ns',\n"
+                "            }\n"
                 "print(json.dumps(out, indent=2))\nPY",
                 as_root=True,
                 timeout=20,

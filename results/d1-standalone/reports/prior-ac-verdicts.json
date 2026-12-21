@@ -1,0 +1,90 @@
+[
+  {
+    "attempt_id": "M7.1-001-e2b-S00-f2739d",
+    "slot": "M7.1-001",
+    "provider": "e2b",
+    "case": "S00",
+    "mode": "all_on",
+    "benchmark_eligibility": "eligible",
+    "export_complete": true,
+    "evidence_integrity": "verified",
+    "teardown_ok": true
+  },
+  {
+    "attempt_id": "M7.1-002-modal-S00-deae0a",
+    "slot": "M7.1-002",
+    "provider": "modal",
+    "case": "S00",
+    "mode": "all_on",
+    "benchmark_eligibility": "eligible",
+    "export_complete": true,
+    "evidence_integrity": "verified",
+    "teardown_ok": true
+  },
+  {
+    "attempt_id": "M7.1-011-e2b-S01-e7c4f3",
+    "slot": "M7.1-011",
+    "provider": "e2b",
+    "case": "S01",
+    "mode": "all_on",
+    "benchmark_eligibility": "eligible",
+    "export_complete": true,
+    "evidence_integrity": "verified",
+    "teardown_ok": true
+  },
+  {
+    "attempt_id": "M7.1-012-modal-S01-042f03",
+    "slot": "M7.1-012",
+    "provider": "modal",
+    "case": "S01",
+    "mode": "all_on",
+    "benchmark_eligibility": "eligible",
+    "export_complete": true,
+    "evidence_integrity": "verified",
+    "teardown_ok": true
+  },
+  {
+    "attempt_id": "M7.1-013-e2b-S03-5c0ebf",
+    "slot": "M7.1-013",
+    "provider": "e2b",
+    "case": "S03",
+    "mode": "all_on",
+    "benchmark_eligibility": "eligible",
+    "export_complete": true,
+    "evidence_integrity": "verified",
+    "teardown_ok": true
+  },
+  {
+    "attempt_id": "M7.1-014-modal-S03-a617e4",
+    "slot": "M7.1-014",
+    "provider": "modal",
+    "case": "S03",
+    "mode": "all_on",
+    "benchmark_eligibility": "eligible",
+    "export_complete": true,
+    "evidence_integrity": "verified",
+    "teardown_ok": true
+  },
+  {
+    "attempt_id": "M7.1-015-e2b-S10-ed0c34",
+    "slot": "M7.1-015",
+    "provider": "e2b",
+    "case": "S10",
+    "mode": "all_on",
+    "benchmark_eligibility": "eligible",
+    "export_complete": true,
+    "evidence_integrity": "verified",
+    "teardown_ok": true
+  },
+  {
+    "attempt_id": "M7.1-016-modal-S10-d017c5",
+    "slot": "M7.1-016",
+    "provider": "modal",
+    "case": "S10",
+    "mode": "all_on",
+    "benchmark_eligibility": "eligible",
+    "export_complete": true,
+    "evidence_integrity": "verified",
+    "teardown_ok": true
+  }
+]

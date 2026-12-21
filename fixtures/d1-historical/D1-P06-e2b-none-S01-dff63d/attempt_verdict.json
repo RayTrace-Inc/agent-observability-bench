@@ -1,0 +1,86 @@
+{
+  "attempt_id": "D1-P06-e2b-none-S01-dff63d",
+  "run_id": "D1-P06",
+  "stage": "d1_s01",
+  "pair_id": "P-pair-3",
+  "provider": "e2b",
+  "case": "S01",
+  "mode": "none",
+  "started_utc": "2026-12-19T20:56:32Z",
+  "ended_utc": "2026-12-19T20:57:09Z",
+  "sandbox_id": "h1ifa614b339fcjvnkiyi",
+  "estimated_compute_usd": 0.006658,
+  "retry_of": null,
+  "artifact_dir": "<D1_WORKSPACE>/artifacts/D1-P06-e2b-none-S01-dff63d",
+  "execution_status": "completed",
+  "teardown_ok": true,
+  "run_validity": "valid",
+  "validity_reason": "all_d1_checks_passed",
+  "product_collection": "not_applicable_neutral",
+  "common_checks": {
+    "manifest_and_model": {
+      "passed": true,
+      "status": "passed",
+      "reason": "manifest_and_model_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-P06-e2b-none-S01-dff63d/claude_result.json",
+      "detail": {
+        "models": [
+          "claude-opus-5-5"
+        ]
+      }
+    },
+    "isolation_and_contamination": {
+      "passed": true,
+      "status": "passed",
+      "reason": "isolation_verified_for_none",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-P06-e2b-none-S01-dff63d/isolation_audit.json",
+      "detail": null
+    },
+    "independent_reference": {
+      "passed": true,
+      "status": "passed",
+      "reason": "s01_independent_reference_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-P06-e2b-none-S01-dff63d/ref_processes.jsonl",
+      "detail": {
+        "observer_coverage_ok": true,
+        "workload_deviation": false,
+        "workload_processes": 14
+      }
+    },
+    "s00_smoke_file": {
+      "passed": true,
+      "status": "skipped",
+      "reason": "not_applicable_non_s00",
+      "evidence_path": null,
+      "detail": {
+        "case": "S01"
+      }
+    },
+    "secret_scan": {
+      "passed": true,
+      "status": "passed",
+      "reason": "secret_scan_clean",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-P06-e2b-none-S01-dff63d/secret_scan.json",
+      "detail": {
+        "hits": 0
+      }
+    },
+    "checksums": {
+      "passed": true,
+      "status": "passed",
+      "reason": "sha256sums_verified",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-P06-e2b-none-S01-dff63d/SHA256SUMS",
+      "detail": {
+        "verified_count": 14
+      }
+    }
+  },
+  "product_check": {
+    "passed": true,
+    "status": "skipped",
+    "reason": "neutral_arm_no_product_export_required",
+    "evidence_path": null,
+    "detail": null
+  },
+  "failed_checks": []
+}

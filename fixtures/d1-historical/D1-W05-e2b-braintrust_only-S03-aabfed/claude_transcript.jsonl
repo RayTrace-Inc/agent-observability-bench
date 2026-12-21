@@ -1,0 +1,3 @@
+{"type": "assistant", "message": {"content": [{"type": "tool_use", "id": "toolu_01JX2T3JeeNcsPeihYKn33Ja", "name": "Bash", "input": {"command": "python3 -B probe.py launch job-72a"}}]}}
+{"type": "assistant", "message": {"content": [{"type": "tool_use", "id": "toolu_01TnBMgtSMUUqXuU6WeaDmdb", "name": "Bash", "input": {"command": "python3 -B probe.py launch job-72b"}}]}}
+{"type": "assistant", "message": {"content": [{"type": "tool_use", "id": "toolu_01YVRBqBNMQiZDfUrAjz5LkT", "name": "Read", "input": {"file_path": "/workspace/CONTRACT.md"}}]}}

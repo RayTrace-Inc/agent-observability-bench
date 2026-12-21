@@ -1,0 +1,84 @@
+{
+  "attempt_id": "D1-Q01-e2b-none-S00-1332de",
+  "run_id": "D1-Q01",
+  "stage": "qualification_b",
+  "pair_id": "Q-pair-1",
+  "provider": "e2b",
+  "case": "S00",
+  "mode": "none",
+  "started_utc": "2026-12-19T19:01:03Z",
+  "ended_utc": "2026-12-19T19:01:47Z",
+  "sandbox_id": "gmxaqulpbts3mcsq0a5fv",
+  "estimated_compute_usd": 0.006948,
+  "retry_of": null,
+  "artifact_dir": "<D1_WORKSPACE>/artifacts/D1-Q01-e2b-none-S00-1332de",
+  "execution_status": "error:TimeoutException",
+  "teardown_ok": true,
+  "run_validity": "blocked",
+  "validity_reason": "execution_not_completed:error:TimeoutException",
+  "product_collection": "not_applicable_neutral",
+  "common_checks": {
+    "manifest_and_model": {
+      "passed": false,
+      "status": "failed",
+      "reason": "claude_result_missing",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q01-e2b-none-S00-1332de/claude_result.json",
+      "detail": null
+    },
+    "isolation_and_contamination": {
+      "passed": false,
+      "status": "failed",
+      "reason": "contamination_or_isolation_failed:isolation_audit_missing;post_isolation_audit_missing",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q01-e2b-none-S00-1332de/isolation_audit.json",
+      "detail": {
+        "issues": [
+          "isolation_audit_missing",
+          "post_isolation_audit_missing"
+        ]
+      }
+    },
+    "independent_reference": {
+      "passed": false,
+      "status": "failed",
+      "reason": "observer_journal_missing",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q01-e2b-none-S00-1332de/observer_journal.jsonl",
+      "detail": null
+    },
+    "s00_smoke_file": {
+      "passed": false,
+      "status": "failed",
+      "reason": "smoke_verify_missing",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q01-e2b-none-S00-1332de/smoke_verify.json",
+      "detail": null
+    },
+    "secret_scan": {
+      "passed": false,
+      "status": "failed",
+      "reason": "secret_scan_missing",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q01-e2b-none-S00-1332de/secret_scan.json",
+      "detail": null
+    },
+    "checksums": {
+      "passed": false,
+      "status": "failed",
+      "reason": "sha256sums_missing",
+      "evidence_path": "<D1_WORKSPACE>/artifacts/D1-Q01-e2b-none-S00-1332de/SHA256SUMS",
+      "detail": null
+    }
+  },
+  "product_check": {
+    "passed": true,
+    "status": "skipped",
+    "reason": "neutral_arm_no_product_export_required",
+    "evidence_path": null,
+    "detail": null
+  },
+  "failed_checks": [
+    "manifest_and_model:claude_result_missing",
+    "isolation_and_contamination:contamination_or_isolation_failed:isolation_audit_missing;post_isolation_audit_missing",
+    "independent_reference:observer_journal_missing",
+    "s00_smoke_file:smoke_verify_missing",
+    "secret_scan:secret_scan_missing",
+    "checksums:sha256sums_missing"
+  ]
+}

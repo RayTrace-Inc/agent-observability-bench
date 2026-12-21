@@ -1,0 +1,11 @@
+{
+  "generated_utc": "2026-12-19T15:35:24Z",
+  "checks": {
+    "clean_ledger_q01_nonode_real_schema_unlocks_q02": true,
+    "clean_ledger_q03_blocked_without_pair2": true,
+    "malformed_ledger_blocks_fail_closed": true,
+    "shell_wrapper_reused_pid_and_regex_rejected_readonly": true,
+    "braintrust_legitimate_structured_win_preserved": true
+  },
+  "all_passed": true
+}

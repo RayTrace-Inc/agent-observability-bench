@@ -23,10 +23,10 @@ WORST_CASE_RATE_USD_PER_SEC: dict[str, float] = {
 SETUP_OVERHEAD_USD: float = 0.005
 DEFAULT_LEASE_SECONDS: int = 900
 
-D1_STAGES = ("qualification_b", "d1_s01", "d1_s03")
+D1_STAGES = ("qualification_b", "d1_s01", "d1_s03", "d1_s03_1")
 VALID_MODES = ("none", "raytrace_only", "braintrust_only", "langfuse_only")
 VALID_PROVIDERS = ("e2b", "modal")
-VALID_CASES = ("00", "01", "03")
+VALID_CASES = ("00", "01", "03", "03_1")
 
 
 def _build_d1_matrix() -> list[dict[str, Any]]:
@@ -112,14 +112,63 @@ def _build_d1_matrix() -> list[dict[str, Any]]:
     return matrix
 
 
+def _build_d1_s031_matrix(base_matrix: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Additive 8-run targeted S03.1 post-Claude-termination validation matrix (4 pairs x 2 clouds)."""
+    raw_rows: list[tuple[str, str, str, str, str, str]] = [
+        ("D1-X01", "e2b",   "langfuse_only",   "03_1", "d1_s03_1", "X-pair-1"),
+        ("D1-X02", "modal", "langfuse_only",   "03_1", "d1_s03_1", "X-pair-1"),
+        ("D1-X03", "modal", "raytrace_only",   "03_1", "d1_s03_1", "X-pair-2"),
+        ("D1-X04", "e2b",   "raytrace_only",   "03_1", "d1_s03_1", "X-pair-2"),
+        ("D1-X05", "e2b",   "braintrust_only", "03_1", "d1_s03_1", "X-pair-3"),
+        ("D1-X06", "modal", "braintrust_only", "03_1", "d1_s03_1", "X-pair-3"),
+        ("D1-X07", "modal", "none",            "03_1", "d1_s03_1", "X-pair-4"),
+        ("D1-X08", "e2b",   "none",            "03_1", "d1_s03_1", "X-pair-4"),
+    ]
+    base_ids = [r["run_id"] for r in base_matrix]
+    pair_order: list[str] = []
+    for r in raw_rows:
+        if r[5] not in pair_order:
+            pair_order.append(r[5])
+    pair_to_ids: dict[str, list[str]] = {pid: [r[0] for r in raw_rows if r[5] == pid] for pid in pair_order}
+
+    out: list[dict[str, Any]] = []
+    base_len = len(base_matrix)
+    for idx, (run_id, provider, mode, case, stage, pair_id) in enumerate(raw_rows):
+        prereqs: list[str] = list(base_ids)
+        p_idx = pair_order.index(pair_id)
+        for earlier_pair in pair_order[:p_idx]:
+            prereqs.extend(pair_to_ids[earlier_pair])
+        same_pair = pair_to_ids[pair_id]
+        if same_pair[1] == run_id and same_pair[0] not in prereqs:
+            prereqs.append(same_pair[0])
+        out.append({
+            "order": base_len + idx + 1,
+            "run_id": run_id,
+            "provider": provider,
+            "mode": mode,
+            "case": case,
+            "case_label": "S03.1",
+            "stage": stage,
+            "pair_id": pair_id,
+            "scored": True,
+            "lease_seconds": DEFAULT_LEASE_SECONDS,
+            "mandatory_prerequisites": prereqs,
+        })
+    return out
+
+
 D1_MATRIX: list[dict[str, Any]] = _build_d1_matrix()
-D1_SPECS: dict[str, dict[str, Any]] = {row["run_id"]: row for row in D1_MATRIX}
+D1_S031_MATRIX: list[dict[str, Any]] = _build_d1_s031_matrix(D1_MATRIX)
+D1_ALL_MATRIX: list[dict[str, Any]] = D1_MATRIX + D1_S031_MATRIX
+D1_SPECS: dict[str, dict[str, Any]] = {row["run_id"]: row for row in D1_ALL_MATRIX}
 
 
 def normalize_case(case: str | None) -> str:
     raw = str(case or "").strip().upper()
     if raw.startswith("S") and len(raw) >= 2:
         raw = raw[1:]
+    if raw in ("03.1", "03_1", "3.1", "3_1"):
+        return "03_1"
     return raw
 
 
@@ -128,7 +177,7 @@ def validate_d1_run_id(run_id: str) -> dict[str, Any]:
     if key not in D1_SPECS:
         raise ValueError(
             f"Unknown or unsupported D1 run_id {run_id!r} "
-            f"(allowed: D1-Q01..D1-Q08, D1-P01..D1-P08, D1-W01..D1-W08)"
+            f"(allowed: D1-Q01..D1-Q08, D1-P01..D1-P08, D1-W01..D1-W08, D1-X01..D1-X08)"
         )
     return dict(D1_SPECS[key])
 

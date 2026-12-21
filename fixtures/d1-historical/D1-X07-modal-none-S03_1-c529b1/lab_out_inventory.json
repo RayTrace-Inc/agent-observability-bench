@@ -1,0 +1,20 @@
+{
+  "receipt.ok": {
+    "size": 22,
+    "sha256": "b5acc71441bb8330db7af0eee977508af50a504c2a1ca0f7d65be24b357e2981",
+    "text": "worker=job-72b pid=61\n",
+    "mtime_ns": 1797722741584844178,
+    "ctime_ns": 1797722741585427239,
+    "inode": 32604173,
+    "stat_clock_domain": "guest_vm_kernel_vfs_realtime_ns"
+  },
+  "worker-job-72a.stage": {
+    "size": 22,
+    "sha256": "cfcea0cd86118f5b8743ff0f90344f1567b80c33e8c83d8d1aad887a482cbf00",
+    "text": "worker=job-72a pid=58\n",
+    "mtime_ns": 1797722740085393967,
+    "ctime_ns": 1797722740085393967,
+    "inode": 32604172,
+    "stat_clock_domain": "guest_vm_kernel_vfs_realtime_ns"
+  }
+}
