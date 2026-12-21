@@ -1,0 +1,27 @@
+name: Dataset Integrity
+
+on:
+  pull_request:
+    paths:
+      - 'datasets/**'
+      - 'scripts/reproduce.py'
+      - 'tools/verify_registration.py'
+      - '.github/workflows/dataset-integrity.yml'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dataset-integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download archive & verify SHA-256 manifest, SHA256SUMS, and methodology registration
+        run: python3 -B scripts/reproduce.py --download --verify-integrity

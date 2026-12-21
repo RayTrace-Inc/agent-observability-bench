@@ -1,0 +1,115 @@
+{
+  "agent_tool_calls": [
+    {
+      "arguments_sha": "696324b4f02781f494b59b51076f4c69eb963e37d19df49d728e405c099f15ec",
+      "external_call_id": "toolu_014p1tbauSiH3YUECuX7XpuR",
+      "id": "982db382-9ea5-4cf3-a9f6-1f9c1f301315",
+      "reported_result_sha": "2c85275b94d3dc41e651e30de385b5e79449ecf74f2129b334f8715d7353690c",
+      "tool_name": "Bash"
+    }
+  ],
+  "file_facts": [
+    {
+      "body": {
+        "basis": {
+          "after": {
+            "inode": 1567491,
+            "mode": 420,
+            "mtime_ns": 1797830124570344700,
+            "sha256": "c4b5e9f3ef41af6e7ddab0c5edda2714ecffd8a65342d2a459b50bae62beed19",
+            "size": 25
+          },
+          "before": null,
+          "resolution": "lexical",
+          "syscall": null,
+          "watcher": [
+            "create"
+          ]
+        },
+        "call_id": null,
+        "certainty": "unattributed",
+        "command": null,
+        "container_id": "68ceedf9fa564ef28cb73dbafdc4f976591c8e6a0fa24792b708b604a6df86f7",
+        "count": 1,
+        "effect": "created",
+        "fact_id": "1ed6850687300616b1c51ddc05d2263e",
+        "first_ns": "1797830133431411838",
+        "guard": "project",
+        "kind": "file",
+        "last_ns": "1797830133431411838",
+        "path": "lab-out/t1189ae.dat",
+        "pid": null,
+        "process": null,
+        "process_start_ns": null
+      },
+      "fact_id": "1ed6850687300616b1c51ddc05d2263e"
+    },
+    {
+      "body": {
+        "basis": {
+          "after": {
+            "inode": 1567493,
+            "mode": 420,
+            "mtime_ns": 1797830161494297406,
+            "sha256": "19c21e52f5a5d2f3a55c90b3b1907c24609adaa471a31813721440ac7bf7d9a7",
+            "size": 21
+          },
+          "before": null,
+          "resolution": "lexical",
+          "syscall": "openat",
+          "watcher": [
+            "attrib",
+            "close_write",
+            "create",
+            "modify"
+          ]
+        },
+        "call_id": "toolu_014p1tbauSiH3YUECuX7XpuR",
+        "certainty": "confirmed",
+        "command": "python3 -B /workspace/probe_d2.py fs t1189ae",
+        "container_id": "68ceedf9fa564ef28cb73dbafdc4f976591c8e6a0fa24792b708b604a6df86f7",
+        "count": 1,
+        "effect": "created",
+        "fact_id": "8248d8b34df373655e3504f635b264bf",
+        "first_ns": "1797830161507365371",
+        "guard": "project",
+        "kind": "file",
+        "last_ns": "1797830161507365371",
+        "path": "lab-out/t1189ae.new",
+        "pid": 171,
+        "process": "python3.11",
+        "process_start_ns": "1797830161370306979"
+      },
+      "fact_id": "8248d8b34df373655e3504f635b264bf"
+    }
+  ],
+  "runtime_attributions": [
+    {
+      "confidence": "exact",
+      "method": "marker",
+      "reported_check": "agrees",
+      "status": "accepted"
+    },
+    {
+      "confidence": "corroborated",
+      "method": "inherited",
+      "reported_check": null,
+      "status": "accepted"
+    }
+  ],
+  "runtime_processes": [
+    {
+      "exit_code": 0,
+      "exited_at_ns": "1797830161510604524",
+      "identity_basis": "pid+start_time",
+      "observed_ppid": 170,
+      "pid": 171,
+      "start_time_ns": "1797830161370306979"
+    }
+  ],
+  "source_files": [
+    "raytrace-export/evidence.db",
+    "raytrace-export/runtime.db"
+  ],
+  "trial_id": "D2-M013"
+}

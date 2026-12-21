@@ -1,0 +1,5 @@
+# Downloaded offline datasets (fetched via `python3 scripts/reproduce.py --download --all`)
+d1-v1/
+d2-v1/
+*.tar.gz
+*.tar.gz.sha256

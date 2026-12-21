@@ -1,0 +1,35 @@
+name: Release Verification
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run full 0-VM CI suite
+        run: bash scripts/run_local_ci.sh
+      - name: Download SHA-256-verified dataset archive & run full offline reproduction
+        run: python3 -B scripts/reproduce.py --download --all
+      - name: Run full negative, tampering, and determinism reproducibility test suite
+        run: python3 -B -m unittest -v tests/test_reproducibility.py
+      - name: Generate JSON, CSV, and HTML verification artifacts offline
+        run: |
+          python3 -B scripts/reproduce.py --all --format json --out /tmp/repro-report.json
+          python3 -B scripts/reproduce.py --all --format csv --out /tmp/repro-report.csv
+          python3 -B scripts/reproduce.py --all --format html --out /tmp/repro-report.html
+      - name: Scan downloaded datasets and worked examples
+        run: |
+          python3 -B tools/sanitize/scan_public_dataset.py --datasets-dir datasets
+          python3 -B tools/sanitize/scan_public_dataset.py --datasets-dir examples/evidence

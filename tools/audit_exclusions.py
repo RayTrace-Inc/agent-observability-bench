@@ -38,7 +38,7 @@ FORBIDDEN_PATHS = [
     (re.compile(r"(^|/)\.env$|\.env$"), "env_file"),
     (re.compile(r"(^|/)claude_transcript\.jsonl$"), "transcript_outside_fixtures"),
 ]
-FIXTURE_DIRS = ("fixtures/d1-historical/", "d2-randomized/fixtures/pilot-evidence/")
+FIXTURE_DIRS = ("fixtures/d1-historical/", "d2-randomized/fixtures/pilot-evidence/", "datasets/d1-v1/")
 LOCAL_SYNTHETIC = ("d2-randomized/reports/local-gvisor-e2e/", "d2-randomized/reports/local-gvisor-e2e-rev3/")
 CREDENTIALS = re.compile(
     r"sk-ant-(?:api|oat|admin)\d{2}-[A-Za-z0-9_-]{20,}|\b[ps]k-lf-[0-9a-f]{8}-[0-9a-f]{4}-|\be2b_[A-Za-z0-9]{20,}"

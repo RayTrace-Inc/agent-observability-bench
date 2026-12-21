@@ -1,0 +1,43 @@
+{
+  "matching_tool_records": [
+    {
+      "created": "2026-12-21T08:12:24.224Z",
+      "error": null,
+      "id": "4b7253f2-65f5-49d8-a78a-88b4d8736124",
+      "input": {
+        "command": "python3 -B /workspace/probe_d2.py fs t7431af",
+        "description": "Run probe fs step"
+      },
+      "is_root": false,
+      "metadata": {
+        "native_duration_ms": 145,
+        "tool_approval": "approved",
+        "tool_call_id": "toolu_019G3mdhXYZTNU2zKa8si7wa",
+        "tool_name": "Bash",
+        "turn_span_id": "4c2b8f69-bdff-4a18-aec7-f0dfd47b364e"
+      },
+      "output": {
+        "interrupted": false,
+        "isImage": false,
+        "noOutputExpected": false,
+        "stderr": "",
+        "stdout": "fs t7431af: done"
+      },
+      "root_span_id": "e94b39a2-fb0d-4be5-af3f-1c912c0c0781",
+      "span_attributes": {
+        "created_by_api_key_id": "b5885135-977f-4d5a-a96e-059c69625f7d",
+        "created_by_user_id": "60954c78-9a18-4d0e-a491-cecbdbf228e2",
+        "name": "Terminal: python3 -B /workspace/probe_d2.py fs t7431af",
+        "type": "tool"
+      },
+      "span_id": "4b7253f2-65f5-49d8-a78a-88b4d8736124",
+      "span_parents": [
+        "4c2b8f69-bdff-4a18-aec7-f0dfd47b364e"
+      ]
+    }
+  ],
+  "note": "Sanitized L3 excerpt of the matching Bash tool span/observation from this trial's export.",
+  "source_file": "braintrust_export.json",
+  "total_records_in_export": 11,
+  "trial_id": "D2-M066"
+}

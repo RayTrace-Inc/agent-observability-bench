@@ -1,0 +1,22 @@
+{
+  "matching_tool_records": [
+    {
+      "endTime": "2026-12-21T06:00:00.019Z",
+      "id": "a1b7e60616996ac1",
+      "input": "{\"command\": \"python3 -B /workspace/probe_d2.py launch t067f85\", \"description\": \"Run probe launch step\"}",
+      "isRootObservation": false,
+      "level": "DEFAULT",
+      "name": "Tool: Bash",
+      "output": "dispatched t067f85 pid=102",
+      "parentObservationId": "eabfa487f2b77f8b",
+      "startTime": "2026-12-21T05:59:59.661Z",
+      "statusMessage": "",
+      "traceId": "aw091200861p5ws2k7rph27ydddl91im",
+      "type": "TOOL"
+    }
+  ],
+  "note": "Sanitized L3 excerpt of the matching Bash tool span/observation from this trial's export.",
+  "source_file": "langfuse_export.json",
+  "total_records_in_export": 10,
+  "trial_id": "D2-M044"
+}

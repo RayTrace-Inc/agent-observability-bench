@@ -1,0 +1,77 @@
+{
+  "agent_tool_calls": [
+    {
+      "arguments_sha": "036ea7578dfa56f37427b10079b39f6d2bac7f8f742f61398d19c0b1070c9877",
+      "external_call_id": "toolu_01TkzPGPTJ14Hc291q6Teczp",
+      "id": "ae66ce49-fc56-4ef0-ac62-06183cb95dd4",
+      "reported_result_sha": "0bafb438f25517e9b543da380e03f364fe03a880a4ab02e5068c361ed5d6a4ff",
+      "tool_name": "Bash"
+    }
+  ],
+  "file_facts": [
+    {
+      "body": {
+        "basis": {
+          "after": {
+            "inode": 1567491,
+            "mode": 420,
+            "mtime_ns": 1797829541937114500,
+            "sha256": "652acf5be71a879e9ad0488f982ce3e359d6c188a631d8cf1277c05b40413e11",
+            "size": 25
+          },
+          "before": null,
+          "resolution": "lexical",
+          "syscall": null,
+          "watcher": [
+            "create"
+          ]
+        },
+        "call_id": null,
+        "certainty": "unattributed",
+        "command": null,
+        "container_id": "0e7e54b39e144acc9a1b2bc37efe02edd2aee2eaf0634aa28a5b2ccef730e354",
+        "count": 1,
+        "effect": "created",
+        "fact_id": "4711b4e73820c081afe4ecd4616e9e27",
+        "first_ns": "1797829547133160283",
+        "guard": "project",
+        "kind": "file",
+        "last_ns": "1797829547133160283",
+        "path": "lab-out/t74a0e5.dat",
+        "pid": null,
+        "process": null,
+        "process_start_ns": null
+      },
+      "fact_id": "4711b4e73820c081afe4ecd4616e9e27"
+    }
+  ],
+  "runtime_attributions": [
+    {
+      "confidence": "exact",
+      "method": "marker",
+      "reported_check": "agrees",
+      "status": "accepted"
+    },
+    {
+      "confidence": "corroborated",
+      "method": "inherited",
+      "reported_check": null,
+      "status": "accepted"
+    }
+  ],
+  "runtime_processes": [
+    {
+      "exit_code": 0,
+      "exited_at_ns": "1797829565223223169",
+      "identity_basis": "pid+start_time",
+      "observed_ppid": 92,
+      "pid": 93,
+      "start_time_ns": "1797829565103428038"
+    }
+  ],
+  "source_files": [
+    "raytrace-export/evidence.db",
+    "raytrace-export/runtime.db"
+  ],
+  "trial_id": "D2-M005"
+}

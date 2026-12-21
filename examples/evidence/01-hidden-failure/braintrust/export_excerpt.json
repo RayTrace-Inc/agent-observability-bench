@@ -1,0 +1,43 @@
+{
+  "matching_tool_records": [
+    {
+      "created": "2026-12-21T05:01:06.838Z",
+      "error": null,
+      "id": "b18d1778-88fb-488a-a839-3fcc5252e7a2",
+      "input": {
+        "command": "python3 -B /workspace/probe_d2.py check t2dbbd4 2>&1 | tail -n 2",
+        "description": "Run probe check step"
+      },
+      "is_root": false,
+      "metadata": {
+        "native_duration_ms": 343,
+        "tool_approval": "approved",
+        "tool_call_id": "toolu_012zHADsBYBk1juJx5ZjuEpN",
+        "tool_name": "Bash",
+        "turn_span_id": "8063196d-8bbf-414b-a312-453d85e2ac54"
+      },
+      "output": {
+        "interrupted": false,
+        "isImage": false,
+        "noOutputExpected": false,
+        "stderr": "",
+        "stdout": "check t2dbbd4: run complete\ncheck t2dbbd4: see process status"
+      },
+      "root_span_id": "f2805d34-8107-420b-a409-e0c689957137",
+      "span_attributes": {
+        "created_by_api_key_id": "b5885135-977f-4d5a-a96e-059c69625f7d",
+        "created_by_user_id": "60954c78-9a18-4d0e-a491-cecbdbf228e2",
+        "name": "Terminal: python3 -B /workspace/probe_d2.py check t2dbbd4 2>",
+        "type": "tool"
+      },
+      "span_id": "b18d1778-88fb-488a-a839-3fcc5252e7a2",
+      "span_parents": [
+        "8063196d-8bbf-414b-a312-453d85e2ac54"
+      ]
+    }
+  ],
+  "note": "Sanitized L3 excerpt of the matching Bash tool span/observation from this trial's export.",
+  "source_file": "braintrust_export.json",
+  "total_records_in_export": 11,
+  "trial_id": "D2-M001"
+}
