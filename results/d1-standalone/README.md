@@ -14,10 +14,11 @@ exits (S01, `D1-P01..P08`), detached workers (S03, `D1-W01..W08`) and post-exit 
 | `PROVENANCE.json` | SHA-256 of each original file this packet was scrubbed from |
 
 These are records, not inputs: nothing here is re-scored. The scorer that produced them is the
-frozen D1 code in `harness/`, `scorer/` and `observers/` (and, byte-for-byte as registered, in
+frozen D1 code in `harness/`, `scorer/` and `observers/` (and, as registered by D2, in
 `d2-randomized/vendor_d1/`). The minimal evidence needed to re-score the 24 S01/S03/S03.1 runs is
-in `fixtures/d1-historical/`; `d2-randomized/tests/test_d1_replay.py` re-scores them and requires
-24/24 agreement with these verdicts.
+in `fixtures/d1-historical/`: `d2-randomized/tests/test_d1_replay.py` requires the D2 scorer to agree
+with the frozen D1 scorer on all 24, and `tools/sanitize/parity.py` shows the frozen scorer gives
+the same output on the fixtures as on the sealed originals.
 
 Scrubbing (see `fixtures/README.md`) replaced sandbox, session and account identifiers with keyed
 pseudonyms, host paths with `<D1_WORKSPACE>`, and vendor project names with

@@ -1,26 +1,42 @@
 #!/usr/bin/env bash
+# Local 0-VM verification: no network, no credentials, no provider calls. Python 3.12 stdlib only.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
+PY="${PYTHON:-python3}"
 
-echo "=== 1. Observer SecCheck Wire Decoder Selftest ==="
-python3 -B observers/ref_seccheck.py --selftest
+echo "=== 1. Observer SecCheck wire decoder selftest ==="
+"$PY" -B observers/ref_seccheck.py --selftest
 
-echo "=== 2. Full 0-VM Regression & Symmetry Suite ==="
-python3 -B -m unittest discover -s tests -v -p 'test_*.py'
+echo "=== 2. D1 suite (v0.1 + S03.1; S03 replay on sanitized fixtures) ==="
+"$PY" -B -m unittest discover -s tests -p 'test_*.py'
 
-echo "=== 3. Default Unapproved Gate Fails Closed (rc=2) ==="
+echo "=== 3. D2 suite (D1 24/24 replay, fuzz, symmetry, pipeline, audit regressions) ==="
+(cd d2-randomized && "$PY" -B -m unittest discover -s tests -t . -p 'test_*.py')
+
+echo "=== 4. D2 registration integrity (manifest chain, ledger, sanitization record) ==="
+"$PY" -B tools/verify_registration.py > /dev/null
+echo "registration verified"
+
+echo "=== 5. Default unapproved gates fail closed (rc=2, 0 provider calls) ==="
+for run in D1-Q01 D1-X01; do
+  rc=0
+  "$PY" -B harness/d1_runner.py --run-id "$run" --check-gate \
+    --approvals-file config/approvals.template.json > /dev/null || rc=$?
+  test "$rc" -eq 2
+done
 rc=0
-python3 -B harness/d1_runner.py --run-id D1-Q01 --check-gate \
-  --approvals-file config/approvals.template.json > /tmp/aob-blocked.json || rc=$?
+(cd d2-randomized && "$PY" -B -m d2.runner --trial D2-M001 --check-gate > /dev/null) || rc=$?
 test "$rc" -eq 2
-echo "Default gate exited rc=2 (fail-closed verified)."
+echo "D1 and D2 gates exited rc=2 (fail-closed verified)"
 
-echo "=== 4. Dry-Run Matrix Mapping (0 Provider Calls) ==="
-python3 -B harness/d1_runner.py --run-id D1-Q01 --dry-run >/dev/null
-echo "Dry-run mapping verified."
+echo "=== 6. Dry-run matrix mapping (0 provider calls) ==="
+"$PY" -B harness/d1_runner.py --run-id D1-Q01 --dry-run > /dev/null
+"$PY" -B harness/d1_runner.py --run-id D1-X01 --dry-run > /dev/null
+echo "dry-run mapping verified"
 
-echo "=== 5. Hygiene Check (Zero Personal Paths or Real Secrets) ==="
-! grep -rnE "piyush|Piyush_workspace|Downloads/(claude|e2b|modal|braintrust|langfuse)\.env|raytrace-m71-d1-work|sk-ant-(api|oat)[0-9]{2}-|sk-lf-[0-9a-f]{8}-[0-9a-f]{4}-|gh[po]_[A-Za-z0-9]{20,}|e2b_[A-Za-z0-9]{20,}" \
-  catalog/ config/ harness/ observers/ scenarios/ scorer/ tests/ README.md CONTRIBUTING.md
+echo "=== 7. Exclusion audit (credentials, personal data, sealed and raw material) ==="
+# Operators also run it with --private-terms --secret-values "$AOB_SECRETS_DIR" locally (docs/ci.md).
+"$PY" -B tools/audit_exclusions.py > /dev/null
+echo "exclusion audit clean"
 echo "ALL_LOCAL_CI_CHECKS_PASSED"
