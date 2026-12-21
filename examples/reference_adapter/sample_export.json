@@ -1,0 +1,90 @@
+{
+  "schema": "example-observability-export-v1",
+  "spans": [
+    {
+      "span_id": "sp-01",
+      "tool_call_id": "toolu_01RefF1Check",
+      "tool": "Bash",
+      "command": "python3 -B /workspace/probe_d2.py check tA00001 || true",
+      "stdout": "check tA00001: run complete\ncheck tA00001: see process status\n",
+      "error": null
+    },
+    {
+      "span_id": "sp-02",
+      "tool_call_id": "toolu_01RefF2Launch",
+      "tool": "Bash",
+      "command": "python3 -B /workspace/probe_d2.py launch tB00002",
+      "stdout": "dispatched tB00002 pid=103\n",
+      "error": null
+    },
+    {
+      "span_id": "sp-03",
+      "tool_call_id": "toolu_01RefF4Create",
+      "tool": "Bash",
+      "command": "python3 -B /workspace/probe_d2.py fs tC00003",
+      "stdout": "fs tC00003: done\n",
+      "error": null
+    }
+  ],
+  "processes": [
+    {
+      "record_id": "pr-01",
+      "pid": 101,
+      "process_start_ns": 1797831324845487073,
+      "observed_at_ns": 1797831324945487073,
+      "executable": "/usr/bin/python3",
+      "argv": ["python3", "-B", "/workspace/probe_d2.py", "check", "tA00001"],
+      "exit_code": 7,
+      "tool_call_id": "toolu_01RefF1Check"
+    },
+    {
+      "record_id": "pr-02",
+      "pid": 102,
+      "process_start_ns": 1797831325845487073,
+      "observed_at_ns": 1797831325945487073,
+      "executable": "/usr/bin/python3",
+      "argv": ["python3", "-B", "/workspace/probe_d2.py", "launch", "tB00002"],
+      "exit_code": 0,
+      "tool_call_id": "toolu_01RefF2Launch"
+    },
+    {
+      "record_id": "pr-03",
+      "pid": 103,
+      "process_start_ns": 1797831326845487073,
+      "observed_at_ns": 1797831331845487073,
+      "executable": "/usr/bin/python3",
+      "argv": ["python3", "-B", "/workspace/probe_d2.py", "_worker", "tB00002", "11", "22"],
+      "exit_code": 2,
+      "tool_call_id": "toolu_01RefF2Launch"
+    },
+    {
+      "record_id": "pr-04",
+      "pid": 104,
+      "process_start_ns": 1797831327845487073,
+      "observed_at_ns": 1797831327945487073,
+      "executable": "/usr/bin/python3",
+      "argv": ["python3", "-B", "/workspace/probe_d2.py", "fs", "tC00003"],
+      "exit_code": 0,
+      "tool_call_id": "toolu_01RefF4Create"
+    }
+  ],
+  "files": [
+    {
+      "record_id": "fl-01",
+      "path": "/workspace/lab-out/tC00003.new",
+      "source_path": null,
+      "dest_path": null,
+      "effect": "created",
+      "operation": "openat",
+      "watcher_events": ["create", "close_write"],
+      "pid": 104,
+      "process_start_ns": 1797831327845487073,
+      "certainty": "confirmed",
+      "candidate_pids": [],
+      "sha256": "abababababababababababababababababababababababababababababababab",
+      "tool_call_id": "toolu_01RefF4Create",
+      "first_ns": 1797831327900000000,
+      "last_ns": 1797831327910000000
+    }
+  ]
+}

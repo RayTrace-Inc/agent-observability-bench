@@ -10,12 +10,16 @@ rules are `prereg/criteria.md`.
 scored under revision 2 (`scoring/pilot/`); revisions 3–5 repair measurement defects found by
 the pilot, an independent audit and the review of revision 4 (R7–R13, `prereg/REVISION-3.md` to
 `prereg/REVISION-5.md`), with read-only counterfactuals in `reports/rev4-pilot-reanalysis/` and
-`reports/rev5-pilot-reanalysis/`. The **240-trial main experiment completed and passed independent
-blinded review** under revision 5 (377/377 event verdicts agreed across 48 coded trials, 5,100/5,100
-artifact hashes verified, 240/240 clean teardowns; summary in `../README.md` and full interactive
-report at [raytracer.si/benchmarks.html](https://www.raytracer.si/benchmarks.html)). This published
-tree preserves the frozen revision 5 pre-registration, pilot fixtures, and 102-test local CI suite
-while withholding raw transcripts and sealed keys (see below).
+`reports/rev5-pilot-reanalysis/`. The **240-trial main experiment completed and passed independent blinded review**: execution ran
+under revision 5 (`a6b3fa94`), after which **revision 6 (`df1c0508`)** removed trial identifiers
+from the Codex review packet between primary scoring and independent review while leaving all
+scoring definitions unchanged. **Codex** independently scored 48 coded trials (6 per arm and
+provider) using a separate script against the shared normalized Stage A claims and supplied
+reference truth (377/377 event verdicts agreed, 96/96 phantom counts matched, 5,100/5,100 artifact
+hashes verified, 240/240 clean teardowns; summary in `../README.md`, audit disclosures in
+`../docs/results.md`, and full web report at [raytracer.si/benchmarks.html](https://www.raytracer.si/benchmarks.html)).
+This published tree preserves the frozen revision 5 pre-registration, pilot fixtures, and 102-test
+local CI suite while withholding raw transcripts and sealed keys (see below).
 
 ## Layout
 
@@ -43,13 +47,16 @@ while withholding raw transcripts and sealed keys (see below).
 
 ## Commands
 
-Python 3.12, standard library only for every local test (see `../README.md`).
+Python 3.12, standard library only for every local test (see `../README.md`). Commands below run
+from the **repository root** using subshells where `d2-randomized/` is the required working
+directory:
 
 ```bash
-cd d2-randomized
-python3 -B -m unittest discover -s tests -t . -v              # 102 tests, no network, no credentials
-python3 -B ../tools/verify_registration.py                    # registration integrity of this tree
-python3 -B tests/local_gvisor/run_local_e2e.py                # optional: local gVisor (Lima, runsc 20260817.0)
+(cd d2-randomized && python3 -B -m unittest discover -s tests -t . -v)  # 102 tests, no network, no credentials
+python3 -B tools/verify_registration.py                                 # registration integrity of this tree
+# Optional local gVisor E2E (requires limactl, running Lima VM `raytace-gvisor`,
+# pinned `/usr/local/bin/runsc` 20260817.0, python3, and passwordless sudo):
+(cd d2-randomized && python3 -B tests/local_gvisor/run_local_e2e.py)
 ```
 
 `test_d1_replay.py` re-scores the 24 historical D1 runs from `../fixtures/d1-historical`
