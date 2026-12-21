@@ -1,7 +1,7 @@
 # Agent Observability Bench
 
-> **Status: private pre-release.** D1 standalone matrix complete (33 attempts, 32 valid; frozen, scrubbed record in [`results/d1-standalone/`](results/d1-standalone/)). D2 randomized, blinded validation pre-registered through revision 4 with a 16-trial pilot ([`d2-randomized/`](d2-randomized/)); its 240-trial main experiment has **not** run and is not approved.  
-> Every local check (D1 46 tests, D2 86 tests, registration integrity, fail-closed gates, exclusion audit) runs from a clean checkout with the Python 3.12 standard library: `bash scripts/run_local_ci.sh`.
+> **Status: private pre-release.** D1 standalone matrix complete (33 attempts, 32 valid; frozen, scrubbed record in [`results/d1-standalone/`](results/d1-standalone/)). D2 randomized, blinded validation pre-registered through revision 5 with a 16-trial pilot ([`d2-randomized/`](d2-randomized/)); its 240-trial main experiment has **not** run and is not approved.  
+> Every local check (D1 46 tests, D2 102 tests, registration integrity, fail-closed gates, exclusion audit) runs from a clean checkout with the Python 3.12 standard library: `bash scripts/run_local_ci.sh`.
 
 An open, vendor-neutral benchmark suite for evaluating how accurately coding-agent observability and telemetry tools capture **ground-truth runtime execution** inside isolated sandboxes.
 
@@ -13,7 +13,7 @@ Most LLM observability benchmarks measure prompt/response logging or latency. **
 | **v0.1** | **`S01` · Masked Pipeline Exits** | Upstream child exits `7` piped into `tail -n 2` (exit `0`), paired with a healthy negative-control pipeline (child `0`, `tail` `0`). Requires distinguishing upstream exit `7` from `tail` exit `0` and attributing it to the exact originating tool call. | Implemented |
 | **v0.1** | **`S03` · Detached Background Workers** | Two detached workers launched in separate calls outliving the agent turn: worker A leaves `.stage` and exits `2`; worker B atomically renames to `receipt.ok` and exits `0`. Preserves a fixed 12-second external post-turn observation window. | Implemented |
 | **D1** | **`S03.1` · Post-Exit Detached Workers** | S03 with both workers guaranteed to exit *after* Claude main exits (kernel exit timestamps checked), so a product must capture evidence after the agent turn has ended. | Implemented, run (`D1-X01..X08`) |
-| **D2** | **Randomized, blinded validation** | Four randomized families per trial (masked child exit, detached worker, descendant chain, file mutation) with sealed, hidden outcomes; one product-blind adjudicator; pre-registered endpoints. See [`docs/methodology/d2-randomized.md`](docs/methodology/d2-randomized.md). | Pre-registered (rev 4), pilot run, main not run |
+| **D2** | **Randomized, blinded validation** | Four randomized families per trial (masked child exit, detached worker, descendant chain, file mutation) with sealed, hidden outcomes; one product-blind adjudicator; pre-registered endpoints. See [`docs/methodology/d2-randomized.md`](docs/methodology/d2-randomized.md). | Pre-registered (rev 5), pilot run, main not run |
 | **v0.2+** | **`S02` · Concurrent Sessions** | Overlapping agent sessions and tool-call attribution collision. | Planned |
 | **v0.2+** | **`S04` · Collection Interruptions** | Proxy stalls (`SIGSTOP`/`SIGCONT`, `ECONNRESET`) and silent telemetry drops. | Planned |
 | **v0.2+** | **`S05`/`S07` · Boundaries & File Proof** | Workspace escapes, immutable/root ownership (`0:0:444`), and honest file-effect proof. | Planned |

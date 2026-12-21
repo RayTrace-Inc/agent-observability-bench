@@ -40,7 +40,7 @@ NOHUP_ARGV = ["nohup", *HOP_ARGV]
 # ---------------------------------------------------------------------------
 # One neutral description, three native formats
 #   process: {argv, pid, start, exit, call, observed}   exit/call None = this record lacks it
-#   file:    {path, effect, syscall, certainty, pid, start, call, candidates, dest, dest_key, first, last}
+#   file:    {path, effect, syscall, watcher, certainty, pid, start, call, candidates, dest, dest_key, first, last}
 # ---------------------------------------------------------------------------
 
 
@@ -82,7 +82,7 @@ def write_rt(d: Path, procs: list[dict], files: list[dict]) -> None:
     for k, f in enumerate(files, start=1):
         body = {"path": f["path"], "effect": f["effect"], "certainty": f["certainty"], "pid": f["pid"],
                 "process_start_ns": str(f["start"]) if f["start"] else None, "call_id": f["call"],
-                "basis": {"syscall": f["syscall"], "watcher": [], "after": {},
+                "basis": {"syscall": f["syscall"], "watcher": list(f.get("watcher") or []), "after": {},
                           "candidates": [{"pid": c, "process": "x"} for c in f.get("candidates") or []]}}
         if f.get("dest"):
             body[f.get("dest_key", "to")] = f["dest"]
@@ -112,6 +112,8 @@ def _file_item(f: dict) -> dict:
         it["tool_use_id"] = None
     if f.get("dest"):
         it[f.get("dest_key", "to")] = f["dest"]
+    if f.get("watcher"):
+        it["watcher"] = list(f["watcher"])
     if f.get("first") is not None:
         it["first_ns"] = f["first"]
         it["last_ns"] = f.get("last", f["first"])

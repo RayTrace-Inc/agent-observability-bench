@@ -11,8 +11,8 @@ bash scripts/run_local_ci.sh          # PYTHON=... to choose the interpreter
 |---|---|---|
 | SecCheck decoder selftest | the independent gVisor observer decodes exits and strips environments | <1 s |
 | D1 suite (46 tests) | v0.1 readiness, repairs, M7 eligibility, S03.1 (incl. replay of the 8 historical S03 runs) | ~3 s |
-| D2 suite (86 tests) | D1 24/24 historical replay, Stage A/B differential fuzz against the frozen D1 scorer, cross-format symmetry, pipeline commitments, pilot and audit regressions (R5–R12) | ~40 s |
-| Registration integrity | 58 frozen files against manifest revision 4, manifest chain v1→v4, ledger, vendored D1 hashes, sanitization record | <1 s |
+| D2 suite (102 tests) | D1 24/24 historical replay, Stage A/B differential fuzz against the frozen D1 scorer, cross-format symmetry, pipeline commitments, pilot and audit regressions (R5–R13) | ~40 s |
+| Registration integrity | 61 frozen files against manifest revision 5, manifest chain v1→v5, ledger, vendored D1 hashes, sanitization record | <1 s |
 | Fail-closed gates | D1-Q01, D1-X01 and D2-M001 refuse to launch (exit 2) with the unapproved template / published tree | ~1 s |
 | Dry-run mapping | matrix mapping without provider calls | <1 s |
 | Exclusion audit | no sealed or raw material, credential shapes, home directories or personal e-mail in any tracked file | ~2 s |

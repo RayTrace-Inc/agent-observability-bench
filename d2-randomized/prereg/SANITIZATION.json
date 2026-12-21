@@ -1,8 +1,8 @@
 {
  "purpose": "Files whose published bytes differ from the registered bytes, and why. Every change is a literal substitution removing operator-specific paths, account names or fixture locations; none changes a scoring rule. The registered originals are kept in the operator's private D2 workspace.",
- "manifest_revision": 4,
- "manifest_sha256": "8d70fb94c9f458e523dd79cce7a01594cf3ec3c3ddecc0b4f2c0f350cccde22a",
- "source_commit": "8267e3ad31444552f6145ef6246395650c85a3d7",
+ "manifest_revision": 5,
+ "manifest_sha256": "a6b3fa949bff83c0041c39820fc856c5645d1807b1af7aac80d52f7d02200b2a",
+ "source_commit": "abb2e79c974e08252638e00ddac046529260957c",
  "files": {
   "catalog/d1-release-catalog.json": {
    "registered_sha256": "7ad3e7d65f16737e3bda755654193dc85dd73b4e139a605ac8eda802767891a7",
@@ -70,8 +70,19 @@
    "registered_in_manifest": true
   },
   "tests/test_audit_r10_r12.py": {
-   "registered_sha256": "0acb681024abacd64b5861c75224795797be822bbc15f2426ea7ba6c4404c885",
-   "published_sha256": "844622a1c02880bb423caaee828fcb1639488490958ee793b25d17b83fd63cb0",
+   "registered_sha256": "4ed3e6f107f4657c236a63afc3ffda2854a6b1f287d7d33d0cd0d5a4e3e2c685",
+   "published_sha256": "854c6ce81dddc39c6446a7449e7f3c2b65ed468e6f8311820dad1fa966aff2c9",
+   "substitutions": [
+    {
+     "replaced": 1,
+     "reason": "test fixture location -> sanitized in-repo fixtures (see fixtures/README.md)"
+    }
+   ],
+   "registered_in_manifest": true
+  },
+  "tests/test_audit_r13.py": {
+   "registered_sha256": "3b59c985b3d97258aad6fb95a0871dc084771aa7e182f9b2f51bf53379ba2266",
+   "published_sha256": "077c14c7c21b6438f5e235db7df94a43897187a612bb9ada63c3fca7b4e0f4d0",
    "substitutions": [
     {
      "replaced": 1,

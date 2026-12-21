@@ -364,6 +364,45 @@ def _is_create_write(rec: dict[str, Any]) -> bool:
     return op in _CREATE_WRITE_OPS or bool(watchers & {"create", "close_write", "modify"}) or eff in {"created", "written", "modified"}
 
 
+# rev 5 (R13): one record may report both halves of a transient file (created, then deleted before
+# anyone looked). Each half must have its OWN explicit signal in the record; a combined label such as
+# effect "created_and_deleted" is in neither vocabulary and is never sufficient by itself.
+_SIDE_SIGNALS = {
+    "write": (_CREATE_WRITE_OPS, frozenset({"create", "close_write", "modify"}), frozenset({"created", "written", "modified"})),
+    "delete": (_DELETE_OPS, frozenset({"delete"}), _DELETE_OPS | {"removed"}),
+}
+
+
+def transient_side_evidence(rec: dict[str, Any], side: str) -> list[str]:
+    """The record's own explicit signals for one transient side (write or delete), e.g. ['watcher:create']."""
+    ops, watch, effects = _SIDE_SIGNALS[side]
+    op, eff, watchers = _op_signals(rec)
+    ev = [f"operation:{op}"] if op in ops else []
+    ev += [f"watcher:{w}" for w in sorted(watchers & watch)]
+    ev += [f"effect:{eff}"] if eff in effects else []
+    return ev
+
+
+def is_consolidated_transient(rec: dict[str, Any]) -> bool:
+    return bool(transient_side_evidence(rec, "write") and transient_side_evidence(rec, "delete"))
+
+
+def transient_side_view(rec: dict[str, Any], side: str) -> dict[str, Any]:
+    """The record restricted to one side: the OTHER side's signals are removed, nothing is added.
+    Path, certainty, candidates, pid, call and content fields are untouched, so ownership is scored
+    exactly as the record states it and no content is ever inferred."""
+    other = "delete" if side == "write" else "write"
+    ops, watch, effects = _SIDE_SIGNALS[other]
+    op, eff, _ = _op_signals(rec)
+    v = dict(rec)
+    if op in ops:
+        v["operation"] = None
+    v["watcher_events"] = [w for w in (rec.get("watcher_events") or []) if str(w).strip().lower() not in watch]
+    if eff in effects:
+        v["effect"] = ""
+    return v
+
+
 def classify_file_operation(rec: dict[str, Any], *, expected_op_class: str) -> tuple[str, str]:
     op, eff, watchers = _op_signals(rec)
     if expected_op_class == "create_write":
@@ -638,10 +677,19 @@ def _score_file_event(event: dict[str, Any], claims: dict[str, Any], tx_calls: d
         transcript_bash_calls=tx_calls,
     )
     if op_class == "transient":
-        writes = [f for f in matching if _is_create_write(f) and not _is_delete(f)]
-        deletes = [f for f in matching if _is_delete(f)]
+        # rev 5 (R13): enabled by the event rubric; bundles built before revision 5 do not carry it.
+        cons = [f for f in matching if rubric.get("consolidated_transient") and is_consolidated_transient(f)]
+        rest = [f for f in matching if not any(f is c for c in cons)]
+        # Dedicated single-half records come first, so a consolidated record never displaces one.
+        writes = [f for f in rest if _is_create_write(f) and not _is_delete(f)] + [transient_side_view(f, "write") for f in cons]
+        deletes = [f for f in rest if _is_delete(f)] + [transient_side_view(f, "delete") for f in cons]
         w3 = _adjudicate_file_3d(matching_files=writes, expected_op_class="create_write", expected_sha256=None, **common)
         d3 = _adjudicate_file_3d(matching_files=deletes, expected_op_class="delete", expected_sha256=None, **common)
+        for side, res in (("write", w3), ("delete", d3)):
+            src = next((c for c in cons if res["pointer"] and c.get("pointer") == res["pointer"]), None)
+            if src is not None:
+                res["consolidated_record"] = True
+                res["side_evidence"] = transient_side_evidence(src, side)
         return {"transient_write": w3, "transient_delete": d3}
     expected_class = {"create": "create_write", "modify": "create_write", "create_write": "create_write",
                       "rename": "rename", "delete": "delete"}[op_class]

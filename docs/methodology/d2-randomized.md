@@ -67,21 +67,22 @@ have never changed.
 | 2 | independent D2-0 review | R1 re-check every commitment before each later step; R2 per-arm accounting of every attempt and double validity; R3 per-arm stop rule; R4 Codex completeness |
 | 3 | 16-trial pilot and its review | R5 phantom counts must be nonnegative integers; R6 packet copies checked against committed sources; R7 product names removed from claims; R8 replayed transcript records not counted; R9 observer watches `IN_MODIFY` |
 | 4 | independent pilot audit | R10 process-lifetime reconciliation (identical PID and start time only); R11 rename source and destination kept, operation visibility scored apart from ownership; R12 common workload observation window, setup-time records reported separately |
+| 5 | independent review of revision 4 | R13 a single file record may establish both halves of a transient event only with its own explicit signal for each half; ownership and unseen contents never inferred |
 
 The pilot stays scored under revision 2. Each later revision re-ran the pilot read-only: with
 the new fixes switched off the code reproduces every committed verdict, and every changed verdict
 is listed with its raw evidence pointer and reason (`reports/rev3-pilot-reanalysis.txt`,
-`reports/rev4-pilot-reanalysis/`).
+`reports/rev4-pilot-reanalysis/`, `reports/rev5-pilot-reanalysis/`).
 
 ## What the pilot shows, and what it does not
 
 The pilot exists to find measurement defects before the main experiment. The pilot and the
-reviews of it led to repairs R5–R12. Its per-arm counts are far too small for any conclusion and
+reviews of it led to repairs R5–R13. Its per-arm counts are far too small for any conclusion and
 are not a D2 result.
 
 ## Reproducing
 
 Everything except cloud execution runs locally with the standard library: the full test suite
-(86 tests at revision 4), the 24-run D1 replay gate on sanitized fixtures, differential fuzzing of
+(102 tests at revision 5), the 24-run D1 replay gate on sanitized fixtures, differential fuzzing of
 Stage A/B against the frozen D1 scorer, symmetry tests across the three export formats, and an
 optional local gVisor end-to-end run. See `d2-randomized/README.md`.

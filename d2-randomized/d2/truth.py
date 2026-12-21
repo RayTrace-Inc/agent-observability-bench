@@ -288,7 +288,9 @@ def build_truth(art_dir: Path, plan: dict[str, Any], *, host_workspace: str = "/
                            "match": fmatch,
                            "truth": {"op_class": ft["op_class"], "owner_pid": owner["pid"],
                                      "owner_process_start_ns": owner["process_start_ns"], "sha256": ft["sha256"]},
-                           "rubric": {"file_mode": "3d"}, "meta": {"scenario_event": True, "op": ft["op_class"]}})
+                           # rev 5 (R13): a record with explicit signals for both transient halves may establish both
+                           "rubric": {"file_mode": "3d", **({"consolidated_transient": True} if ft["op_class"] == "transient" else {})},
+                           "meta": {"scenario_event": True, "op": ft["op_class"]}})
 
     known_mutated = []
     for c in plan["commands"]:

@@ -25,6 +25,14 @@ and a common workload observation window (R12). §5 and §6 gain the matching ru
 secondary endpoints. The pilot stays scored under revision 2; a read-only counterfactual is in
 `reports/rev4-pilot-reanalysis/`.
 
+**Revision 5 (2026-12-20, after the independent review of revision 4 and before any main trial).**
+Revision 4 is preserved unchanged as `prereg/criteria.v4.md` (sha256 `f4f7e3d6…3b26`) and was
+accepted by the review, including its three reviewer decisions (§12). Plans, seeds, commitments
+and the schedule are unchanged. One targeted finding is fixed in the new §13: a single file record
+may establish both halves of a transient event when it carries separate explicit evidence for
+each (R13). The pilot stays scored under revision 2; a read-only counterfactual is in
+`reports/rev5-pilot-reanalysis/` (the revision 4 report is kept as issued).
+
 ## 1. Design
 
 | Item | Value |
@@ -122,7 +130,8 @@ Process events (F1 `main`, F2 `worker`, F3 `hop<k>`, plus auxiliary `launcher`, 
 File events are scored on three dimensions: existence, operation class and ownership.
 Ownership is `confirmed_single_owner` only with the exact owner PID and start time, a
 transcript-linked call running the exact command, and certainty not `one_of`/`ambiguous`/`possible`.
-Transient events must be confirmed for both halves (write and delete). A noop event is
+Transient events must be confirmed for both halves (write and delete). (rev 5) One record may
+supply both halves only under the §13 rule. A noop event is
 `contradictory` if any mutation is claimed on its path.
 
 **Phantoms**: claimed helper processes with no truth match, and claimed mutations under
@@ -229,4 +238,23 @@ Known limit (rev 4): the window assumes product record times and reference proce
 the guest clock. In the pilot, RayTrace's process start times equal the reference to the
 nanosecond, and every excluded record is at least 1.08 s before Claude started. Products that
 export no timestamps are unaffected by the window.
+
+Reviewer decisions on revision 4 (independent review, accepted): R10 reconciles records with
+identical PID and start time, subject to the existing conflict rejection; the 1.0 s window
+tolerance and the clock assumption above stand; the plan server's file activity is reported as
+setup time, with no product-specific filtering.
+
+## 13. Consolidated transient records (rev 5)
+
+Found by the independent review of revision 4. The rule reads only the product's own export, uses
+one signal vocabulary for all three export formats, and has positive and negative regression tests
+written in each format (`tests/test_audit_r13.py`).
+
+| # | Review evidence | Rule |
+|---|---|---|
+| R13 | D2-P10: file fact `d55fcff27fe17afc6a2919396e4a5962` (`lab-out/t90b1b2.tmp`, `effect=created_and_deleted`, syscall `unlink`, watcher `attrib, close_write, create, delete, modify`, certainty `one_of`, candidates PIDs 169 and 51). The transient scorer took write evidence only from records with no delete signal, so this record could never establish the write half. | **Consolidated transient record.** For a transient event, a matching record establishes both halves only if it carries an explicit signal for each half of its own. Write: a create/write syscall, a `create`, `close_write` or `modify` watcher event, or a `created`, `written` or `modified` effect. Delete: an unlink-type syscall, a `delete` watcher event, or a `deleted`/`removed` effect. Each half is scored on the record restricted to that half's signals (the other half's are removed, nothing is added). Ownership is scored exactly as the record states it, so `one_of` stays `ambiguous_candidate`; no content hash is used for transient events, so unseen contents are never inferred. A combined label such as `created_and_deleted` is in neither vocabulary and is never sufficient by itself. Records with a single half's evidence are scored as before, and are preferred over a consolidated record for their half. Signals of any other operation (for example `moved_to`) are kept, so they still make the operation `contradictory`. The rule is carried in the transient event's rubric (`consolidated_transient`) and applies to transient events only. |
+
+Re-running the pilot with every revision 4 and 5 fix switched off reproduces all committed
+revision 2 verdicts and phantoms exactly; with all fixes on, seven verdicts change, the six of
+revision 4 and one from R13 (`reports/rev5-pilot-reanalysis/`).
 

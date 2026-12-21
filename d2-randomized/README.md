@@ -6,11 +6,12 @@ negatives under randomized, hidden outcomes, scored by one adjudicator that cann
 products apart. The methodology is in `../docs/methodology/d2-randomized.md`; the frozen scoring
 rules are `prereg/criteria.md`.
 
-**Status:** pre-registration revision 4 (manifest `8d70fb94…`). The 16-trial pilot ran and is
-scored under revision 2 (`scoring/pilot/`); revisions 3 and 4 repair measurement defects found by
-the pilot and by an independent audit (R7–R12, `prereg/REVISION-3.md`, `prereg/REVISION-4.md`),
-with a read-only counterfactual in `reports/rev4-pilot-reanalysis/`. The 240-trial main
-experiment has **not** run and is not approved.
+**Status:** pre-registration revision 5 (manifest `a6b3fa94…`). The 16-trial pilot ran and is
+scored under revision 2 (`scoring/pilot/`); revisions 3–5 repair measurement defects found by
+the pilot, an independent audit and the review of revision 4 (R7–R13, `prereg/REVISION-3.md` to
+`prereg/REVISION-5.md`), with read-only counterfactuals in `reports/rev4-pilot-reanalysis/` and
+`reports/rev5-pilot-reanalysis/`. The 240-trial main experiment has **not** run and is not
+approved.
 
 ## Layout
 
@@ -32,7 +33,7 @@ experiment has **not** run and is not approved.
 | `ledger/` | append-only registration, phase-commitment, seal, attempt, reservation and usage ledgers |
 | `scoring/pilot/` | committed pilot outputs: blinded claims, truth bundles, primary scores, results |
 | `reports/` | local gVisor end-to-end evidence (revisions 2 and 3), pilot reanalyses |
-| `fixtures/pilot-evidence/` | sanitized RayTrace exports of D2-P01, D2-P08, D2-P10 for the audit tests |
+| `fixtures/pilot-evidence/` | sanitized RayTrace exports of D2-P01, D2-P08, D2-P10 for the audit tests (R10–R13) |
 | `tests/` | replay, differential fuzz, symmetry, components, pipeline integration, audit regressions |
 | `tests/local_gvisor/` | end-to-end harness under the pinned runsc in a local Lima VM |
 
@@ -42,7 +43,7 @@ Python 3.12, standard library only for every local test (see `../README.md`).
 
 ```bash
 cd d2-randomized
-python3 -B -m unittest discover -s tests -t . -v              # 86 tests, no network, no credentials
+python3 -B -m unittest discover -s tests -t . -v              # 102 tests, no network, no credentials
 python3 -B ../tools/verify_registration.py                    # registration integrity of this tree
 python3 -B tests/local_gvisor/run_local_e2e.py                # optional: local gVisor (Lima, runsc 20260817.0)
 ```
